@@ -7,7 +7,7 @@
 //-----------------------------------------------------
 
 `include "alucodes.sv"  
-module alu #(parameter n =8) (
+module alu #(parameter n = 8) (
    input logic [n-1:0] a, b, // ALU operands
    input logic [2:0] func, // ALU function code
    output logic [3:0] flags, // ALU flags V,N,Z,C
@@ -17,14 +17,14 @@ module alu #(parameter n =8) (
 
 // create an n-bit adder 
 // and then build the ALU around the adder
-logic[n-1:0] ar,b1; // temp signals
+logic[n-1:0] ar, b1; // temp signals
 always_comb
 begin
-   if(func==`RSUB)
+   if(func == `RSUB)
       b1 = ~b + 1'b1; // 2's complement subtrahend
    else b1 = b;
 
-   ar = a+b1; // n-bit adder
+   ar = a + b1; // n-bit adder
 end // always_comb
    
 // create the ALU, use signal ar in arithmetic operations

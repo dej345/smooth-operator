@@ -6,33 +6,36 @@
 // Last revised: 27 Oct 2012
 //------------------------------------
 
-`include "alucodes.sv"
+`include "../core/alucodes.sv"
 module cpu #( parameter n = 8) // data bus width
 (input logic clk,  
   input reset, // master reset
   output logic[n-1:0] outport // need an output port, tentatively this will be the ALU output
 );       
-
 // declarations of local signals that connect CPU modules
 // ALU
 logic [2:0] ALUfunc; // ALU function
 logic [3:0] flags; // ALU flags, routed to decoder
 logic imm; // immediate operand signal
 logic [n-1:0] Alub; // output from imm MUX
-//
+
+
 // registers
 logic [n-1:0] Rdata1, Rdata2, Wdata; // Register data
 logic w; // register write control
-//
+
+
 // Program Counter 
 parameter Psize = 6; // up to 64 instructions
 logic PCincr,PCabsbranch,PCrelbranch; // program counter control
 logic [Psize-1 : 0]ProgAddress;
+
+
 // Program Memory
 parameter Isize = n+16; // Isize - instruction width
 logic [Isize:0] I; // I - instruction code
 
-//------------- code starts here ---------
+
 // module instantiations
 pc  #(.Psize(Psize)) progCounter (.clk(clk),.reset(reset),
         .PCincr(PCincr),

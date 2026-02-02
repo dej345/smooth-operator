@@ -6,9 +6,9 @@
 // Last rev. 24 Oct 2012
 //-----------------------------------------------------
 module pc #(parameter Psize = 6) // up to 64 instructions
-(input logic clk, reset, PCincr,PCabsbranch,PCrelbranch,
+(input logic clk, reset, PCincr, PCabsbranch, PCrelbranch,
  input logic [Psize-1:0] Branchaddr,
- output logic [Psize-1 : 0]PCout
+ output logic [Psize-1 : 0] PCout
 );
 
 //------------- code starts here---------
