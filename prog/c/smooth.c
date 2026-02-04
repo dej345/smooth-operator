@@ -17,6 +17,7 @@ const uint8_t K[5] = {17, 29, 35, 29, 17};
 
 void read_hex_file(const char *filename);
 void convolution(uint8_t i);
+void save_to_csv(const char *filename);
 
 
 int main(){
@@ -27,6 +28,9 @@ int main(){
        i, (uint8_t)W[i], W[i], 
        i, (uint8_t)S[i], S[i]);
     }
+
+    // ignore when parsing
+    save_to_csv("../../docs/wave.csv"); // save to cvs file for excel comparison
 
     return 0;
 }
@@ -75,4 +79,27 @@ void convolution(uint8_t i){
 
     //extract bits
     S[i] = (int8_t)(tmp >> 7);
+}
+
+// Save calculated results to a .csv file to process in excel.
+void save_to_csv(const char *filename){
+    FILE *file = fopen(filename, "w");
+    if (!file){
+        perror("Error creating CSV file");
+        return;
+    }
+    
+    // Write header row
+    fprintf(file, "i,W_hex,W_dec,S_hex,S_dec\n");
+    
+    // Write all samples
+    for (int i = 0; i < num_samples; i++){
+        fprintf(file, "%d,0x%02X,%d,0x%02X,%d\n",
+                i,
+                (uint8_t)W[i], W[i],
+                (uint8_t)S[i], S[i]);
+    }
+    
+    fclose(file);
+    printf("\nSaved %d samples to %s\n", num_samples, filename);
 }
