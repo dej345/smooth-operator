@@ -47,7 +47,7 @@ void read_hex_file(const char *filename){
     num_samples = 0;
 
     while (fgets(line, sizeof(line), file) && num_samples < MAX_SAMPLES){
-        // comment lines
+        // ignore comment lines
         if (line[0] == '/' || line[0] == '\n' || line[0] == '\r' || line[0] == ' ')
             continue;
         

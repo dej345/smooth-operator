@@ -18,9 +18,9 @@ It was synthesised only with the simple prog.hex provided meaning, the hardware 
 much less than would be for the Gaussian Smoothing Algorithm.
 
 **TODO**
-* Make C program that implements Gaussian smoothing
 * Parse by hand the C program into assembly
 * Test with current processor
+* Make a testbench for each module.
 
 Once I evaluate the performance of the current processor, we will by deduction improve the next design.
 
