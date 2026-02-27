@@ -11,7 +11,7 @@ module datamem #(parameter n = 8, Dsize = 8) // 256 x 8-bit
     logic [n-1:0] RAM [(1<<Dsize)-1:0];
 
     initial
-        $readmemh("../../prog/wave.hex", RAM); // W[] preloaded here
+        $readmemh("../prog/wave.hex", RAM);
 
     // write on clock edge
     always_ff @(posedge clk)

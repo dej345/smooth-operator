@@ -7,7 +7,7 @@ module picoMIPS #(parameter n = 8)
 
     cpu #(.n(n)) myDesign (
         .clk(clk), 
-        .reset(SW[9]),         
+        .reset(~SW[9]),         
         .sw(SW[7:0]),           // SW[7:0] = index i
         .sw8(SW[8]),            // SW[8] = handshake
         .outport(LED)
