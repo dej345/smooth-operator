@@ -10,6 +10,7 @@
 module cpu #( parameter n = 8) // data bus width
 (input logic clk,  
   input reset, // master reset
+   input logic [n-1:0] sw,
   output logic[n-1:0] outport // need an output port, tentatively this will be the ALU output
 );       
 // declarations of local signals that connect CPU modules
@@ -34,6 +35,11 @@ logic [Psize-1 : 0]ProgAddress;
 // Program Memory
 parameter Isize = n+16; // Isize - instruction width
 logic [Isize:0] I; // I - instruction code
+
+logic memread, memwrite, memtoreg, mul_sel, swin;
+logic [n-1:0] ALUresult;
+logic [n-1:0] mem_readdata;
+logic signed [15:0] mul_out;
 
 
 // module instantiations
@@ -64,11 +70,35 @@ alu    #(.n(n))  iu(.a(Rdata1),.b(Alub),
        .func(ALUfunc),.flags(flags),
        .result(Wdata)); // ALU result -> destination reg
 
+datamem #(.n(n)) dmem (
+        .clk(clk),
+        .memwrite(memwrite),
+        .address(ALUresult),       // address = Rs + imm (from ALU)
+        .writedata(Rdata2),        // store Rd value
+        .readdata(mem_readdata)
+    );
+
+    
+signed_mult mult (
+        .a(Rdata1),                // Rs
+        .b(Rdata2),                // Rd (or however you want to route it)
+        .out(mul_out)
+    );
+
 // create MUX for immediate operand
 assign Alub = (imm ? I[n-1:0] : Rdata2);
 
+always_comb begin
+        if (swin)
+            Wdata = sw;                  // IN: read switches
+        else if (memtoreg)
+            Wdata = mem_readdata;              // LW: read from RAM
+        else if (mul_sel)
+            Wdata = mul_out[14:7];             // MUL: take bits [14:7] = >>7
+        else
+            Wdata = ALUresult;                 // default: ALU result
+    end
 
-// connect ALU result to outport
-assign outport = Wdata;
+    assign outport = Wdata;
 
 endmodule

@@ -11,6 +11,11 @@ module picoMIPS4test(
   // to obtain the cost figure, synthesise your design without the counter 
   // and the picoMIPS4test module using Cyclone IV E as target
   // and make a note of the synthesis statistics
-  picoMIPS myDesign (.clk(clk), .SW(SW),.LED(LED));
+  cpu myDesign (
+      .clk(clk),
+      .reset(SW[9]),              // SW9 = reset
+      .sw(SW[7:0]),         // SW[7:0] = index i
+      .outport(LED)
+  );
   
 endmodule  

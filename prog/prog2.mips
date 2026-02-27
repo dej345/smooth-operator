@@ -1,0 +1,68 @@
+# parsing the c program by hand into assembly
+# then into hex (depends on which ISA I end up in)
+
+# other possible ISAs: RISC or NISC
+# most likely will make a RISC version then NISC
+
+# void convolution(uint8_t i)
+# S[i] = (W[i-2]*K[0] + W[i-1]*K[1] + W[i]*K[2] + W[i+1]*K[3] + W[i+2]*K[4]) >> 7
+#
+# Register allocation:
+#   $r1 = i (input argument)
+#   $r2 = address pointer / temp
+#   $r3 = W[i+offset] value (loaded from memory)
+#   $r4 = K[j] value
+#   $r5:$r6 = running 16-bit accumulator (high:low)
+#   $r7 = temp for multiply result
+
+# --- Base addresses (example) ---
+# W[] starts at address 0x00
+# K[] starts at address 0x80 (or wherever in data memory)
+# S[] starts at address 0x40
+
+MAIN:
+    in    $r1, SW       # read i from switch port (memory-mapped I/O)
+
+    # Clear accumulator
+    xor   $r6, $r6, $r6       # acc = 0
+
+    # Term 0: W[i-2] * K[0]
+    addi  $r2, $r1, -2
+    lw    $r3, 0($r2)         # $r3 = W[i-2]
+    li    $r4, 17
+    mul   $r7, $r3, $r4
+    add   $r6, $r6, $r7
+
+    # Term 1: W[i-1] * K[1]
+    addi  $r2, $r1, -1
+    lw    $r3, 0($r2)
+    li    $r4, 29
+    mul   $r7, $r3, $r4
+    add   $r6, $r6, $r7
+
+    # Term 2: W[i] * K[2]
+    lw    $r3, 0($r1)
+    li    $r4, 35
+    mul   $r7, $r3, $r4
+    add   $r6, $r6, $r7
+
+    # Term 3: W[i+1] * K[3]
+    addi  $r2, $r1, 1
+    lw    $r3, 0($r2)
+    li    $r4, 29
+    mul   $r7, $r3, $r4
+    add   $r6, $r6, $r7
+
+    # Term 4: W[i+2] * K[4]
+    addi  $r2, $r1, 2
+    lw    $r3, 0($r2)
+    li    $r4, 17
+    mul   $r7, $r3, $r4
+    add   $r6, $r6, $r7
+
+    # Shift right by 7
+    sra   $r6, $r6, 7
+
+    # Output result
+    out   LED, $r6            # display S[i] on LEDs (or store to memory)
+    halt
