@@ -31,3 +31,9 @@ to what I am working on at the moment.
 * Basic core design approach is ALU -> GPR -> Decoder -> Prog Mem -> Prog Counter
 * Enhance with possibly: RAM, I/O, mul + shift, subroutine call + return.
 * If-else-then for conditional statements to ensure combinational logic is synthesised.
+
+**Design Thoughts**
+
+Here I am collecting different design thoughts I could try.
+* Remove absolute branching (results in 1 mux 1 adder)
+* Remove relative branching (results in 1 mux larger instruction overhead - NISC possibly?)
