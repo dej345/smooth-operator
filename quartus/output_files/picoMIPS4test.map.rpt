@@ -1,5 +1,5 @@
 Analysis & Synthesis report for picoMIPS4test
-Fri Feb 27 19:17:51 2026
+Fri Feb 27 19:37:14 2026
 Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
 
 
@@ -57,7 +57,7 @@ on the Quartus Prime software download page.
 +-----------------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                                      ;
 +---------------------------------+-------------------------------------------------+
-; Analysis & Synthesis Status     ; Successful - Fri Feb 27 19:17:51 2026           ;
+; Analysis & Synthesis Status     ; Successful - Fri Feb 27 19:37:14 2026           ;
 ; Quartus Prime Version           ; 25.1std.0 Build 1129 10/21/2025 SC Lite Edition ;
 ; Revision Name                   ; picoMIPS4test                                   ;
 ; Top-level Entity Name           ; picoMIPS4test                                   ;
@@ -210,13 +210,13 @@ on the Quartus Prime software download page.
 +---------------------------------------------+---------------------+
 ; Resource                                    ; Usage               ;
 +---------------------------------------------+---------------------+
-; Estimate of Logic utilization (ALMs needed) ; 158                 ;
+; Estimate of Logic utilization (ALMs needed) ; 165                 ;
 ;                                             ;                     ;
-; Combinational ALUT usage for logic          ; 207                 ;
+; Combinational ALUT usage for logic          ; 221                 ;
 ;     -- 7 input functions                    ; 0                   ;
 ;     -- 6 input functions                    ; 104                 ;
 ;     -- 5 input functions                    ; 46                  ;
-;     -- 4 input functions                    ; 18                  ;
+;     -- 4 input functions                    ; 32                  ;
 ;     -- <=3 input functions                  ; 39                  ;
 ;                                             ;                     ;
 ; Dedicated logic registers                   ; 70                  ;
@@ -227,8 +227,8 @@ on the Quartus Prime software download page.
 ;                                             ;                     ;
 ; Maximum fan-out node                        ; counter:c|count[23] ;
 ; Maximum fan-out                             ; 47                  ;
-; Total fan-out                               ; 1293                ;
-; Average fan-out                             ; 3.48                ;
+; Total fan-out                               ; 1363                ;
+; Average fan-out                             ; 3.53                ;
 +---------------------------------------------+---------------------+
 
 
@@ -237,10 +237,12 @@ on the Quartus Prime software download page.
 +-----------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+----------------------------------------------------------------+---------------+--------------+
 ; Compilation Hierarchy Node  ; Combinational ALUTs ; Dedicated Logic Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name                                            ; Entity Name   ; Library Name ;
 +-----------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+----------------------------------------------------------------+---------------+--------------+
-; |picoMIPS4test              ; 207 (0)             ; 70 (0)                    ; 0                 ; 1          ; 47   ; 0            ; |picoMIPS4test                                                 ; picoMIPS4test ; work         ;
+; |picoMIPS4test              ; 221 (0)             ; 70 (0)                    ; 0                 ; 1          ; 47   ; 0            ; |picoMIPS4test                                                 ; picoMIPS4test ; work         ;
 ;    |counter:c|              ; 24 (24)             ; 24 (24)                   ; 0                 ; 0          ; 0    ; 0            ; |picoMIPS4test|counter:c                                       ; counter       ; work         ;
 ;    |hex7seg:digit0|         ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |picoMIPS4test|hex7seg:digit0                                  ; hex7seg       ; work         ;
 ;    |hex7seg:digit1|         ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |picoMIPS4test|hex7seg:digit1                                  ; hex7seg       ; work         ;
+;    |hex7seg:digit4|         ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |picoMIPS4test|hex7seg:digit4                                  ; hex7seg       ; work         ;
+;    |hex7seg:digit5|         ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |picoMIPS4test|hex7seg:digit5                                  ; hex7seg       ; work         ;
 ;    |picoMIPS:myDesign|      ; 169 (0)             ; 46 (0)                    ; 0                 ; 1          ; 0    ; 0            ; |picoMIPS4test|picoMIPS:myDesign                               ; picoMIPS      ; work         ;
 ;       |cpu:myDesign|        ; 169 (17)            ; 46 (0)                    ; 0                 ; 1          ; 0    ; 0            ; |picoMIPS4test|picoMIPS:myDesign|cpu:myDesign                  ; cpu           ; work         ;
 ;          |alu:iu|           ; 19 (19)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |picoMIPS4test|picoMIPS:myDesign|cpu:myDesign|alu:iu           ; alu           ; work         ;
@@ -2685,25 +2687,24 @@ Note: In order to hide this table in the UI and the text report file, please set
 ;     CLR               ; 6                           ;
 ;     ENA               ; 40                          ;
 ;     plain             ; 24                          ;
-; arriav_lcell_comb     ; 210                         ;
+; arriav_lcell_comb     ; 225                         ;
 ;     arith             ; 38                          ;
 ;         1 data inputs ; 23                          ;
 ;         2 data inputs ; 1                           ;
 ;         4 data inputs ; 1                           ;
 ;         5 data inputs ; 13                          ;
-;     normal            ; 172                         ;
-;         0 data inputs ; 1                           ;
-;         1 data inputs ; 3                           ;
+;     normal            ; 187                         ;
+;         1 data inputs ; 5                           ;
 ;         2 data inputs ; 7                           ;
 ;         3 data inputs ; 7                           ;
-;         4 data inputs ; 17                          ;
+;         4 data inputs ; 31                          ;
 ;         5 data inputs ; 33                          ;
 ;         6 data inputs ; 104                         ;
 ; arriav_mac            ; 1                           ;
 ; boundary_port         ; 47                          ;
 ;                       ;                             ;
 ; Max LUT depth         ; 10.10                       ;
-; Average LUT depth     ; 6.60                        ;
+; Average LUT depth     ; 6.37                        ;
 +-----------------------+-----------------------------+
 
 
@@ -2722,7 +2723,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 Info: *******************************************************************
 Info: Running Quartus Prime Analysis & Synthesis
     Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
-    Info: Processing started: Fri Feb 27 19:17:42 2026
+    Info: Processing started: Fri Feb 27 19:37:06 2026
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off picoMIPS4test -c picoMIPS4test
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
 Info (20030): Parallel compilation is enabled and will use 6 of the 6 processors detected
@@ -2770,39 +2771,24 @@ Info (12128): Elaborating entity "regs" for hierarchy "picoMIPS:myDesign|cpu:myD
 Info (12128): Elaborating entity "alu" for hierarchy "picoMIPS:myDesign|cpu:myDesign|alu:iu" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 94
 Info (12128): Elaborating entity "datamem" for hierarchy "picoMIPS:myDesign|cpu:myDesign|datamem:dmem" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 102
 Info (12128): Elaborating entity "signed_mult" for hierarchy "picoMIPS:myDesign|cpu:myDesign|signed_mult:mult" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 108
-Info (12128): Elaborating entity "hex7seg" for hierarchy "hex7seg:digit0" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/picoMIPS4test.sv Line: 27
+Info (12128): Elaborating entity "hex7seg" for hierarchy "hex7seg:digit0" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/picoMIPS4test.sv Line: 28
 Info (276014): Found 2 instances of uninferred RAM logic
     Info (276007): RAM logic "picoMIPS:myDesign|cpu:myDesign|datamem:dmem|RAM" is uninferred due to asynchronous read logic File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/data.sv Line: 11
     Info (276004): RAM logic "picoMIPS:myDesign|cpu:myDesign|prog:progMemory|progMem" is uninferred due to inappropriate RAM size File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/prog.sv Line: 12
 Warning (127007): Memory Initialization File or Hexadecimal (Intel-Format) File "C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/quartus/db/picoMIPS4test.ram0_prog_c2549942.hdl.mif" contains "don't care" values -- overwriting them with 0s
-Warning (13024): Output pins are stuck at VCC or GND
-    Warning (13410): Pin "HEX2[0]" is stuck at VCC File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/picoMIPS4test.sv Line: 8
-    Warning (13410): Pin "HEX2[1]" is stuck at VCC File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/picoMIPS4test.sv Line: 8
-    Warning (13410): Pin "HEX2[2]" is stuck at VCC File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/picoMIPS4test.sv Line: 8
-    Warning (13410): Pin "HEX2[3]" is stuck at VCC File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/picoMIPS4test.sv Line: 8
-    Warning (13410): Pin "HEX2[4]" is stuck at VCC File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/picoMIPS4test.sv Line: 8
-    Warning (13410): Pin "HEX2[5]" is stuck at VCC File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/picoMIPS4test.sv Line: 8
-    Warning (13410): Pin "HEX2[6]" is stuck at VCC File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/picoMIPS4test.sv Line: 8
-    Warning (13410): Pin "HEX3[0]" is stuck at VCC File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/picoMIPS4test.sv Line: 10
-    Warning (13410): Pin "HEX3[1]" is stuck at VCC File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/picoMIPS4test.sv Line: 10
-    Warning (13410): Pin "HEX3[2]" is stuck at VCC File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/picoMIPS4test.sv Line: 10
-    Warning (13410): Pin "HEX3[3]" is stuck at VCC File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/picoMIPS4test.sv Line: 10
-    Warning (13410): Pin "HEX3[4]" is stuck at VCC File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/picoMIPS4test.sv Line: 10
-    Warning (13410): Pin "HEX3[5]" is stuck at VCC File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/picoMIPS4test.sv Line: 10
-    Warning (13410): Pin "HEX3[6]" is stuck at VCC File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/picoMIPS4test.sv Line: 10
 Info (286030): Timing-Driven Synthesis is running
 Info (17049): 192 registers lost all their fanouts during netlist optimizations.
 Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
     Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
-Info (21057): Implemented 295 device resources after synthesis - the final resource count might be different
+Info (21057): Implemented 309 device resources after synthesis - the final resource count might be different
     Info (21058): Implemented 11 input pins
     Info (21059): Implemented 36 output pins
-    Info (21061): Implemented 247 logic cells
+    Info (21061): Implemented 261 logic cells
     Info (21062): Implemented 1 DSP elements
-Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 24 warnings
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 9 warnings
     Info: Peak virtual memory: 4898 megabytes
-    Info: Processing ended: Fri Feb 27 19:17:51 2026
-    Info: Elapsed time: 00:00:09
+    Info: Processing ended: Fri Feb 27 19:37:14 2026
+    Info: Elapsed time: 00:00:08
     Info: Total CPU time (on all processors): 00:00:17
 
 

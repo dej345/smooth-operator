@@ -71,14 +71,13 @@ void convolution(uint8_t i){
     // calculation
     int16_t tmp = 0; // temporary sum is 16-bit
 
-    tmp += W[i-2]*K[0];
-    tmp += W[i-1]*K[1];
-    tmp += W[i]*K[2];
-    tmp += W[i+1]*K[3];
-    tmp += W[i+2]*K[4];
-
-    //extract bits
-    S[i] = (int8_t)(tmp >> 7);
+    int8_t term0 = (int8_t)((W[i-2]*K[0]) >> 7);  // extract [14:7] per multiply
+    int8_t term1 = (int8_t)((W[i-1]*K[1]) >> 7);
+    int8_t term2 = (int8_t)((W[i]*K[2]) >> 7);
+    int8_t term3 = (int8_t)((W[i+1]*K[3]) >> 7);
+    int8_t term4 = (int8_t)((W[i+2]*K[4]) >> 7);
+    
+    S[i] = term0 + term1 + term2 + term3 + term4;
 }
 
 // Save calculated results to a .csv file to process in excel.
