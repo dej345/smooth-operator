@@ -13,7 +13,7 @@ logic [Isize:0] progMem[ (1<<Psize)-1:0];
 
 // get memory contents from file
 initial
-  $readmemh("../../prog/prog.hex", progMem);
+  $readmemh("../../prog/prog2.hex", progMem);
   
 // program memory read 
 always_comb

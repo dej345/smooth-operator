@@ -1,9 +1,6 @@
 //---------------------------------------------------------
 // File Name   : decoder.sv
 // Function    : picoMIPS instruction decoder 
-// Author: tjk
-// ver 2:  // NOP, ADD, ADDI, and branches
-// Last revised: 26 Oct 2012
 //---------------------------------------------------------
 
 `include "alucodes.sv"
@@ -16,15 +13,16 @@ module decoder(
     output logic [2:0] ALUfunc,
     output logic imm,
     output logic w,
-    output logic memread,      // load from data memory
-    output logic memwrite,     // store to data memory
-    output logic memtoreg,     // write memory data (not ALU result) to register
-    output logic mul_sel,      // select multiplier output
-    output logic swin          // select switch input
+    output logic memread,
+    output logic memwrite,
+    output logic memtoreg,
+    output logic mul_sel,
+    output logic swin
 );
 
     logic takeBranch;
-    always_comb begin
+    always_comb 
+    begin
         // defaults
         PCincr = 1'b1;
         PCabsbranch = 1'b0; PCrelbranch = 1'b0;
@@ -39,51 +37,41 @@ module decoder(
             `ADD, `SUB:  w = 1'b1;
             `ADDI, `SUBI: begin w = 1'b1; imm = 1'b1; end
 
-            `LW: begin          // Rd = RAM[Rs + imm]
+            `LW: begin
                 w = 1'b1;
                 imm = 1'b1;
                 memread = 1'b1;
                 memtoreg = 1'b1;
-                ALUfunc = `RADD; // use adder for address calc
+                ALUfunc = `RADD;
             end
 
-            `SW: begin          // RAM[Rs + imm] = Rd
+            `SW: begin
                 imm = 1'b1;
                 memwrite = 1'b1;
                 ALUfunc = `RADD;
             end
 
-            `MUL: begin         // Rd = multiply result
+            `MUL: begin
                 w = 1'b1;
                 mul_sel = 1'b1;
             end
 
-            `LI: begin          // Rd = immediate
+            `LI: begin
                 w = 1'b1;
                 imm = 1'b1;
-                ALUfunc = `RB;  // pass operand b through
+                ALUfunc = `RB;
             end
 
-            `SRA: begin         // Rd = Rd >>> imm
-                w = 1'b1;
-                imm = 1'b1;
-                // handled specially in ALU or datapath
-            end
-
-            `IN: begin          // Rd = switches
-                w = 1'b1;
-                swin = 1'b1;
-            end
-
-            // branches (unchanged)
-            `BEQ: takeBranch = flags[1];
-            `BNE: takeBranch = ~flags[1];
-            `BGE: takeBranch = ~flags[2];
-            `BLO: takeBranch = flags[0];
-            default: $error("unimplemented opcode %h", opcode);
+            // branches
+            `BEQ: takeBranch = flags[1];   // Z==1
+            `BNE: takeBranch = ~flags[1];  // Z==0
+            `BGE: takeBranch = ~flags[2];  // N==0
+            `BLO: takeBranch = flags[0];   // C==1
+            default: ;
         endcase
 
-        if (takeBranch) begin
+        if (takeBranch) 
+        begin
             PCincr = 1'b0;
             PCrelbranch = 1'b1;
         end
