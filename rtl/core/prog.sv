@@ -1,22 +1,18 @@
-//-----------------------------------------------------
-// File Name : prog.sv
-// Function : Program memory Psize x Isize - reads from file prog.hex
-// Author: tjk, 
-// Last rev. 24 Oct 2012
-//-----------------------------------------------------
-module prog #(parameter Psize = 5, Isize = 16) // psize - address width, Isize - instruction width
-(input logic [Psize-1:0] address,
-output logic [Isize:0] I); // I - instruction code
+// prog.sv - picoRISC Program Memory (ROM)
+// 32 x 16-bit instructions
+module prog #(parameter Psize = 5, Isize = 16)
+(
+    input  logic [Psize-1:0] address,
+    output logic [Isize-1:0] I
+);
 
-// program memory declaration, note: 1<<n is same as 2^n
-logic [Isize:0] progMem[ (1<<Psize)-1:0];
+    // FIXED: was [Isize:0] (17 bits), now [Isize-1:0] (16 bits)
+    logic [Isize-1:0] progMem [(1<<Psize)-1:0];
 
-// get memory contents from file
-initial
-  $readmemh("../prog/prog2.hex", progMem);
-  
-// program memory read 
-always_comb
-  I = progMem[address];
-  
-endmodule // end of module prog
+    initial
+        $readmemh("prog.hex", progMem);
+
+    always_comb
+        I = progMem[address];
+
+endmodule

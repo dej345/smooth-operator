@@ -1,6 +1,6 @@
 // cpu.sv - picoRISC CPU top level
 // 8-bit processor for Gaussian convolution
-// 16-bit instructions, 8 registers, wave ROM, kernel ROM, signed multiplier
+// 16-bit instructions, 8 registers, wave ROM, signed multiplier
 
 `include "alucodes.sv"
 
@@ -26,13 +26,13 @@ module cpu #(parameter n = 8)
     assign opcode  = instr[15:12];
     assign rd_addr = instr[11:9];
     assign rs_addr = instr[8:6];
-    assign imm    = instr[5:0];
+    assign imm     = instr[5:0];
     assign imm_ext = {{(n-6){imm[5]}}, imm};
 
     // Control signals
     logic PCincr, PCrelbranch, PCabsjump;
     logic [2:0] ALUfunc;
-    logic imm_sel, reg_write, mul_sel, rom_load, kern_load;
+    logic imm_sel, reg_write, mul_sel, rom_load;
     logic zero_flag;
 
     // Data paths
@@ -41,7 +41,6 @@ module cpu #(parameter n = 8)
     logic [n-1:0] alu_b;
     logic [n-1:0] alu_result;
     logic [n-1:0] rom_data;
-    logic [n-1:0] kern_data;
     logic signed [15:0] mul_out;
     logic [n-1:0] wdata;
 
@@ -50,12 +49,14 @@ module cpu #(parameter n = 8)
 
     // ---- Module Instantiations ----
 
+    // pc.sv ports: clk, reset, PCincr, PCabsbranch, PCrelbranch, Branchaddr, PCout
     pc #(.Psize(Psize)) progCounter (
-        .clk(clk), .reset(reset),
+        .clk(clk),
+        .reset(reset),
         .PCincr(PCincr),
+        .PCabsbranch(PCabsjump),   // decoder calls it PCabsjump, pc calls it PCabsbranch
         .PCrelbranch(PCrelbranch),
-        .PCabsjump(PCabsjump),
-        .BranchAddr(branch_offset),
+        .Branchaddr(branch_offset),
         .PCout(pc_out)
     );
 
@@ -74,8 +75,7 @@ module cpu #(parameter n = 8)
         .imm(imm_sel),
         .w(reg_write),
         .mul_sel(mul_sel),
-        .rom_load(rom_load),
-        .kern_load(kern_load)
+        .rom_load(rom_load)
     );
 
     regs #(.n(n)) gpr (
@@ -115,9 +115,7 @@ module cpu #(parameter n = 8)
 
     // Write-back MUX
     always_comb begin
-        if (kern_load)
-            wdata = kern_data;          // LK: from kernel ROM
-        else if (rom_load)
+        if (rom_load)
             wdata = rom_data;           // LW: from wave ROM
         else if (mul_sel)
             wdata = mul_out[14:7];      // MUL: bits [14:7] per spec

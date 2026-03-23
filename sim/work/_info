@@ -1,0 +1,325 @@
+m255
+K4
+z2
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dC:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/sim
+valu
+Z1 DXx6 sv_std 3 std 0 22 AD7iAPLo6nTIKk<N0eo=D3
+Z2 !s110 1774263735
+!i10b 1
+!s100 UQmX0Lb8el<I`]OfN1a][1
+I3lD9D=jMGS8]L=j1K;6VS2
+Z3 VDg1SIo80bB@j0V0VzS_@n1
+!s105 alu_sv_unit
+S1
+R0
+w1774259263
+8../rtl/core/alu.sv
+F../rtl/core/alu.sv
+L0 4
+Z4 OV;L;10.5b;63
+r1
+!s85 0
+31
+Z5 !s108 1774263735.000000
+!s107 ..\rtl\core\alucodes.sv|../rtl/core/alu.sv|
+!s90 -reportprogress|300|-sv|../rtl/core/alu.sv|
+!i113 1
+o-sv
+Z6 tCvgOpt 0
+vcounter
+R1
+Z7 !s110 1774263736
+!i10b 1
+!s100 lSPehiTGf]Xbf?R>hYHYZ1
+IZeC@Aim<SES59AJCKf5bU3
+R3
+!s105 counter_sv_unit
+S1
+R0
+w1769793737
+8../rtl/top/counter.sv
+F../rtl/top/counter.sv
+L0 2
+R4
+r1
+!s85 0
+31
+Z8 !s108 1774263736.000000
+!s107 ../rtl/top/counter.sv|
+!s90 -reportprogress|300|-sv|../rtl/top/counter.sv|
+!i113 1
+o-sv
+R6
+vcpu
+R1
+R7
+!i10b 1
+!s100 jUWKlFbdGZ69aJiVWHSg41
+I`Cf=?CKbz]4f:oL37DYF[0
+R3
+!s105 cpu_sv_unit
+S1
+R0
+w1774263247
+8../rtl/top/cpu.sv
+F../rtl/top/cpu.sv
+L0 7
+R4
+r1
+!s85 0
+31
+R8
+!s107 ../rtl/core/alucodes.sv|../rtl/top/cpu.sv|
+!s90 -reportprogress|300|-sv|+incdir+../rtl/core|../rtl/top/cpu.sv|
+!i113 1
+o-sv
+!s92 -sv +incdir+../rtl/core
+R6
+vdecoder
+R1
+R7
+!i10b 1
+!s100 [o4VSh>V:3N[5KH7cOA[J1
+IFV]jmoQWSK407S=kP`X:Q0
+R3
+!s105 decoder_sv_unit
+S1
+R0
+w1774258989
+8../rtl/core/decoder.sv
+F../rtl/core/decoder.sv
+L0 5
+R4
+r1
+!s85 0
+31
+R8
+!s107 ..\rtl\core\opcodes.sv|..\rtl\core\alucodes.sv|../rtl/core/decoder.sv|
+!s90 -reportprogress|300|-sv|../rtl/core/decoder.sv|
+!i113 1
+o-sv
+R6
+vhex7seg
+R1
+R7
+!i10b 1
+!s100 `cHhGK8<6:R[5Q6V`l62z1
+I25ljboYg]Fi4bT8`LJ7FL1
+R3
+!s105 sevenseg_sv_unit
+S1
+R0
+w1772216126
+8../rtl/top/sevenseg.sv
+F../rtl/top/sevenseg.sv
+L0 20
+R4
+r1
+!s85 0
+31
+R8
+!s107 ../rtl/top/sevenseg.sv|
+!s90 -reportprogress|300|-sv|../rtl/top/sevenseg.sv|
+!i113 1
+o-sv
+R6
+vpc
+R1
+R2
+!i10b 1
+!s100 hk0go6Aja41j]aZNfO6oe3
+IYCmiB>`7W8la;P;1RGF5Q1
+R3
+!s105 pc_sv_unit
+S1
+R0
+w1774258285
+8../rtl/core/pc.sv
+F../rtl/core/pc.sv
+L0 2
+R4
+r1
+!s85 0
+31
+R5
+!s107 ../rtl/core/pc.sv|
+!s90 -reportprogress|300|-sv|../rtl/core/pc.sv|
+!i113 1
+o-sv
+R6
+vpicoMIPS
+R1
+R7
+!i10b 1
+!s100 UePa3dE8lcDMIJ>NbK30P3
+In0BW[DnRc@DHo3EeK_d;>0
+R3
+!s105 picoMIPS_sv_unit
+S1
+R0
+w1772218948
+8../rtl/top/picoMIPS.sv
+F../rtl/top/picoMIPS.sv
+L0 1
+R4
+r1
+!s85 0
+31
+R8
+!s107 ../rtl/top/picoMIPS.sv|
+!s90 -reportprogress|300|-sv|../rtl/top/picoMIPS.sv|
+!i113 1
+o-sv
+R6
+npico@m@i@p@s
+vpicoMIPS4test
+R1
+R7
+!i10b 1
+!s100 l5hV9OJ:5_LJF8Jc^E?QS1
+IfoNIdf_zP?X;2D?Q?3hz_2
+R3
+!s105 picoMIPS4test_sv_unit
+S1
+R0
+w1773245299
+8../rtl/top/picoMIPS4test.sv
+F../rtl/top/picoMIPS4test.sv
+L0 2
+R4
+r1
+!s85 0
+31
+R8
+!s107 ../rtl/top/picoMIPS4test.sv|
+!s90 -reportprogress|300|-sv|../rtl/top/picoMIPS4test.sv|
+!i113 1
+o-sv
+R6
+npico@m@i@p@s4test
+vprog
+R1
+R2
+!i10b 1
+!s100 2@UeM?ZOiQUDO98i:k9R;2
+IgTGdWUQ[k[DEaP[m0:`bX2
+R3
+!s105 prog_sv_unit
+S1
+R0
+w1774263267
+8../rtl/core/prog.sv
+F../rtl/core/prog.sv
+L0 3
+R4
+r1
+!s85 0
+31
+R5
+!s107 ../rtl/core/prog.sv|
+!s90 -reportprogress|300|-sv|../rtl/core/prog.sv|
+!i113 1
+o-sv
+R6
+vregs
+R1
+R7
+!i10b 1
+!s100 h4nl];iS9zS674^SKU5FI1
+I3ZYDCo_1HanFbAH7V3eQo2
+R3
+!s105 regs_sv_unit
+S1
+R0
+w1774258976
+8../rtl/core/regs.sv
+F../rtl/core/regs.sv
+L0 3
+R4
+r1
+!s85 0
+31
+R8
+!s107 ../rtl/core/regs.sv|
+!s90 -reportprogress|300|-sv|../rtl/core/regs.sv|
+!i113 1
+o-sv
+R6
+vsigned_mult
+R1
+R7
+!i10b 1
+!s100 g1JV_n70:eT6;N_U<XOR70
+Ijd0S>4eoh^[I;9gn6>0Zc0
+R3
+!s105 multiplier_sv_unit
+S1
+R0
+w1772205946
+8../rtl/core/multiplier.sv
+F../rtl/core/multiplier.sv
+L0 2
+R4
+r1
+!s85 0
+31
+R8
+!s107 ../rtl/core/multiplier.sv|
+!s90 -reportprogress|300|-sv|../rtl/core/multiplier.sv|
+!i113 1
+o-sv
+R6
+vtb_cpu
+R1
+R7
+!i10b 1
+!s100 6ZJQBCbYS7AUSXSa_mNgY2
+IM@D7X7[GEL_XD;Y]VLfRm0
+R3
+!s105 tb_cpu_sv_unit
+S1
+R0
+w1774263719
+8../tb/tb_cpu.sv
+F../tb/tb_cpu.sv
+L0 6
+R4
+r1
+!s85 0
+31
+R8
+!s107 ../tb/tb_cpu.sv|
+!s90 -reportprogress|300|-sv|../tb/tb_cpu.sv|
+!i113 1
+o-sv
+R6
+vwaverom
+R1
+R7
+!i10b 1
+!s100 _OJXdFINDTXi];Pk^HzfL3
+I=NddGMQ02;[Gc4gXB0b;J0
+R3
+!s105 waverom_sv_unit
+S1
+R0
+w1774208552
+8../rtl/core/waverom.sv
+F../rtl/core/waverom.sv
+L0 2
+R4
+r1
+!s85 0
+31
+R8
+!s107 ../rtl/core/waverom.sv|
+!s90 -reportprogress|300|-sv|../rtl/core/waverom.sv|
+!i113 1
+o-sv
+R6
