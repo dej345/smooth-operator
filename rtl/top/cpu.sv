@@ -1,128 +1,128 @@
-//------------------------------------
-// File Name   : cpu.sv
-// Function    : picoMIPS CPU top level encapsulating module
-//------------------------------------
+// cpu.sv - picoRISC CPU top level
+// 8-bit processor for Gaussian convolution
+// 16-bit instructions, 8 registers, wave ROM, kernel ROM, signed multiplier
 
-`include "../core/alucodes.sv"
-module cpu #( parameter n = 8) // data bus width
-(input logic clk,  
-  input reset,                   // master reset (active high internally)
-  input logic [n-1:0] sw,       // SW[7:0] = index i
-  input logic sw8,               // SW[8] = handshake
-  output logic[n-1:0] outport   // output port (to LEDs)
-);       
+`include "alucodes.sv"
 
-// ALU
-logic [2:0] ALUfunc;
-logic [3:0] flags;
-logic imm;
-logic [n-1:0] Alub;
-
-// registers
-logic [n-1:0] Rdata1, Rdata2, Wdata;
-logic w;
-
-// Program Counter 
-parameter Psize = 6; // up to 64 instructions
-logic PCincr, PCabsbranch, PCrelbranch;
-logic [Psize-1 : 0] ProgAddress;
-
-// Program Memory
-parameter Isize = n+16; // instruction width = 24
-logic [Isize:0] I;
-
-// Data Memory
-logic memwrite, memtoreg;
-logic [n-1:0] ALUresult;
-logic [n-1:0] mem_readdata;
-
-// Multiplier
-logic mul_sel;
-logic signed [15:0] mul_out;
-
-// Switch input (unused IN instruction signal — kept for compatibility)
-logic swin;
-
-// Register output for LEDs
-logic [n-1:0] outport_reg;
-
-
-// module instantiations
-pc  #(.Psize(Psize)) progCounter (
-    .clk(clk), .reset(reset),
-    .PCincr(PCincr),
-    .PCabsbranch(PCabsbranch),
-    .PCrelbranch(PCrelbranch),
-    .Branchaddr(I[Psize-1:0]), 
-    .PCout(ProgAddress)
+module cpu #(parameter n = 8)
+(
+    input  logic clk,
+    input  logic reset,
+    input  logic [n-1:0] sw,
+    input  logic sw8,
+    output logic [n-1:0] outport
 );
 
-prog #(.Psize(Psize), .Isize(Isize)) 
-    progMemory (.address(ProgAddress), .I(I));
+    parameter Psize = 5;   // 5-bit PC = 32 slots
+    parameter Isize = 16;  // 16-bit instructions
 
-decoder D (
-    .opcode(I[Isize-1:Isize-6]),
-    .PCincr(PCincr),
-    .PCabsbranch(PCabsbranch), 
-    .PCrelbranch(PCrelbranch),
-    .flags(flags),
-    .ALUfunc(ALUfunc), .imm(imm), .w(w),
-    .memread(), // not used
-    .memwrite(memwrite),
-    .memtoreg(memtoreg),
-    .mul_sel(mul_sel),
-    .swin(swin)
-);
+    // Instruction fields
+    logic [Isize-1:0] instr;
+    logic [3:0]  opcode;
+    logic [2:0]  rd_addr, rs_addr;
+    logic [5:0]  imm;
+    logic [n-1:0] imm_ext; // sign extension
 
-regs #(.n(n)) gpr (
-    .clk(clk), .w(w),
-    .Wdata(Wdata),
-    .Raddr2(I[Isize-7:Isize-11]),   // Rd
-    .Raddr1(I[Isize-12:Isize-16]),  // Rs
-    .Rdata1(Rdata1), .Rdata2(Rdata2),
-    // hardwired inputs
-    .sw(sw),                         // SW[7:0] accessible via %1
-    .sw8(sw8),                       // SW[8] accessible via %2
-    // dedicated output
-    .outport_reg(outport_reg)        // always outputs register %7
-);
+    assign opcode  = instr[15:12];
+    assign rd_addr = instr[11:9];
+    assign rs_addr = instr[8:6];
+    assign imm    = instr[5:0];
+    assign imm_ext = {{(n-6){imm[5]}}, imm};
 
-alu #(.n(n)) iu (
-    .a(Rdata1), .b(Alub),
-    .func(ALUfunc), .flags(flags),
-    .result(ALUresult)
-);
+    // Control signals
+    logic PCincr, PCrelbranch, PCabsjump;
+    logic [2:0] ALUfunc;
+    logic imm_sel, reg_write, mul_sel, rom_load, kern_load;
+    logic zero_flag;
 
-datamem #(.n(n)) dmem (
-    .clk(clk),
-    .memwrite(memwrite),
-    .address(ALUresult),
-    .writedata(Rdata2),
-    .readdata(mem_readdata)
-);
+    // Data paths
+    logic [Psize-1:0] pc_out;
+    logic [n-1:0] rs_data, rd_data;
+    logic [n-1:0] alu_b;
+    logic [n-1:0] alu_result;
+    logic [n-1:0] rom_data;
+    logic [n-1:0] kern_data;
+    logic signed [15:0] mul_out;
+    logic [n-1:0] wdata;
 
-signed_mult mult (
-    .a(Rdata1),                // Rs
-    .b(Rdata2),                // Rd
-    .out(mul_out)
-);
+    // Branch address (use lower Psize bits of imm)
+    wire [Psize-1:0] branch_offset = imm[Psize-1:0];
 
-// immediate operand MUX
-assign Alub = (imm ? I[n-1:0] : Rdata2);
+    // ---- Module Instantiations ----
 
-// write-back MUX: selects what gets written to register file
-always_comb begin
-    if (swin)
-        Wdata = sw;                     // IN instruction (kept for compatibility)
-    else if (memtoreg)
-        Wdata = mem_readdata;           // LW: from data memory
-    else if (mul_sel)
-        Wdata = mul_out[14:7];          // MUL: bits [14:7] per spec
-    else
-        Wdata = ALUresult;              // default: ALU result
-end
+    pc #(.Psize(Psize)) progCounter (
+        .clk(clk), .reset(reset),
+        .PCincr(PCincr),
+        .PCrelbranch(PCrelbranch),
+        .PCabsjump(PCabsjump),
+        .BranchAddr(branch_offset),
+        .PCout(pc_out)
+    );
 
-// LED output: always shows register %7 (stable during branches)
-assign outport = outport_reg;
+    prog #(.Psize(Psize), .Isize(Isize)) progMemory (
+        .address(pc_out),
+        .I(instr)
+    );
+
+    decoder dec (
+        .opcode(opcode),
+        .zero_flag(zero_flag),
+        .PCincr(PCincr),
+        .PCrelbranch(PCrelbranch),
+        .PCabsjump(PCabsjump),
+        .ALUfunc(ALUfunc),
+        .imm(imm_sel),
+        .w(reg_write),
+        .mul_sel(mul_sel),
+        .rom_load(rom_load),
+        .kern_load(kern_load)
+    );
+
+    regs #(.n(n)) gpr (
+        .clk(clk), .w(reg_write),
+        .Wdata(wdata),
+        .Raddr1(rs_addr),
+        .Raddr2(rd_addr),
+        .Rdata1(rs_data),
+        .Rdata2(rd_data),
+        .sw(sw), .sw8(sw8),
+        .outport(outport)
+    );
+
+    // ALU B-input mux: immediate or Rd
+    assign alu_b = imm_sel ? imm_ext : rd_data;
+
+    alu #(.n(n)) iu (
+        .a(rs_data),
+        .b(alu_b),
+        .func(ALUfunc),
+        .result(alu_result),
+        .zero_flag(zero_flag)
+    );
+
+    // Wave ROM: address = ALU result (Rs + imm for LW)
+    waverom #(.n(n)) wROM (
+        .address(alu_result),
+        .data(rom_data)
+    );
+
+    // Signed multiplier: Rs * Rd
+    signed_mult mult (
+        .a(rs_data),
+        .b(rd_data),
+        .out(mul_out)
+    );
+
+    // Write-back MUX
+    always_comb begin
+        if (kern_load)
+            wdata = kern_data;          // LK: from kernel ROM
+        else if (rom_load)
+            wdata = rom_data;           // LW: from wave ROM
+        else if (mul_sel)
+            wdata = mul_out[14:7];      // MUL: bits [14:7] per spec
+        else
+            wdata = alu_result;         // default: ALU result
+    end
 
 endmodule

@@ -37,3 +37,12 @@ to what I am working on at the moment.
 Here I am collecting different design thoughts I could try.
 * Remove absolute branching (results in 1 mux 1 adder)
 * Remove relative branching (results in 1 mux larger instruction overhead - NISC possibly?)
+
+**Pseudocode**
+
+1. Wait by polling the switch SW8 until the index i is entered on the switches SW0-SW7. 
+Wait while SW8=0. When SW8 becomes 1 (SW8=1) read the index i from SW0-SW7. 
+2. Execute the Gaussian convolution equation for sample W[i] of the noisy waveform and 
+display the result S[i] on LED0-LED7. 
+3. Wait until SW8 becomes 0 while displaying the result. 
+4. Go to step 1.

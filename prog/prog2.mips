@@ -1,68 +1,52 @@
-# parsing the c program by hand into assembly
-# then into hex (depends on which ISA I end up in)
-
-# other possible ISAs: RISC or NISC
-# most likely will make a RISC version then NISC
-
-# void convolution(uint8_t i)
-# S[i] = (W[i-2]*K[0] + W[i-1]*K[1] + W[i]*K[2] + W[i+1]*K[3] + W[i+2]*K[4]) >> 7
+# prog2.mips - Gaussian smoothing convolution (picoRISC)
+# Pseudocode:
+#   1. Poll SW8=1, read index i from SW[7:0]
+#   2. Compute S[i] = sum of W[i+k]*K[k], display on LEDs
+#   3. Poll SW8=0 while displaying result
+#   4. Go to step 1
 #
-# Register allocation:
-#   $r1 = i (input argument)
-#   $r2 = address pointer / temp
-#   $r3 = W[i+offset] value (loaded from memory)
-#   $r4 = K[j] value
-#   $r5:$r6 = running 16-bit accumulator (high:low)
-#   $r7 = temp for multiply result
+# Kernel: K = [4, 16, 22, 16, 4] (embedded as LI immediates)
+# Each MUL extracts bits [14:7] from signed 16-bit product
+#
+# Registers: R0=0, R1=SW[7:0], R2=SW8, R3=sample, R4=kernel, R6=acc, R7=LED
 
-# --- Base addresses (example) ---
-# W[] starts at address 0x00
-# K[] starts at address 0x80 (or wherever in data memory)
-# S[] starts at address 0x40
+# Step 1: Poll SW8
+POLL_HIGH:
+    beq   R2, R0, POLL_HIGH    # while SW8 == 0, keep polling
 
-MAIN:
-    in    $r1, SW       # read i from switch port (memory-mapped I/O)
+# Step 2: Convolution
+    li    R6, 0                 # acc = 0
 
-    # Clear accumulator
-    xor   $r6, $r6, $r6       # acc = 0
+    lw    R3, R1, -2            # R3 = W[i-2]
+    li    R4, 4                 # R4 = K[0] = 4
+    mul   R3, R4                # R3 = (R4 * R3)[14:7]
+    add   R6, R3                # acc += term0
 
-    # Term 0: W[i-2] * K[0]
-    addi  $r2, $r1, -2
-    lw    $r3, 0($r2)         # $r3 = W[i-2]
-    li    $r4, 17
-    mul   $r7, $r3, $r4
-    add   $r6, $r6, $r7
+    lw    R3, R1, -1            # R3 = W[i-1]
+    li    R4, 16                # R4 = K[1] = 16
+    mul   R3, R4                # R3 = (R4 * R3)[14:7]
+    add   R6, R3                # acc += term1
 
-    # Term 1: W[i-1] * K[1]
-    addi  $r2, $r1, -1
-    lw    $r3, 0($r2)
-    li    $r4, 29
-    mul   $r7, $r3, $r4
-    add   $r6, $r6, $r7
+    lw    R3, R1, 0             # R3 = W[i]
+    li    R4, 22                # R4 = K[2] = 22
+    mul   R3, R4                # R3 = (R4 * R3)[14:7]
+    add   R6, R3                # acc += term2
 
-    # Term 2: W[i] * K[2]
-    lw    $r3, 0($r1)
-    li    $r4, 35
-    mul   $r7, $r3, $r4
-    add   $r6, $r6, $r7
+    lw    R3, R1, 1             # R3 = W[i+1]
+    li    R4, 16                # R4 = K[3] = 16
+    mul   R3, R4                # R3 = (R4 * R3)[14:7]
+    add   R6, R3                # acc += term3
 
-    # Term 3: W[i+1] * K[3]
-    addi  $r2, $r1, 1
-    lw    $r3, 0($r2)
-    li    $r4, 29
-    mul   $r7, $r3, $r4
-    add   $r6, $r6, $r7
+    lw    R3, R1, 2             # R3 = W[i+2]
+    li    R4, 4                 # R4 = K[4] = 4
+    mul   R3, R4                # R3 = (R4 * R3)[14:7]
+    add   R6, R3                # acc += term4
 
-    # Term 4: W[i+2] * K[4]
-    addi  $r2, $r1, 2
-    lw    $r3, 0($r2)
-    li    $r4, 17
-    mul   $r7, $r3, $r4
-    add   $r6, $r6, $r7
+    mov   R7, R6                # LED = acc
 
-    # Shift right by 7
-    sra   $r6, $r6, 7
+# Step 3: Poll SW8=0
+POLL_LOW:
+    bne   R2, R0, POLL_LOW     # while SW8 == 1, keep polling
 
-    # Output result
-    out   LED, $r6            # display S[i] on LEDs (or store to memory)
-    halt
+# Step 4: Restart
+    j     POLL_HIGH

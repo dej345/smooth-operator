@@ -1,11 +1,5 @@
-//-----------------------------------------------------
-// File Name : pc.sv
-// Function : picoMIPS Program Counter
-// functions: increment, absolute and relative branches
-// Author: tjk
-// Last rev. 24 Oct 2012
-//-----------------------------------------------------
-module pc #(parameter Psize = 6) // up to 64 instructions
+// pc.sv - picoRISC Program Counter
+module pc #(parameter Psize = 5) // up to 32 instructions
 (input logic clk, reset, PCincr, PCabsbranch, PCrelbranch,
  input logic [Psize-1:0] Branchaddr,
  output logic [Psize-1 : 0] PCout

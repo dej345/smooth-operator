@@ -10,9 +10,8 @@ int8_t W[MAX_SAMPLES];
 int8_t S[MAX_SAMPLES];
 int num_samples = 0;
 
-//  5-point Gaussian kernel: [0.1358, 0.2284, 0.2717, 0.2284, 0.1358]
-//  they are scaled by 7 bits resulting in 8-bit integer part (unsigned)
-const uint8_t K[5] = {17, 29, 35, 29, 17};
+//  5-point Gaussian kernel
+const uint8_t K[5] = {4, 16, 22, 16, 4};
 
 
 void read_hex_file(const char *filename);
