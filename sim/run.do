@@ -18,15 +18,14 @@ vlog -sv ../rtl/core/alucodes.sv
 vlog -sv ../rtl/core/opcodes.sv
 vlog -sv ../rtl/core/alu.sv
 vlog -sv ../rtl/core/pc.sv
-vlog -sv ../rtl/core/prog.sv
+vlog -sv +define+MODEL_SIM ../rtl/core/prog.sv
 vlog -sv ../rtl/core/regs.sv
-vlog -sv ../rtl/core/waverom.sv
+vlog -sv +define+MODEL_SIM ../rtl/core/rom.sv
 vlog -sv ../rtl/core/multiplier.sv
 vlog -sv ../rtl/core/decoder.sv
 
 # Compile RTL - top-level modules
-# +incdir resolves `include "alucodes.sv" inside cpu.sv to ../rtl/core/alucodes.sv
-vlog -sv +incdir+../rtl/core ../rtl/top/cpu.sv
+vlog -sv ../rtl/top/cpu.sv
 vlog -sv ../rtl/top/picoMIPS.sv
 vlog -sv ../rtl/top/counter.sv
 vlog -sv ../rtl/top/picoMIPS4test.sv
@@ -65,7 +64,7 @@ add wave /tb_cpu/DUT/myDesign/alu_result
 add wave /tb_cpu/DUT/myDesign/zero_flag
 
 add wave -divider "WAVE ROM"
-add wave /tb_cpu/DUT/myDesign/wROM/address
+add wave /tb_cpu/DUT/myDesign/waverom/address
 add wave /tb_cpu/DUT/myDesign/rom_data
 
 add wave -divider "MULTIPLIER"

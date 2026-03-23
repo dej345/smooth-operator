@@ -9,8 +9,13 @@ module prog #(parameter Psize = 5, Isize = 16)
     // FIXED: was [Isize:0] (17 bits), now [Isize-1:0] (16 bits)
     logic [Isize-1:0] progMem [(1<<Psize)-1:0];
 
-    initial
+    initial begin
+    `ifdef MODEL_SIM
         $readmemh("prog.hex", progMem);
+    `else
+        $readmemh("../../prog/prog.hex", progMem);
+    `endif
+    end
 
     always_comb
         I = progMem[address];

@@ -88,11 +88,6 @@ module decoder (
                 ALUfunc = `ALU_PASS_A;
             end
 
-            `OP_J: begin
-                PCincr = 1'b0;
-                PCabsjump = 1'b1;
-            end
-
             default: ;
         endcase
     end

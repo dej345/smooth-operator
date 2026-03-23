@@ -13,4 +13,3 @@
 `define OP_BEQ    4'b1000  // if Rs == Rd, PC += sign_ext(imm)
 `define OP_BNE    4'b1001  // if Rs != Rd, PC += sign_ext(imm)
 `define OP_MOV    4'b1010  // Rd = Rs
-`define OP_J      4'b1011  // PC = imm[4:0]

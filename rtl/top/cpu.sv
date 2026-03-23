@@ -2,7 +2,7 @@
 // 8-bit processor for Gaussian convolution
 // 16-bit instructions, 8 registers, wave ROM, signed multiplier
 
-`include "alucodes.sv"
+`include "../core/alucodes.sv"
 
 module cpu #(parameter n = 8)
 (
@@ -30,7 +30,7 @@ module cpu #(parameter n = 8)
     assign imm_ext = {{(n-6){imm[5]}}, imm};
 
     // Control signals
-    logic PCincr, PCrelbranch, PCabsjump;
+    logic PCincr, PCrelbranch;
     logic [2:0] ALUfunc;
     logic imm_sel, reg_write, mul_sel, rom_load;
     logic zero_flag;
@@ -54,7 +54,6 @@ module cpu #(parameter n = 8)
         .clk(clk),
         .reset(reset),
         .PCincr(PCincr),
-        .PCabsbranch(PCabsjump),   // decoder calls it PCabsjump, pc calls it PCabsbranch
         .PCrelbranch(PCrelbranch),
         .Branchaddr(branch_offset),
         .PCout(pc_out)
@@ -101,7 +100,7 @@ module cpu #(parameter n = 8)
     );
 
     // Wave ROM: address = ALU result (Rs + imm for LW)
-    waverom #(.n(n)) wROM (
+    rom #(.n(n)) waverom (
         .address(alu_result),
         .data(rom_data)
     );
