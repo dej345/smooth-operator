@@ -141,7 +141,6 @@ set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/core/pc.sv
 set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/core/opcodes.sv
 set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/core/multiplier.sv
 set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/core/decoder.sv
-set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/core/data.sv
 set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/core/alucodes.sv
 set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/core/alu.sv
 set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/top/sevenseg.sv

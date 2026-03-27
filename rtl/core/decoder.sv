@@ -1,13 +1,13 @@
-// decoder.sv - picoRISC instruction decoder
+// decoder.sv - picoRISC
 `include "alucodes.sv"
 `include "opcodes.sv"
 
 module decoder (
     input  logic [3:0] opcode,
-    input  logic       zero_flag,
+    input  logic       rs_is_zero,   // Rs == 0 (from register read)
 
-    output logic       PCincr, PCrelbranch, PCabsjump,
-    output logic [2:0] ALUfunc,
+    output logic       PCincr, PCrelbranch,
+    output logic [1:0] ALUfunc,
     output logic       imm,
     output logic       w,
     output logic       mul_sel,
@@ -17,7 +17,6 @@ module decoder (
     always_comb begin
         PCincr      = 1'b1;
         PCrelbranch = 1'b0;
-        PCabsjump   = 1'b0;
         ALUfunc     = `ALU_PASS_A;
         imm         = 1'b0;
         w           = 1'b0;
@@ -25,28 +24,9 @@ module decoder (
         rom_load    = 1'b0;
 
         case (opcode)
-            `OP_NOP: ;
-
             `OP_ADD: begin
                 w = 1'b1;
                 ALUfunc = `ALU_ADD;
-            end
-
-            `OP_ADDI: begin
-                w = 1'b1;
-                imm = 1'b1;
-                ALUfunc = `ALU_ADD;
-            end
-
-            `OP_SUB: begin
-                w = 1'b1;
-                ALUfunc = `ALU_SUB;
-            end
-
-            `OP_SUBI: begin
-                w = 1'b1;
-                imm = 1'b1;
-                ALUfunc = `ALU_SUB;
             end
 
             `OP_LI: begin
@@ -67,17 +47,15 @@ module decoder (
                 mul_sel = 1'b1;
             end
 
-            `OP_BEQ: begin
-                ALUfunc = `ALU_SUB;
-                if (zero_flag) begin
+            `OP_BEQZ: begin
+                if (rs_is_zero) begin
                     PCincr = 1'b0;
                     PCrelbranch = 1'b1;
                 end
             end
 
-            `OP_BNE: begin
-                ALUfunc = `ALU_SUB;
-                if (~zero_flag) begin
+            `OP_BNEZ: begin
+                if (~rs_is_zero) begin
                     PCincr = 1'b0;
                     PCrelbranch = 1'b1;
                 end

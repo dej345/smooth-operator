@@ -1,7 +1,4 @@
-// cpu.sv - picoRISC CPU top level
-// 8-bit processor for Gaussian convolution
-// 16-bit instructions, 8 registers, wave ROM, signed multiplier
-
+// cpu.sv - picoRISC
 `include "../core/alucodes.sv"
 
 module cpu #(parameter n = 8)
@@ -13,15 +10,15 @@ module cpu #(parameter n = 8)
     output logic [n-1:0] outport
 );
 
-    parameter Psize = 5;   // 5-bit PC = 32 slots
-    parameter Isize = 16;  // 16-bit instructions
+    parameter Psize = 5;
+    parameter Isize = 16;
 
     // Instruction fields
     logic [Isize-1:0] instr;
     logic [3:0]  opcode;
     logic [2:0]  rd_addr, rs_addr;
     logic [5:0]  imm;
-    logic [n-1:0] imm_ext; // sign extension
+    logic [n-1:0] imm_ext;
 
     assign opcode  = instr[15:12];
     assign rd_addr = instr[11:9];
@@ -31,9 +28,8 @@ module cpu #(parameter n = 8)
 
     // Control signals
     logic PCincr, PCrelbranch;
-    logic [2:0] ALUfunc;
+    logic [1:0] ALUfunc;
     logic imm_sel, reg_write, mul_sel, rom_load;
-    logic zero_flag;
 
     // Data paths
     logic [Psize-1:0] pc_out;
@@ -44,15 +40,16 @@ module cpu #(parameter n = 8)
     logic signed [15:0] mul_out;
     logic [n-1:0] wdata;
 
-    // Branch address (use lower Psize bits of imm)
+    // Zero detect on Rs for BEQZ/BNEZ
+    logic rs_is_zero;
+    assign rs_is_zero = (rs_data == {n{1'b0}});
+
     wire [Psize-1:0] branch_offset = imm[Psize-1:0];
 
-    // ---- Module Instantiations ----
+    // ---- Modules ----
 
-    // pc.sv ports: clk, reset, PCincr, PCabsbranch, PCrelbranch, Branchaddr, PCout
     pc #(.Psize(Psize)) progCounter (
-        .clk(clk),
-        .reset(reset),
+        .clk(clk), .reset(reset),
         .PCincr(PCincr),
         .PCrelbranch(PCrelbranch),
         .Branchaddr(branch_offset),
@@ -66,10 +63,9 @@ module cpu #(parameter n = 8)
 
     decoder dec (
         .opcode(opcode),
-        .zero_flag(zero_flag),
+        .rs_is_zero(rs_is_zero),
         .PCincr(PCincr),
         .PCrelbranch(PCrelbranch),
-        .PCabsjump(PCabsjump),
         .ALUfunc(ALUfunc),
         .imm(imm_sel),
         .w(reg_write),
@@ -88,24 +84,21 @@ module cpu #(parameter n = 8)
         .outport(outport)
     );
 
-    // ALU B-input mux: immediate or Rd
     assign alu_b = imm_sel ? imm_ext : rd_data;
 
     alu #(.n(n)) iu (
         .a(rs_data),
         .b(alu_b),
         .func(ALUfunc),
-        .result(alu_result),
-        .zero_flag(zero_flag)
+        .result(alu_result)
     );
 
-    // Wave ROM: address = ALU result (Rs + imm for LW)
-    rom #(.n(n)) waverom (
+    // Wave ROM: module is called "rom", file is rom.sv
+    rom #(.n(n)) wROM (
         .address(alu_result),
         .data(rom_data)
     );
 
-    // Signed multiplier: Rs * Rd
     signed_mult mult (
         .a(rs_data),
         .b(rd_data),
@@ -115,11 +108,11 @@ module cpu #(parameter n = 8)
     // Write-back MUX
     always_comb begin
         if (rom_load)
-            wdata = rom_data;           // LW: from wave ROM
+            wdata = rom_data;
         else if (mul_sel)
-            wdata = mul_out[14:7];      // MUL: bits [14:7] per spec
+            wdata = mul_out[14:7];
         else
-            wdata = alu_result;         // default: ALU result
+            wdata = alu_result;
     end
 
 endmodule

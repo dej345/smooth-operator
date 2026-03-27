@@ -1,10 +1,10 @@
-Analysis & Synthesis Status : Successful - Mon Mar 23 11:49:21 2026
+Analysis & Synthesis Status : Successful - Fri Mar 27 14:02:31 2026
 Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
 Revision Name : picoMIPS4test
 Top-level Entity Name : picoMIPS4test
 Family : Cyclone V
 Logic utilization (in ALMs) : N/A
-Total registers : 61
+Total registers : 53
 Total pins : 47
 Total virtual pins : 0
 Total block memory bits : 0

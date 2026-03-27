@@ -1,0 +1,55 @@
+# ============================
+# Quartus II / Prime
+# ============================
+db/
+incremental_db/
+output_files/
+simulation/
+timing/
+*.qws
+*.bak
+*.done
+*.jdi
+*.pin
+*.sld
+*.srf
+*.rpt
+*.summary
+*.smsg
+*.pof
+*.sof
+*.jic
+*.map
+*.fit
+*.asm
+*.sta
+*.flow
+*.qar
+c5_pin_model_dump.txt
+*.cdf
+
+# ============================
+# ModelSim / QuestaSim
+# ============================
+sim/work/
+sim/modelsim.ini
+sim/*.wlf
+sim/*.vcd
+sim/*.vstf
+sim/*.ucdb
+sim/transcript
+sim/vsim.wlf
+sim/*.cr.mti
+sim/prog.hex
+sim/wave.hex
+
+# ============================
+# OS / Editor
+# ============================
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/

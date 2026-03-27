@@ -23,12 +23,11 @@ module picoMIPS4test(
       .LED(LED)
   );
 
-  // display logic
-  /* input switches */
+  // input switches
   hex7seg digit0 (.hex(SW[3:0]),  .seg(HEX0));  // ones (low nibble)
   hex7seg digit1 (.hex(SW[7:4]),  .seg(HEX1));  // tens (high nibble)
 
-  /* output signal */
+  // output signal
   hex7seg digit4 (.hex(LED[3:0]),  .seg(HEX4));  // ones (low nibble)
   hex7seg digit5 (.hex(LED[7:4]),  .seg(HEX5));  // tens (high nibble)
 
