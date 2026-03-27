@@ -1,23 +1,22 @@
-// decoder.sv - picoRISC
-`include "alucodes.sv"
+// decoder.sv - picoRISC v7 decoder
+// BEQZ/BNEZ always test SW8 (hardwired, not from register file)
 `include "opcodes.sv"
 
 module decoder (
-    input  logic [3:0] opcode,
-    input  logic       rs_is_zero,   // Rs == 0 (from register read)
+    input  logic [2:0] opcode,
+    input  logic       sw8,          // directly wired, not via register file
 
     output logic       PCincr, PCrelbranch,
-    output logic [1:0] ALUfunc,
-    output logic       imm,
-    output logic       w,
-    output logic       mul_sel,
-    output logic       rom_load
+    output logic       imm,          // immediate select for ALU input B
+    output logic       w,            // register write enable
+    output logic       mul_sel,      // select multiplier output
+    output logic       rom_load      // select ROM output
 );
 
     always_comb begin
+        // defaults
         PCincr      = 1'b1;
         PCrelbranch = 1'b0;
-        ALUfunc     = `ALU_PASS_A;
         imm         = 1'b0;
         w           = 1'b0;
         mul_sel     = 1'b0;
@@ -26,19 +25,16 @@ module decoder (
         case (opcode)
             `OP_ADD: begin
                 w = 1'b1;
-                ALUfunc = `ALU_ADD;
             end
 
-            `OP_LI: begin
+            `OP_ADDI: begin
                 w = 1'b1;
                 imm = 1'b1;
-                ALUfunc = `ALU_PASS_B;
             end
 
             `OP_LW: begin
                 w = 1'b1;
                 imm = 1'b1;
-                ALUfunc = `ALU_ADD;
                 rom_load = 1'b1;
             end
 
@@ -48,22 +44,17 @@ module decoder (
             end
 
             `OP_BEQZ: begin
-                if (rs_is_zero) begin
+                if (~sw8) begin
                     PCincr = 1'b0;
                     PCrelbranch = 1'b1;
                 end
             end
 
             `OP_BNEZ: begin
-                if (~rs_is_zero) begin
+                if (sw8) begin
                     PCincr = 1'b0;
                     PCrelbranch = 1'b1;
                 end
-            end
-
-            `OP_MOV: begin
-                w = 1'b1;
-                ALUfunc = `ALU_PASS_A;
             end
 
             default: ;

@@ -1,4 +1,4 @@
-// tb_cpu.sv - Self-checking testbench for picoRISC v5
+// tb_cpu.sv - Self-checking testbench for picoRISC v7
 `timescale 1ns/1ps
 
 module tb_cpu;
@@ -23,6 +23,7 @@ module tb_cpu;
     logic [7:0] wave_ref [255:0];
     initial $readmemh("wave.hex", wave_ref);
 
+    // Kernel values: K = [4, 16, 22, 16, 4]
     logic signed [7:0] K [0:4];
     initial begin
         K[0] = 4;  K[1] = 16;  K[2] = 22;  K[3] = 16;  K[4] = 4;
@@ -52,8 +53,11 @@ module tb_cpu;
         logic [7:0] expected;
         expected = compute_expected(index);
 
+        // Set index on SW[7:0], SW8=0, SW9=1 (not reset)
         SW = {1'b1, 1'b0, index};
         repeat (5) @(posedge clk);
+
+        // Assert SW8 to trigger read
         SW[8] = 1'b1;
         repeat (30) @(posedge clk);
 
@@ -67,27 +71,32 @@ module tb_cpu;
             fail_count = fail_count + 1;
         end
 
+        // Deassert SW8
         SW[8] = 1'b0;
         repeat (5) @(posedge clk);
     endtask
 
     initial begin
         $display("============================================");
-        $display("  picoRISC Testbench");
-        $display("  BEQZ/BNEZ, 5 registers, no zero reg");
+        $display("  picoRISC v7 Testbench");
+        $display("  13-bit ISA, add-only ALU, 2-bit regs");
         $display("  Kernel: K = [4, 16, 22, 16, 4]");
         $display("============================================");
 
+        // Reset
         SW = 10'b0;
         repeat (5) @(posedge clk);
-        SW[9] = 1'b1;
+        SW[9] = 1'b1; // release reset (active low)
         repeat (3) @(posedge clk);
 
+        // Test a spread of indices
+        test_index(8'd2);
         test_index(8'd10);
         test_index(8'd50);
         test_index(8'd100);
         test_index(8'd128);
         test_index(8'd200);
+        test_index(8'd253);
 
         $display("============================================");
         $display("  Results: %0d passed, %0d failed", pass_count, fail_count);

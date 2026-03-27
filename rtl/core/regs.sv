@@ -1,46 +1,34 @@
-// regs.sv - picoRISC Register File v5
-// R0 = SW[7:0] (read-only)
-// R1 = SW8      (read-only)
-// R2 = sample   (GP, writable)
-// R3 = kernel   (GP, writable)
-// R4 = acc/LED  (GP, writable, drives LEDs)
+// regs.sv - picoRISC v7 Register File
+// Only 3 GP registers addressed by 2 bits:
+//   00 = R2 (sample/temp)
+//   01 = R3 (kernel/temp)
+//   10 = R4 (acc/LED output)
+// R0(SW) and R1(SW8) are hardwired in the CPU datapath, not here.
 module regs #(parameter n = 8)
 (
     input  logic clk, w,
     input  logic [n-1:0] Wdata,
-    input  logic [2:0] Raddr1,    // Rs
-    input  logic [2:0] Raddr2,    // Rd / write addr
+    input  logic [1:0] Raddr1,    // Rs (2-bit)
+    input  logic [1:0] Raddr2,    // Rd (2-bit)
     output logic [n-1:0] Rdata1,
     output logic [n-1:0] Rdata2,
-    input  logic [n-1:0] sw,
-    input  logic sw8,
     output logic [n-1:0] outport
 );
 
-    logic [n-1:0] gpr [4:0];
+    logic [n-1:0] gpr [2:0]; // R2=gpr[0], R3=gpr[1], R4=gpr[2]
 
-    // Write: prevent writes to R0 (SW input), R1 (SW8 input)
+    // Write
     always_ff @(posedge clk)
-        if (w && Raddr2 > 3'd1)
+        if (w)
             gpr[Raddr2] <= Wdata;
 
     // Read port 1 (Rs)
-    always_comb
-        case (Raddr1)
-            3'd0:    Rdata1 = sw;
-            3'd1:    Rdata1 = {{(n-1){1'b0}}, sw8};
-            default: Rdata1 = gpr[Raddr1];
-        endcase
+    assign Rdata1 = gpr[Raddr1];
 
     // Read port 2 (Rd)
-    always_comb
-        case (Raddr2)
-            3'd0:    Rdata2 = sw;
-            3'd1:    Rdata2 = {{(n-1){1'b0}}, sw8};
-            default: Rdata2 = gpr[Raddr2];
-        endcase
+    assign Rdata2 = gpr[Raddr2];
 
-    // R4 drives LEDs
-    assign outport = gpr[4];
+    // R4 = gpr[2] drives LEDs
+    assign outport = gpr[2];
 
 endmodule

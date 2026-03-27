@@ -2,7 +2,7 @@
 // 32 x 16-bit instructions
 module prog #(
     parameter Psize = 5, 
-    parameter Isize = 16
+    parameter Isize = 15
 )(
     input  logic [Psize-1:0] address,
     output logic [Isize-1:0] I
