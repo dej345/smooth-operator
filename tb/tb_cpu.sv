@@ -1,4 +1,4 @@
-// tb_cpu.sv - Self-checking testbench for picoRISC v7
+// tb_cpu.sv - Self-checking testbench for picoRISC v8
 `timescale 1ns/1ps
 
 module tb_cpu;
@@ -59,7 +59,8 @@ module tb_cpu;
 
         // Assert SW8 to trigger read
         SW[8] = 1'b1;
-        repeat (30) @(posedge clk);
+        // v8 program is 27 instructions, needs ~30 clocks
+        repeat (35) @(posedge clk);
 
         if (LED === expected) begin
             $display("[PASS] Index=%0d (0x%02H): LED=0x%02H, Expected=0x%02H",
@@ -78,8 +79,8 @@ module tb_cpu;
 
     initial begin
         $display("============================================");
-        $display("  picoRISC v7 Testbench");
-        $display("  13-bit ISA, add-only ALU, 2-bit regs");
+        $display("  picoRISC v8 Testbench");
+        $display("  12-bit ISA, 5-bit imm, abs branching");
         $display("  Kernel: K = [4, 16, 22, 16, 4]");
         $display("============================================");
 

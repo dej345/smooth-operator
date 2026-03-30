@@ -1,5 +1,5 @@
 Analysis & Synthesis report for picoMIPS4test
-Fri Mar 27 15:26:32 2026
+Mon Mar 30 18:54:42 2026
 Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
 
 
@@ -16,18 +16,17 @@ Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
   8. Analysis & Synthesis DSP Block Usage Summary
   9. General Register Statistics
  10. Multiplexer Restructuring Statistics (Restructuring Performed)
- 11. Parameter Settings for User Entity Instance: counter:c
- 12. Parameter Settings for User Entity Instance: picoMIPS:myDesign
- 13. Parameter Settings for User Entity Instance: picoMIPS:myDesign|cpu:myDesign
- 14. Parameter Settings for User Entity Instance: picoMIPS:myDesign|cpu:myDesign|pc:progCounter
- 15. Parameter Settings for User Entity Instance: picoMIPS:myDesign|cpu:myDesign|prog:progMemory
- 16. Parameter Settings for User Entity Instance: picoMIPS:myDesign|cpu:myDesign|regs:gpr
- 17. Parameter Settings for User Entity Instance: picoMIPS:myDesign|cpu:myDesign|alu:iu
- 18. Parameter Settings for User Entity Instance: picoMIPS:myDesign|cpu:myDesign|rom:wROM
- 19. Port Connectivity Checks: "picoMIPS:myDesign|cpu:myDesign|signed_mult:mult"
- 20. Post-Synthesis Netlist Statistics for Top Partition
- 21. Elapsed Time Per Partition
- 22. Analysis & Synthesis Messages
+ 11. Parameter Settings for User Entity Instance: picoMIPS:myDesign
+ 12. Parameter Settings for User Entity Instance: picoMIPS:myDesign|cpu:myDesign
+ 13. Parameter Settings for User Entity Instance: picoMIPS:myDesign|cpu:myDesign|pc:progCounter
+ 14. Parameter Settings for User Entity Instance: picoMIPS:myDesign|cpu:myDesign|prog:progMemory
+ 15. Parameter Settings for User Entity Instance: picoMIPS:myDesign|cpu:myDesign|regs:gpr
+ 16. Parameter Settings for User Entity Instance: picoMIPS:myDesign|cpu:myDesign|alu:iu
+ 17. Parameter Settings for User Entity Instance: picoMIPS:myDesign|cpu:myDesign|rom:wROM
+ 18. Port Connectivity Checks: "picoMIPS:myDesign|cpu:myDesign|signed_mult:mult"
+ 19. Post-Synthesis Netlist Statistics for Top Partition
+ 20. Elapsed Time Per Partition
+ 21. Analysis & Synthesis Messages
 
 
 
@@ -54,14 +53,14 @@ on the Quartus Prime software download page.
 +-----------------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                                      ;
 +---------------------------------+-------------------------------------------------+
-; Analysis & Synthesis Status     ; Successful - Fri Mar 27 15:26:32 2026           ;
+; Analysis & Synthesis Status     ; Successful - Mon Mar 30 18:54:42 2026           ;
 ; Quartus Prime Version           ; 25.1std.0 Build 1129 10/21/2025 SC Lite Edition ;
 ; Revision Name                   ; picoMIPS4test                                   ;
 ; Top-level Entity Name           ; picoMIPS4test                                   ;
 ; Family                          ; Cyclone V                                       ;
 ; Logic utilization (in ALMs)     ; N/A                                             ;
-; Total registers                 ; 53                                              ;
-; Total pins                      ; 47                                              ;
+; Total registers                 ; 29                                              ;
+; Total pins                      ; 19                                              ;
 ; Total virtual pins              ; 0                                               ;
 ; Total block memory bits         ; 0                                               ;
 ; Total DSP Blocks                ; 1                                               ;
@@ -193,10 +192,8 @@ on the Quartus Prime software download page.
 ; ../rtl/core/multiplier.sv        ; yes             ; User SystemVerilog HDL File           ; C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/multiplier.sv   ;         ;
 ; ../rtl/core/decoder.sv           ; yes             ; User SystemVerilog HDL File           ; C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/decoder.sv      ;         ;
 ; ../rtl/core/alu.sv               ; yes             ; User SystemVerilog HDL File           ; C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/alu.sv          ;         ;
-; ../rtl/top/sevenseg.sv           ; yes             ; User SystemVerilog HDL File           ; C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/sevenseg.sv      ;         ;
 ; ../rtl/top/picoMIPS.sv           ; yes             ; User SystemVerilog HDL File           ; C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/picoMIPS.sv      ;         ;
 ; ../rtl/top/cpu.sv                ; yes             ; User SystemVerilog HDL File           ; C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv           ;         ;
-; ../rtl/top/counter.sv            ; yes             ; User SystemVerilog HDL File           ; C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/counter.sv       ;         ;
 ; ../rtl/top/picoMIPS4test.sv      ; yes             ; User SystemVerilog HDL File           ; C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/picoMIPS4test.sv ;         ;
 +----------------------------------+-----------------+---------------------------------------+----------------------------------------------------------------------------------------------------------------------------------+---------+
 
@@ -206,25 +203,25 @@ on the Quartus Prime software download page.
 +---------------------------------------------+-----------------------------------------------+
 ; Resource                                    ; Usage                                         ;
 +---------------------------------------------+-----------------------------------------------+
-; Estimate of Logic utilization (ALMs needed) ; 104                                           ;
+; Estimate of Logic utilization (ALMs needed) ; 73                                            ;
 ;                                             ;                                               ;
-; Combinational ALUT usage for logic          ; 160                                           ;
+; Combinational ALUT usage for logic          ; 101                                           ;
 ;     -- 7 input functions                    ; 0                                             ;
-;     -- 6 input functions                    ; 46                                            ;
-;     -- 5 input functions                    ; 28                                            ;
-;     -- 4 input functions                    ; 54                                            ;
-;     -- <=3 input functions                  ; 32                                            ;
+;     -- 6 input functions                    ; 42                                            ;
+;     -- 5 input functions                    ; 34                                            ;
+;     -- 4 input functions                    ; 9                                             ;
+;     -- <=3 input functions                  ; 16                                            ;
 ;                                             ;                                               ;
-; Dedicated logic registers                   ; 53                                            ;
+; Dedicated logic registers                   ; 29                                            ;
 ;                                             ;                                               ;
-; I/O pins                                    ; 47                                            ;
+; I/O pins                                    ; 19                                            ;
 ;                                             ;                                               ;
 ; Total DSP Blocks                            ; 1                                             ;
 ;                                             ;                                               ;
 ; Maximum fan-out node                        ; picoMIPS:myDesign|cpu:myDesign|alu:iu|Add0~21 ;
 ; Maximum fan-out                             ; 31                                            ;
-; Total fan-out                               ; 942                                           ;
-; Average fan-out                             ; 3.06                                          ;
+; Total fan-out                               ; 643                                           ;
+; Average fan-out                             ; 3.80                                          ;
 +---------------------------------------------+-----------------------------------------------+
 
 
@@ -233,19 +230,14 @@ on the Quartus Prime software download page.
 +-----------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+----------------------------------------------------------------+---------------+--------------+
 ; Compilation Hierarchy Node  ; Combinational ALUTs ; Dedicated Logic Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name                                            ; Entity Name   ; Library Name ;
 +-----------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+----------------------------------------------------------------+---------------+--------------+
-; |picoMIPS4test              ; 160 (0)             ; 53 (0)                    ; 0                 ; 1          ; 47   ; 0            ; |picoMIPS4test                                                 ; picoMIPS4test ; work         ;
-;    |counter:c|              ; 24 (24)             ; 24 (24)                   ; 0                 ; 0          ; 0    ; 0            ; |picoMIPS4test|counter:c                                       ; counter       ; work         ;
-;    |hex7seg:digit0|         ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |picoMIPS4test|hex7seg:digit0                                  ; hex7seg       ; work         ;
-;    |hex7seg:digit1|         ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |picoMIPS4test|hex7seg:digit1                                  ; hex7seg       ; work         ;
-;    |hex7seg:digit4|         ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |picoMIPS4test|hex7seg:digit4                                  ; hex7seg       ; work         ;
-;    |hex7seg:digit5|         ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |picoMIPS4test|hex7seg:digit5                                  ; hex7seg       ; work         ;
-;    |picoMIPS:myDesign|      ; 108 (0)             ; 29 (0)                    ; 0                 ; 1          ; 0    ; 0            ; |picoMIPS4test|picoMIPS:myDesign                               ; picoMIPS      ; work         ;
-;       |cpu:myDesign|        ; 108 (21)            ; 29 (0)                    ; 0                 ; 1          ; 0    ; 0            ; |picoMIPS4test|picoMIPS:myDesign|cpu:myDesign                  ; cpu           ; work         ;
+; |picoMIPS4test              ; 101 (0)             ; 29 (0)                    ; 0                 ; 1          ; 19   ; 0            ; |picoMIPS4test                                                 ; picoMIPS4test ; work         ;
+;    |picoMIPS:myDesign|      ; 101 (0)             ; 29 (0)                    ; 0                 ; 1          ; 0    ; 0            ; |picoMIPS4test|picoMIPS:myDesign                               ; picoMIPS      ; work         ;
+;       |cpu:myDesign|        ; 101 (20)            ; 29 (0)                    ; 0                 ; 1          ; 0    ; 0            ; |picoMIPS4test|picoMIPS:myDesign|cpu:myDesign                  ; cpu           ; work         ;
 ;          |alu:iu|           ; 8 (8)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |picoMIPS4test|picoMIPS:myDesign|cpu:myDesign|alu:iu           ; alu           ; work         ;
-;          |decoder:dec|      ; 5 (5)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |picoMIPS4test|picoMIPS:myDesign|cpu:myDesign|decoder:dec      ; decoder       ; work         ;
+;          |decoder:dec|      ; 4 (4)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |picoMIPS4test|picoMIPS:myDesign|cpu:myDesign|decoder:dec      ; decoder       ; work         ;
 ;          |pc:progCounter|   ; 5 (5)               ; 5 (5)                     ; 0                 ; 0          ; 0    ; 0            ; |picoMIPS4test|picoMIPS:myDesign|cpu:myDesign|pc:progCounter   ; pc            ; work         ;
-;          |prog:progMemory|  ; 15 (15)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |picoMIPS4test|picoMIPS:myDesign|cpu:myDesign|prog:progMemory  ; prog          ; work         ;
-;          |regs:gpr|         ; 19 (19)             ; 24 (24)                   ; 0                 ; 0          ; 0    ; 0            ; |picoMIPS4test|picoMIPS:myDesign|cpu:myDesign|regs:gpr         ; regs          ; work         ;
+;          |prog:progMemory|  ; 9 (9)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |picoMIPS4test|picoMIPS:myDesign|cpu:myDesign|prog:progMemory  ; prog          ; work         ;
+;          |regs:gpr|         ; 20 (20)             ; 24 (24)                   ; 0                 ; 0          ; 0    ; 0            ; |picoMIPS4test|picoMIPS:myDesign|cpu:myDesign|regs:gpr         ; regs          ; work         ;
 ;          |rom:wROM|         ; 35 (35)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |picoMIPS4test|picoMIPS:myDesign|cpu:myDesign|rom:wROM         ; rom           ; work         ;
 ;          |signed_mult:mult| ; 0 (0)               ; 0 (0)                     ; 0                 ; 1          ; 0    ; 0            ; |picoMIPS4test|picoMIPS:myDesign|cpu:myDesign|signed_mult:mult ; signed_mult   ; work         ;
 +-----------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+----------------------------------------------------------------+---------------+--------------+
@@ -269,7 +261,7 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 +----------------------------------------------+-------+
 ; Statistic                                    ; Value ;
 +----------------------------------------------+-------+
-; Total registers                              ; 53    ;
+; Total registers                              ; 29    ;
 ; Number of registers using Synchronous Clear  ; 0     ;
 ; Number of registers using Synchronous Load   ; 0     ;
 ; Number of registers using Asynchronous Clear ; 5     ;
@@ -285,19 +277,9 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 ; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                   ;
 +--------------------+-----------+---------------+----------------------+------------------------+------------+--------------------------------------------------------------+
 ; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |picoMIPS4test|picoMIPS:myDesign|cpu:myDesign|regs:gpr|Mux13 ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |picoMIPS4test|picoMIPS:myDesign|cpu:myDesign|wdata[5]       ;
 ; 3:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |picoMIPS4test|picoMIPS:myDesign|cpu:myDesign|alu_a[7]       ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |picoMIPS4test|picoMIPS:myDesign|cpu:myDesign|wdata[5]       ;
 +--------------------+-----------+---------------+----------------------+------------------------+------------+--------------------------------------------------------------+
-
-
-+--------------------------------------------------------+
-; Parameter Settings for User Entity Instance: counter:c ;
-+----------------+-------+-------------------------------+
-; Parameter Name ; Value ; Type                          ;
-+----------------+-------+-------------------------------+
-; n              ; 24    ; Signed Integer                ;
-+----------------+-------+-------------------------------+
-Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
 
 
 +----------------------------------------------------------------+
@@ -336,7 +318,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 ; Parameter Name ; Value ; Type                                                               ;
 +----------------+-------+--------------------------------------------------------------------+
 ; Psize          ; 5     ; Signed Integer                                                     ;
-; Isize          ; 13    ; Signed Integer                                                     ;
+; Isize          ; 12    ; Signed Integer                                                     ;
 +----------------+-------+--------------------------------------------------------------------+
 Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
 
@@ -387,28 +369,22 @@ Note: In order to hide this table in the UI and the text report file, please set
 +-----------------------+-----------------------------+
 ; Type                  ; Count                       ;
 +-----------------------+-----------------------------+
-; arriav_ff             ; 53                          ;
+; arriav_ff             ; 29                          ;
 ;     CLR               ; 5                           ;
 ;     ENA               ; 24                          ;
-;     plain             ; 24                          ;
-; arriav_lcell_comb     ; 164                         ;
-;     arith             ; 36                          ;
-;         1 data inputs ; 22                          ;
-;         2 data inputs ; 1                           ;
-;         4 data inputs ; 2                           ;
-;         5 data inputs ; 11                          ;
-;     normal            ; 128                         ;
-;         1 data inputs ; 5                           ;
-;         2 data inputs ; 6                           ;
-;         3 data inputs ; 2                           ;
-;         4 data inputs ; 52                          ;
-;         5 data inputs ; 17                          ;
-;         6 data inputs ; 46                          ;
+; arriav_lcell_comb     ; 101                         ;
+;     arith             ; 8                           ;
+;         5 data inputs ; 8                           ;
+;     normal            ; 93                          ;
+;         3 data inputs ; 16                          ;
+;         4 data inputs ; 9                           ;
+;         5 data inputs ; 26                          ;
+;         6 data inputs ; 42                          ;
 ; arriav_mac            ; 1                           ;
-; boundary_port         ; 47                          ;
+; boundary_port         ; 19                          ;
 ;                       ;                             ;
 ; Max LUT depth         ; 8.60                        ;
-; Average LUT depth     ; 5.00                        ;
+; Average LUT depth     ; 6.80                        ;
 +-----------------------+-----------------------------+
 
 
@@ -417,7 +393,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 +----------------+--------------+
 ; Partition Name ; Elapsed Time ;
 +----------------+--------------+
-; Top            ; 00:00:02     ;
+; Top            ; 00:00:03     ;
 +----------------+--------------+
 
 
@@ -427,7 +403,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 Info: *******************************************************************
 Info: Running Quartus Prime Analysis & Synthesis
     Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
-    Info: Processing started: Fri Mar 27 15:26:24 2026
+    Info: Processing started: Mon Mar 30 18:54:29 2026
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off picoMIPS4test -c picoMIPS4test
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
 Info (20030): Parallel compilation is enabled and will use 6 of the 6 processors detected
@@ -438,7 +414,7 @@ Info (12021): Found 1 design units, including 1 entities, in source file /users/
 Info (12021): Found 1 design units, including 1 entities, in source file /users/deric/onedrive/desktop/school/year_4/semester_2/embedded-processors/coursework/smooth-operator/rtl/core/prog.sv
     Info (12023): Found entity 1: prog File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/prog.sv Line: 3
 Info (12021): Found 1 design units, including 1 entities, in source file /users/deric/onedrive/desktop/school/year_4/semester_2/embedded-processors/coursework/smooth-operator/rtl/core/pc.sv
-    Info (12023): Found entity 1: pc File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/pc.sv Line: 2
+    Info (12023): Found entity 1: pc File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/pc.sv Line: 3
 Info (12021): Found 0 design units, including 0 entities, in source file /users/deric/onedrive/desktop/school/year_4/semester_2/embedded-processors/coursework/smooth-operator/rtl/core/opcodes.sv
 Info (12021): Found 1 design units, including 1 entities, in source file /users/deric/onedrive/desktop/school/year_4/semester_2/embedded-processors/coursework/smooth-operator/rtl/core/multiplier.sv
     Info (12023): Found entity 1: signed_mult File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/multiplier.sv Line: 2
@@ -452,79 +428,47 @@ Info (12021): Found 1 design units, including 1 entities, in source file /users/
 Info (12021): Found 1 design units, including 1 entities, in source file /users/deric/onedrive/desktop/school/year_4/semester_2/embedded-processors/coursework/smooth-operator/rtl/top/picomips.sv
     Info (12023): Found entity 1: picoMIPS File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/picoMIPS.sv Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file /users/deric/onedrive/desktop/school/year_4/semester_2/embedded-processors/coursework/smooth-operator/rtl/top/cpu.sv
-    Info (12023): Found entity 1: cpu File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 5
+    Info (12023): Found entity 1: cpu File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 6
 Info (12021): Found 1 design units, including 1 entities, in source file /users/deric/onedrive/desktop/school/year_4/semester_2/embedded-processors/coursework/smooth-operator/rtl/top/counter.sv
     Info (12023): Found entity 1: counter File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/counter.sv Line: 2
 Info (12021): Found 1 design units, including 1 entities, in source file /users/deric/onedrive/desktop/school/year_4/semester_2/embedded-processors/coursework/smooth-operator/rtl/top/picomips4test.sv
     Info (12023): Found entity 1: picoMIPS4test File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/picoMIPS4test.sv Line: 2
-Warning (10222): Verilog HDL Parameter Declaration warning at cpu.sv(14): Parameter Declaration in module "cpu" behaves as a Local Parameter Declaration because the module has a Module Parameter Port List File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 14
 Warning (10222): Verilog HDL Parameter Declaration warning at cpu.sv(15): Parameter Declaration in module "cpu" behaves as a Local Parameter Declaration because the module has a Module Parameter Port List File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 15
+Warning (10222): Verilog HDL Parameter Declaration warning at cpu.sv(16): Parameter Declaration in module "cpu" behaves as a Local Parameter Declaration because the module has a Module Parameter Port List File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 16
 Info (12127): Elaborating entity "picoMIPS4test" for the top level hierarchy
-Info (12128): Elaborating entity "counter" for hierarchy "counter:c" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/picoMIPS4test.sv Line: 15
-Warning (10230): Verilog HDL assignment warning at counter.sv(8): truncated value with size 32 to match size of target (24) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/counter.sv Line: 8
 Info (12128): Elaborating entity "picoMIPS" for hierarchy "picoMIPS:myDesign" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/picoMIPS4test.sv Line: 24
 Info (12128): Elaborating entity "cpu" for hierarchy "picoMIPS:myDesign|cpu:myDesign" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/picoMIPS.sv Line: 14
-Info (12128): Elaborating entity "pc" for hierarchy "picoMIPS:myDesign|cpu:myDesign|pc:progCounter" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 53
-Info (12128): Elaborating entity "prog" for hierarchy "picoMIPS:myDesign|cpu:myDesign|prog:progMemory" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 58
-Warning (10230): Verilog HDL assignment warning at prog.hex(1): truncated value with size 16 to match size of target (13) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 1
-Warning (10230): Verilog HDL assignment warning at prog.hex(2): truncated value with size 16 to match size of target (13) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 2
-Warning (10230): Verilog HDL assignment warning at prog.hex(3): truncated value with size 16 to match size of target (13) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 3
-Warning (10230): Verilog HDL assignment warning at prog.hex(4): truncated value with size 16 to match size of target (13) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 4
-Warning (10230): Verilog HDL assignment warning at prog.hex(5): truncated value with size 16 to match size of target (13) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 5
-Warning (10230): Verilog HDL assignment warning at prog.hex(6): truncated value with size 16 to match size of target (13) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 6
-Warning (10230): Verilog HDL assignment warning at prog.hex(7): truncated value with size 16 to match size of target (13) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 7
-Warning (10230): Verilog HDL assignment warning at prog.hex(8): truncated value with size 16 to match size of target (13) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 8
-Warning (10230): Verilog HDL assignment warning at prog.hex(9): truncated value with size 16 to match size of target (13) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 9
-Warning (10230): Verilog HDL assignment warning at prog.hex(10): truncated value with size 16 to match size of target (13) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 10
-Warning (10230): Verilog HDL assignment warning at prog.hex(11): truncated value with size 16 to match size of target (13) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 11
-Warning (10230): Verilog HDL assignment warning at prog.hex(12): truncated value with size 16 to match size of target (13) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 12
-Warning (10230): Verilog HDL assignment warning at prog.hex(13): truncated value with size 16 to match size of target (13) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 13
-Warning (10230): Verilog HDL assignment warning at prog.hex(14): truncated value with size 16 to match size of target (13) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 14
-Warning (10230): Verilog HDL assignment warning at prog.hex(15): truncated value with size 16 to match size of target (13) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 15
-Warning (10230): Verilog HDL assignment warning at prog.hex(16): truncated value with size 16 to match size of target (13) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 16
-Warning (10230): Verilog HDL assignment warning at prog.hex(17): truncated value with size 16 to match size of target (13) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 17
-Warning (10230): Verilog HDL assignment warning at prog.hex(18): truncated value with size 16 to match size of target (13) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 18
-Warning (10230): Verilog HDL assignment warning at prog.hex(19): truncated value with size 16 to match size of target (13) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 19
-Warning (10230): Verilog HDL assignment warning at prog.hex(20): truncated value with size 16 to match size of target (13) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 20
-Warning (10230): Verilog HDL assignment warning at prog.hex(21): truncated value with size 16 to match size of target (13) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 21
-Warning (10230): Verilog HDL assignment warning at prog.hex(22): truncated value with size 16 to match size of target (13) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 22
-Warning (10230): Verilog HDL assignment warning at prog.hex(23): truncated value with size 16 to match size of target (13) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 23
-Warning (10230): Verilog HDL assignment warning at prog.hex(24): truncated value with size 16 to match size of target (13) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 24
-Warning (10230): Verilog HDL assignment warning at prog.hex(25): truncated value with size 16 to match size of target (13) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 25
-Warning (10230): Verilog HDL assignment warning at prog.hex(26): truncated value with size 16 to match size of target (13) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 26
-Warning (10230): Verilog HDL assignment warning at prog.hex(27): truncated value with size 16 to match size of target (13) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 27
-Warning (10230): Verilog HDL assignment warning at prog.hex(28): truncated value with size 16 to match size of target (13) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 28
-Warning (10230): Verilog HDL assignment warning at prog.hex(29): truncated value with size 16 to match size of target (13) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 29
-Warning (10230): Verilog HDL assignment warning at prog.hex(30): truncated value with size 16 to match size of target (13) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 30
-Warning (10230): Verilog HDL assignment warning at prog.hex(31): truncated value with size 16 to match size of target (13) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 31
-Warning (10230): Verilog HDL assignment warning at prog.hex(32): truncated value with size 16 to match size of target (13) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 32
+Info (12128): Elaborating entity "pc" for hierarchy "picoMIPS:myDesign|cpu:myDesign|pc:progCounter" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 55
+Info (12128): Elaborating entity "prog" for hierarchy "picoMIPS:myDesign|cpu:myDesign|prog:progMemory" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 60
+Warning (10850): Verilog HDL warning at prog.sv(17): number of words (27) in memory file does not match the number of elements in the address range [0:27] File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/prog.sv Line: 17
 Warning (10030): Net "progMem.data_a" at prog.sv(11) has no driver or initial value, using a default initial value '0' File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/prog.sv Line: 11
 Warning (10030): Net "progMem.waddr_a" at prog.sv(11) has no driver or initial value, using a default initial value '0' File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/prog.sv Line: 11
 Warning (10030): Net "progMem.we_a" at prog.sv(11) has no driver or initial value, using a default initial value '0' File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/prog.sv Line: 11
-Info (12128): Elaborating entity "decoder" for hierarchy "picoMIPS:myDesign|cpu:myDesign|decoder:dec" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 69
-Info (12128): Elaborating entity "regs" for hierarchy "picoMIPS:myDesign|cpu:myDesign|regs:gpr" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 79
-Info (12128): Elaborating entity "alu" for hierarchy "picoMIPS:myDesign|cpu:myDesign|alu:iu" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 99
-Info (12128): Elaborating entity "rom" for hierarchy "picoMIPS:myDesign|cpu:myDesign|rom:wROM" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 105
+Info (12128): Elaborating entity "decoder" for hierarchy "picoMIPS:myDesign|cpu:myDesign|decoder:dec" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 71
+Info (12128): Elaborating entity "regs" for hierarchy "picoMIPS:myDesign|cpu:myDesign|regs:gpr" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 81
+Info (12128): Elaborating entity "signed_mult" for hierarchy "picoMIPS:myDesign|cpu:myDesign|signed_mult:mult" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 88
+Info (12128): Elaborating entity "alu" for hierarchy "picoMIPS:myDesign|cpu:myDesign|alu:iu" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 111
+Info (12128): Elaborating entity "rom" for hierarchy "picoMIPS:myDesign|cpu:myDesign|rom:wROM" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 117
 Warning (10030): Net "mem.data_a" at rom.sv(8) has no driver or initial value, using a default initial value '0' File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/rom.sv Line: 8
 Warning (10030): Net "mem.waddr_a" at rom.sv(8) has no driver or initial value, using a default initial value '0' File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/rom.sv Line: 8
 Warning (10030): Net "mem.we_a" at rom.sv(8) has no driver or initial value, using a default initial value '0' File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/rom.sv Line: 8
-Info (12128): Elaborating entity "signed_mult" for hierarchy "picoMIPS:myDesign|cpu:myDesign|signed_mult:mult" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 112
-Info (12128): Elaborating entity "hex7seg" for hierarchy "hex7seg:digit0" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/picoMIPS4test.sv Line: 27
 Info (276014): Found 2 instances of uninferred RAM logic
     Info (276007): RAM logic "picoMIPS:myDesign|cpu:myDesign|rom:wROM|mem" is uninferred due to asynchronous read logic File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/rom.sv Line: 8
     Info (276004): RAM logic "picoMIPS:myDesign|cpu:myDesign|prog:progMemory|progMem" is uninferred due to inappropriate RAM size File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/prog.sv Line: 11
+Critical Warning (127005): Memory depth (32) in the design file differs from memory depth (28) in the Memory Initialization File "C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/quartus/db/picoMIPS4test.ram0_prog_a7f87a02.hdl.mif" -- setting initial value for remaining addresses to 0
+Warning (127007): Memory Initialization File or Hexadecimal (Intel-Format) File "C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/quartus/db/picoMIPS4test.ram0_prog_a7f87a02.hdl.mif" contains "don't care" values -- overwriting them with 0s
 Info (286030): Timing-Driven Synthesis is running
 Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
     Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
-Info (21057): Implemented 232 device resources after synthesis - the final resource count might be different
+Info (21057): Implemented 145 device resources after synthesis - the final resource count might be different
     Info (21058): Implemented 11 input pins
-    Info (21059): Implemented 36 output pins
-    Info (21061): Implemented 184 logic cells
+    Info (21059): Implemented 8 output pins
+    Info (21061): Implemented 125 logic cells
     Info (21062): Implemented 1 DSP elements
-Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 43 warnings
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 13 warnings
     Info: Peak virtual memory: 4878 megabytes
-    Info: Processing ended: Fri Mar 27 15:26:32 2026
-    Info: Elapsed time: 00:00:08
-    Info: Total CPU time (on all processors): 00:00:16
+    Info: Processing ended: Mon Mar 30 18:54:42 2026
+    Info: Elapsed time: 00:00:13
+    Info: Total CPU time (on all processors): 00:00:27
 
 

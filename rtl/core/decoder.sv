@@ -1,12 +1,12 @@
-// decoder.sv - picoRISC v7 decoder
-// BEQZ/BNEZ always test SW8 (hardwired, not from register file)
+// decoder.sv - picoRISC v8 decoder
+// BEQZ/BNEZ use absolute branching and test SW8 directly
 `include "opcodes.sv"
 
 module decoder (
     input  logic [2:0] opcode,
-    input  logic       sw8,          // directly wired, not via register file
+    input  logic       sw8,
 
-    output logic       PCincr, PCrelbranch,
+    output logic       PCincr, PCabsbranch,
     output logic       imm,          // immediate select for ALU input B
     output logic       w,            // register write enable
     output logic       mul_sel,      // select multiplier output
@@ -16,7 +16,7 @@ module decoder (
     always_comb begin
         // defaults
         PCincr      = 1'b1;
-        PCrelbranch = 1'b0;
+        PCabsbranch = 1'b0;
         imm         = 1'b0;
         w           = 1'b0;
         mul_sel     = 1'b0;
@@ -46,14 +46,14 @@ module decoder (
             `OP_BEQZ: begin
                 if (~sw8) begin
                     PCincr = 1'b0;
-                    PCrelbranch = 1'b1;
+                    PCabsbranch = 1'b1;
                 end
             end
 
             `OP_BNEZ: begin
                 if (sw8) begin
                     PCincr = 1'b0;
-                    PCrelbranch = 1'b1;
+                    PCabsbranch = 1'b1;
                 end
             end
 

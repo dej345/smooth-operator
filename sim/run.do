@@ -1,4 +1,4 @@
-# run.do - ModelSim simulation script for picoRISC v7
+# run.do - ModelSim simulation script for picoRISC v8
 
 quit -sim
 
@@ -10,7 +10,7 @@ vmap work work
 file copy -force ../prog/prog.hex prog.hex
 file copy -force ../prog/wave.hex wave.hex
 
-# Compile RTL - core (note: no alucodes.sv)
+# Compile RTL - core
 vlog -sv +define+MODEL_SIM ../rtl/core/opcodes.sv
 vlog -sv +define+MODEL_SIM ../rtl/core/alu.sv
 vlog -sv +define+MODEL_SIM ../rtl/core/pc.sv

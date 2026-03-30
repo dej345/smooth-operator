@@ -1,13 +1,13 @@
-Fitter Status : Successful - Fri Mar 27 15:27:08 2026
+Fitter Status : Successful - Mon Mar 30 18:55:39 2026
 Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
 Revision Name : picoMIPS4test
 Top-level Entity Name : picoMIPS4test
 Family : Cyclone V
 Device : 5CSEMA5F31C6
 Timing Models : Final
-Logic utilization (in ALMs) : 104 / 32,070 ( < 1 % )
-Total registers : 53
-Total pins : 47 / 457 ( 10 % )
+Logic utilization (in ALMs) : 73 / 32,070 ( < 1 % )
+Total registers : 30
+Total pins : 19 / 457 ( 4 % )
 Total virtual pins : 0
 Total block memory bits : 0 / 4,065,280 ( 0 % )
 Total RAM Blocks : 0 / 397 ( 0 % )
