@@ -1,11 +1,9 @@
-// opcodes.sv - picoRISC v9 instruction set
-// 10-bit format: [9:7] opcode | [6] Rd | [5] Rs | [4:0] imm
-// Registers (1-bit addr): 0=RA (temp), 1=RB (accumulator/LED)
-// imm is 5-bit: signed for LW, unsigned for ADDI/MULI/branches
+// opcodes.sv - picoRISC v13 instruction set
+// 10-bit format: [9:8] opcode (2) | [7:5] offset (3-bit signed) | [4:0] kernel (5-bit unsigned)
+// Branches use [3:0] as absolute target
+// Single accumulator register, MACW fused MAC with real kernel values in instruction
 
-`define OP_ADD    3'b000  // Rd = Rs + Rd
-`define OP_ADDI   3'b001  // Rd = 0 + imm
-`define OP_LW     3'b010  // Rd = WaveROM[SW + sign_ext(imm)]
-`define OP_MULI   3'b011  // Rd = (Rd * zero_ext(imm))[14:7]
-`define OP_BEQZ   3'b100  // if SW8 == 0, PC = imm (absolute)
-`define OP_BNEZ   3'b101  // if SW8 != 0, PC = imm (absolute)
+`define OP_CLR    2'b00  // acc = 0
+`define OP_MACW   2'b01  // acc += (ROM[SW + sign_ext(offset)] * kernel)[14:7]
+`define OP_BEQZ   2'b10  // if SW8 == 0, PC = imm[3:0]
+`define OP_BNEZ   2'b11  // if SW8 != 0, PC = imm[3:0]

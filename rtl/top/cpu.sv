@@ -1,8 +1,12 @@
-// cpu.sv - picoRISC v9
-// 10-bit instructions, 1-bit register addressing, MULI (multiply by immediate)
-// Format: [9:7] opcode | [6] Rd | [5] Rs | [4:0] imm
-// Registers: RA(0)=temp, RB(1)=accumulator/LED
-// SW[7:0] and SW8 hardwired into datapath
+// cpu.sv - picoRISC v13
+// 10-bit instructions, 1 register (accumulator), MACW with real kernel values
+// Format: [9:8] opcode | [7:5] offset (3-bit signed) | [4:0] kernel (5-bit unsigned)
+// Branches: [3:0] absolute target
+// Single shared ALU used for ROM address calc (SW + offset) during MACW,
+// and for accumulation (acc + mul_result) during CLR/writeback.
+// Since MACW does ROM_addr -> multiply -> accumulate in one cycle,
+// the ALU computes the ROM address combinationally, then the accumulate
+// is done separately on the write-back path.
 
 module cpu #(parameter n = 8)
 (
@@ -13,38 +17,43 @@ module cpu #(parameter n = 8)
     output logic [n-1:0] outport
 );
 
-    parameter Psize = 5;
+    parameter Psize = 4;
     parameter Isize = 10;
 
     // Instruction fields
     logic [Isize-1:0] instr;
-    logic [2:0]  opcode;
-    logic        rd_addr, rs_addr;
-    logic [4:0]  imm;
-    logic [n-1:0] imm_sext;   // sign-extended (for LW)
-    logic [n-1:0] imm_zext;   // zero-extended (for ADDI, MULI)
+    logic [1:0]  opcode;
+    logic [2:0]  mac_offset_raw;
+    logic [4:0]  mac_kernel_raw;
 
-    assign opcode  = instr[9:7];
-    assign rd_addr = instr[6];
-    assign rs_addr = instr[5];
-    assign imm     = instr[4:0];
-    assign imm_sext = {{(n-5){imm[4]}}, imm};  // sign-extend for LW
-    assign imm_zext = {{(n-5){1'b0}}, imm};     // zero-extend for ADDI/MULI
+    assign opcode         = instr[9:8];
+    assign mac_offset_raw = instr[7:5];
+    assign mac_kernel_raw = instr[4:0];
+
+    // Sign-extend 3-bit offset to 8 bits
+    logic [n-1:0] mac_offset;
+    assign mac_offset = {{(n-3){mac_offset_raw[2]}}, mac_offset_raw};
+
+    // Zero-extend 5-bit kernel to 8 bits
+    logic [n-1:0] mac_kernel;
+    assign mac_kernel = {{(n-5){1'b0}}, mac_kernel_raw};
+
+    // Branch target from lower 4 bits
+    wire [Psize-1:0] branch_target = instr[Psize-1:0];
 
     // Control signals
     logic PCincr, PCabsbranch;
-    logic imm_sel, reg_write, mul_sel, rom_load;
+    logic is_clr, is_macw;
 
     // Data paths
     logic [Psize-1:0] pc_out;
-    logic [n-1:0] rs_data, rd_data;
-    logic [n-1:0] alu_a, alu_b;
-    logic [n-1:0] alu_result;
+    logic [n-1:0] acc_data;
+    logic [n-1:0] rom_addr;
     logic [n-1:0] rom_data;
     logic signed [15:0] mul_out;
+    logic [n-1:0] acc_plus_mul;
     logic [n-1:0] wdata;
-
-    wire [Psize-1:0] branch_target = imm[Psize-1:0];
+    logic acc_write;
 
     // ---- Modules ----
 
@@ -66,73 +75,48 @@ module cpu #(parameter n = 8)
         .sw8(sw8),
         .PCincr(PCincr),
         .PCabsbranch(PCabsbranch),
-        .imm(imm_sel),
-        .w(reg_write),
-        .mul_sel(mul_sel),
-        .rom_load(rom_load)
+        .is_clr(is_clr),
+        .is_macw(is_macw)
     );
 
-    regs #(.n(n)) gpr (
-        .clk(clk), .w(reg_write),
-        .Wdata(wdata),
-        .Raddr1(rs_addr),
-        .Raddr2(rd_addr),
-        .Rdata1(rs_data),
-        .Rdata2(rd_data),
-        .outport(outport)
+    // ALU used for ROM address calculation: SW + sign_ext(offset)
+    alu #(.n(n)) alu1 (
+        .a(sw),
+        .b(mac_offset),
+        .result(rom_addr)
     );
 
-    // Signed multiplier: for MULI, one operand is Rd, the other is the immediate
-    signed_mult mult (
-        .a(rd_data),
-        .b(imm_zext),
-        .out(mul_out)
-    );
-
-    // ALU input A mux
-    //   rom_load -> sw[7:0]  (LW: base address)
-    //   imm_sel  -> 0        (ADDI: constant zero)
-    //   default  -> rs_data  (ADD: register)
-    always_comb begin
-        if (rom_load)
-            alu_a = sw;
-        else if (imm_sel)
-            alu_a = {n{1'b0}};
-        else
-            alu_a = rs_data;
-    end
-
-    // ALU input B: sign-extended immediate for LW, zero-extended for ADDI, or Rd register
-    always_comb begin
-        if (rom_load)
-            alu_b = imm_sext;     // LW: signed offset
-        else if (imm_sel)
-            alu_b = imm_zext;     // ADDI: unsigned value
-        else
-            alu_b = rd_data;      // ADD: register
-    end
-
-    // ALU: add only
+    // ALU2 used for accumulate
     alu #(.n(n)) iu (
-        .a(alu_a),
-        .b(alu_b),
-        .result(alu_result)
+        .a(acc_data),
+        .b(mul_out[14:7]),
+        .result(acc_plus_mul)
     );
 
-    // Wave ROM
+    // Waveform ROM
     rom #(.n(n)) wROM (
-        .address(alu_result),
+        .address(rom_addr),
         .data(rom_data)
     );
 
-    // Write-back MUX (3:1)
-    always_comb begin
-        if (rom_load)
-            wdata = rom_data;
-        else if (mul_sel)
-            wdata = mul_out[14:7];
-        else
-            wdata = alu_result;
-    end
+    // Signed multiplier: ROM sample * kernel value
+    signed_mult mult (
+        .a(rom_data),
+        .b(mac_kernel),
+        .out(mul_out)
+    );
+
+    // Write-back: CLR writes 0, MACW writes acc + mul result
+    assign wdata = is_clr ? {n{1'b0}} : acc_plus_mul;
+    assign acc_write = is_clr | is_macw;
+
+    // Accumulator register
+    regs #(.n(n)) acc_reg (
+        .clk(clk),
+        .w(acc_write),
+        .Wdata(wdata),
+        .Rdata(acc_data),
+        .outport(outport)
+    );
 
 endmodule

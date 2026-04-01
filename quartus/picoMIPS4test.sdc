@@ -1,0 +1,1 @@
+create_clock -name fastclk -period 20.0 [get_ports fastclk]

@@ -1,4 +1,4 @@
-// tb_cpu.sv - Self-checking testbench for picoRISC v9
+// tb_cpu.sv - Self-checking testbench for picoRISC v13
 `timescale 1ns/1ps
 
 module tb_cpu;
@@ -19,11 +19,9 @@ module tb_cpu;
     initial clk = 0;
     always #(CLK_PERIOD/2) clk = ~clk;
 
-    // Load wave.hex for reference
     logic [7:0] wave_ref [255:0];
     initial $readmemh("wave.hex", wave_ref);
 
-    // Kernel values: K = [4, 16, 22, 16, 4]
     logic signed [7:0] K [0:4];
     initial begin
         K[0] = 4;  K[1] = 16;  K[2] = 22;  K[3] = 16;  K[4] = 4;
@@ -57,8 +55,7 @@ module tb_cpu;
         repeat (5) @(posedge clk);
 
         SW[8] = 1'b1;
-        // 19 instructions, ~25 clocks is plenty
-        repeat (25) @(posedge clk);
+        repeat (15) @(posedge clk);
 
         if (LED === expected) begin
             $display("[PASS] Index=%0d (0x%02H): LED=0x%02H, Expected=0x%02H",
@@ -76,8 +73,8 @@ module tb_cpu;
 
     initial begin
         $display("============================================");
-        $display("  picoRISC v9 Testbench");
-        $display("  10-bit ISA, MULI, 2 registers");
+        $display("  picoRISC v13 Testbench");
+        $display("  10-bit ISA, MACW real kernel, 1 register");
         $display("  Kernel: K = [4, 16, 22, 16, 4]");
         $display("============================================");
 

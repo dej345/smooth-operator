@@ -1,45 +1,28 @@
-// decoder.sv - picoRISC v9 decoder
-// MULI replaces MUL (multiply by immediate, no second register needed)
+// decoder.sv - picoRISC v13 decoder
 `include "opcodes.sv"
 
 module decoder (
-    input  logic [2:0] opcode,
+    input  logic [1:0] opcode,
     input  logic       sw8,
 
     output logic       PCincr, PCabsbranch,
-    output logic       imm,          // immediate select for ALU input B
-    output logic       w,            // register write enable
-    output logic       mul_sel,      // select multiplier output
-    output logic       rom_load      // select ROM output
+    output logic       is_clr,
+    output logic       is_macw
 );
 
     always_comb begin
         PCincr      = 1'b1;
         PCabsbranch = 1'b0;
-        imm         = 1'b0;
-        w           = 1'b0;
-        mul_sel     = 1'b0;
-        rom_load    = 1'b0;
+        is_clr      = 1'b0;
+        is_macw     = 1'b0;
 
         case (opcode)
-            `OP_ADD: begin
-                w = 1'b1;
+            `OP_CLR: begin
+                is_clr = 1'b1;
             end
 
-            `OP_ADDI: begin
-                w = 1'b1;
-                imm = 1'b1;
-            end
-
-            `OP_LW: begin
-                w = 1'b1;
-                imm = 1'b1;
-                rom_load = 1'b1;
-            end
-
-            `OP_MULI: begin
-                w = 1'b1;
-                mul_sel = 1'b1;
+            `OP_MACW: begin
+                is_macw = 1'b1;
             end
 
             `OP_BEQZ: begin
@@ -55,8 +38,6 @@ module decoder (
                     PCabsbranch = 1'b1;
                 end
             end
-
-            default: ;
         endcase
     end
 

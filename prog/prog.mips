@@ -1,38 +1,16 @@
-; picoRISC v9 Gaussian Convolution Program
-; Kernel K = [4, 16, 22, 16, 4]
-; 10-bit instruction format: [9:7] opcode | [6] Rd | [5] Rs | [4:0] imm
-; Registers: RA(0)=temp, RB(1)=accumulator/LED
-; MULI multiplies register by immediate, eliminating kernel register
+# picoRISC v13 Gaussian Convolution Program
+# Kernel K = [4, 16, 22, 16, 4]
+# 10-bit instruction: [9:8] opcode | [7:5] offset (signed) | [4:0] kernel (unsigned)
+# Single register: accumulator (drives LEDs)
+# MACW: acc += (ROM[SW + offset] * kernel)[14:7]
+# Kernel values embedded directly in instructions (reprogrammable)
 
-; Poll SW8, wait for input
-BEQZ 0             ;  0: wait while SW8=0
-ADDI RB, 0         ;  1: clear accumulator
-
-; MAC 0: W[i-2] * K[0]=4
-LW RA, -2          ;  2: RA = W[i-2]
-MULI RA, 4         ;  3: RA = (RA * 4)[14:7]
-ADD RB, RA         ;  4: RB += RA
-
-; MAC 1: W[i-1] * K[1]=16
-LW RA, -1          ;  5: RA = W[i-1]
-MULI RA, 16        ;  6: RA = (RA * 16)[14:7]
-ADD RB, RA         ;  7: RB += RA
-
-; MAC 2: W[i] * K[2]=22
-LW RA, 0           ;  8: RA = W[i]
-MULI RA, 22        ;  9: RA = (RA * 22)[14:7]
-ADD RB, RA         ; 10: RB += RA
-
-; MAC 3: W[i+1] * K[3]=16
-LW RA, 1           ; 11: RA = W[i+1]
-MULI RA, 16        ; 12: RA = (RA * 16)[14:7]
-ADD RB, RA         ; 13: RB += RA
-
-; MAC 4: W[i+2] * K[4]=4
-LW RA, 2           ; 14: RA = W[i+2]
-MULI RA, 4         ; 15: RA = (RA * 4)[14:7]
-ADD RB, RA         ; 16: RB += RA
-
-; Wait for SW8 release, then loop
-BNEZ 17            ; 17: wait while SW8=1 (absolute branch to self)
-BEQZ 0             ; 18: jump to PC 0 (absolute)
+BEQZ 0             #  0: wait while SW8=0
+CLR                #  1: acc = 0
+MACW -2, 4         #  2: acc += (W[i-2] * 4)[14:7]
+MACW -1, 16        #  3: acc += (W[i-1] * 16)[14:7]
+MACW  0, 22        #  4: acc += (W[i] * 22)[14:7]
+MACW  1, 16        #  5: acc += (W[i+1] * 16)[14:7]
+MACW  2, 4         #  6: acc += (W[i+2] * 4)[14:7]
+BNEZ 7             #  7: wait while SW8=1
+BEQZ 0             #  8: loop to start

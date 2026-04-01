@@ -10,7 +10,7 @@ cModel Technology
 Z0 dC:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/sim
 valu
 Z1 DXx6 sv_std 3 std 0 22 AD7iAPLo6nTIKk<N0eo=D3
-Z2 !s110 1775030480
+Z2 !s110 1775065709
 !i10b 1
 !s100 :4^f1QZ[NF>PnWh6^gmg;1
 Izg=]AaB;]W72?odIfPkj^1
@@ -26,7 +26,7 @@ Z4 OV;L;10.5b;63
 r1
 !s85 0
 31
-Z5 !s108 1775030480.000000
+Z5 !s108 1775065709.000000
 !s107 ../rtl/core/alu.sv|
 !s90 -reportprogress|300|-sv|+define+MODEL_SIM|../rtl/core/alu.sv|
 !i113 1
@@ -62,16 +62,16 @@ vcpu
 R1
 R2
 !i10b 1
-!s100 Xag26SJAP5SgT:VYFkBO:2
-IH^FLcHb:g_neQ7WH9i7_60
+!s100 7Qc4men3ZKk64YD[36oQG0
+I6OSR;RNVnS_f027XfAG_50
 R3
 !s105 cpu_sv_unit
 S1
 R0
-w1775029839
+w1775065441
 8../rtl/top/cpu.sv
 F../rtl/top/cpu.sv
-L0 7
+L0 11
 R4
 r1
 !s85 0
@@ -87,16 +87,16 @@ vdecoder
 R1
 R2
 !i10b 1
-!s100 G0aXM5Hm7Qom6JWFSXfkk3
-I5>X5cZPkOW1=Y31_B>Zo?3
+!s100 Rg]CiBPzXBJg:^A]6C7PN0
+IhYUW@C^;T3EnAMVYmlM8J3
 R3
 !s105 decoder_sv_unit
 S1
 R0
-w1775029906
+w1775065111
 8../rtl/core/decoder.sv
 F../rtl/core/decoder.sv
-L0 5
+L0 4
 R4
 r1
 !s85 0
@@ -137,16 +137,16 @@ vpc
 R1
 R2
 !i10b 1
-!s100 Y7l9Gk]ZE2Hz^QkP6ObHX0
-IkQ`@:63MDZmF>JRJ2=c`C2
+!s100 4=G?@R[THO8_T;8UmOSdh2
+IL8Pj7hS1]EfT4icADJCaI1
 R3
 !s105 pc_sv_unit
 S1
 R0
-w1775030137
+w1775065152
 8../rtl/core/pc.sv
 F../rtl/core/pc.sv
-L0 3
+L0 2
 R4
 r1
 !s85 0
@@ -214,13 +214,13 @@ vprog
 R1
 R2
 !i10b 1
-!s100 e8IWz<DcL;^]9>Um66FfS0
-IBcSCiEPndBF`b[^9j]QI83
+!s100 nK[`KbW[L0B5[j<03G96g3
+ICL6l=>c:47nC[K_Pa]Tc23
 R3
 !s105 prog_sv_unit
 S1
 R0
-w1775030053
+w1775065167
 8../rtl/core/prog.sv
 F../rtl/core/prog.sv
 L0 3
@@ -239,16 +239,16 @@ vregs
 R1
 R2
 !i10b 1
-!s100 LlbDWi]?XC_<WaK5z2HIS0
-IhWJFlKE4Rz<e@lhA9i<i91
+!s100 D[<iE^0B0J34g>J<BL<0W2
+IC=C8U@Rn<8?M[6XI3g9hm2
 R3
 !s105 regs_sv_unit
 S1
 R0
-w1775029897
+w1775065137
 8../rtl/core/regs.sv
 F../rtl/core/regs.sv
-L0 5
+L0 3
 R4
 r1
 !s85 0
@@ -314,13 +314,13 @@ vtb_cpu
 R1
 R2
 !i10b 1
-!s100 @1V]kmb5Qh?ZZh4ZSRX[G1
-I4`16MXhgTMR0^P2_Xl6zU3
+!s100 ^L;<^FAGd>5lz?9ccDJV=1
+IgG71jJIN05c=IK5b75n;F0
 R3
 !s105 tb_cpu_sv_unit
 S1
 R0
-w1775029966
+w1775065183
 8../tb/tb_cpu.sv
 F../tb/tb_cpu.sv
 L0 4

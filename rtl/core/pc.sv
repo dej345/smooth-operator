@@ -1,6 +1,5 @@
-// pc.sv - picoRISC v9 Program Counter
-// Supports increment (+1) and absolute branch (load)
-module pc #(parameter Psize = 5)
+// pc.sv - picoRISC v13 Program Counter
+module pc #(parameter Psize = 4)
 (
     input  logic clk, reset,
     input  logic PCincr,
