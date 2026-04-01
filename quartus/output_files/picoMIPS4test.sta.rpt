@@ -1,5 +1,5 @@
 Timing Analyzer report for picoMIPS4test
-Mon Mar 30 18:55:51 2026
+Wed Apr  1 08:58:48 2026
 Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
 
 
@@ -100,16 +100,16 @@ on the Quartus Prime software download page.
 ; Number detected on machine ; 12          ;
 ; Maximum allowed            ; 6           ;
 ;                            ;             ;
-; Average used               ; 1.20        ;
+; Average used               ; 1.18        ;
 ; Maximum used               ; 6           ;
 ;                            ;             ;
 ; Usage by Processor         ; % Time Used ;
 ;     Processor 1            ; 100.0%      ;
-;     Processor 2            ;   4.4%      ;
-;     Processor 3            ;   4.1%      ;
-;     Processor 4            ;   3.9%      ;
-;     Processor 5            ;   3.8%      ;
-;     Processor 6            ;   3.8%      ;
+;     Processor 2            ;   3.7%      ;
+;     Processor 3            ;   3.6%      ;
+;     Processor 4            ;   3.5%      ;
+;     Processor 5            ;   3.5%      ;
+;     Processor 6            ;   3.5%      ;
 +----------------------------+-------------+
 
 
@@ -127,7 +127,7 @@ on the Quartus Prime software download page.
 +------------+-----------------+------------+------+
 ; Fmax       ; Restricted Fmax ; Clock Name ; Note ;
 +------------+-----------------+------------+------+
-; 135.21 MHz ; 135.21 MHz      ; fastclk    ;      ;
+; 143.06 MHz ; 143.06 MHz      ; fastclk    ;      ;
 +------------+-----------------+------------+------+
 This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
 
@@ -143,7 +143,7 @@ HTML report is unavailable in plain text report export.
 +---------+--------+------------------+
 ; Clock   ; Slack  ; End Point TNS    ;
 +---------+--------+------------------+
-; fastclk ; -6.396 ; -160.719         ;
+; fastclk ; -5.990 ; -106.899         ;
 +---------+--------+------------------+
 
 
@@ -152,7 +152,7 @@ HTML report is unavailable in plain text report export.
 +---------+-------+------------------+
 ; Clock   ; Slack ; End Point TNS    ;
 +---------+-------+------------------+
-; fastclk ; 1.214 ; 0.000            ;
+; fastclk ; 0.437 ; 0.000            ;
 +---------+-------+------------------+
 
 
@@ -173,7 +173,7 @@ No paths to report.
 +---------+--------+--------------------------------+
 ; Clock   ; Slack  ; End Point TNS                  ;
 +---------+--------+--------------------------------+
-; fastclk ; -0.394 ; -20.108                        ;
+; fastclk ; -0.394 ; -14.673                        ;
 +---------+--------+--------------------------------+
 
 
@@ -188,7 +188,7 @@ No synchronizer chains to report.
 +------------+-----------------+------------+------+
 ; Fmax       ; Restricted Fmax ; Clock Name ; Note ;
 +------------+-----------------+------------+------+
-; 134.64 MHz ; 134.64 MHz      ; fastclk    ;      ;
+; 142.23 MHz ; 142.23 MHz      ; fastclk    ;      ;
 +------------+-----------------+------------+------+
 This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
 
@@ -198,7 +198,7 @@ This panel reports FMAX for every clock in the design, regardless of the user-sp
 +---------+--------+-----------------+
 ; Clock   ; Slack  ; End Point TNS   ;
 +---------+--------+-----------------+
-; fastclk ; -6.427 ; -162.264        ;
+; fastclk ; -6.031 ; -107.128        ;
 +---------+--------+-----------------+
 
 
@@ -207,7 +207,7 @@ This panel reports FMAX for every clock in the design, regardless of the user-sp
 +---------+-------+-----------------+
 ; Clock   ; Slack ; End Point TNS   ;
 +---------+-------+-----------------+
-; fastclk ; 1.225 ; 0.000           ;
+; fastclk ; 0.447 ; 0.000           ;
 +---------+-------+-----------------+
 
 
@@ -228,7 +228,7 @@ No paths to report.
 +---------+--------+-------------------------------+
 ; Clock   ; Slack  ; End Point TNS                 ;
 +---------+--------+-------------------------------+
-; fastclk ; -0.394 ; -18.081                       ;
+; fastclk ; -0.394 ; -13.432                       ;
 +---------+--------+-------------------------------+
 
 
@@ -243,7 +243,7 @@ No synchronizer chains to report.
 +---------+--------+------------------+
 ; Clock   ; Slack  ; End Point TNS    ;
 +---------+--------+------------------+
-; fastclk ; -3.188 ; -78.200          ;
+; fastclk ; -3.057 ; -51.831          ;
 +---------+--------+------------------+
 
 
@@ -252,7 +252,7 @@ No synchronizer chains to report.
 +---------+-------+------------------+
 ; Clock   ; Slack ; End Point TNS    ;
 +---------+-------+------------------+
-; fastclk ; 0.640 ; 0.000            ;
+; fastclk ; 0.200 ; 0.000            ;
 +---------+-------+------------------+
 
 
@@ -273,7 +273,7 @@ No paths to report.
 +---------+--------+--------------------------------+
 ; Clock   ; Slack  ; End Point TNS                  ;
 +---------+--------+--------------------------------+
-; fastclk ; -0.401 ; -13.535                        ;
+; fastclk ; -0.402 ; -10.206                        ;
 +---------+--------+--------------------------------+
 
 
@@ -288,7 +288,7 @@ No synchronizer chains to report.
 +---------+--------+-----------------+
 ; Clock   ; Slack  ; End Point TNS   ;
 +---------+--------+-----------------+
-; fastclk ; -2.900 ; -70.260         ;
+; fastclk ; -2.755 ; -46.417         ;
 +---------+--------+-----------------+
 
 
@@ -297,7 +297,7 @@ No synchronizer chains to report.
 +---------+-------+-----------------+
 ; Clock   ; Slack ; End Point TNS   ;
 +---------+-------+-----------------+
-; fastclk ; 0.607 ; 0.000           ;
+; fastclk ; 0.191 ; 0.000           ;
 +---------+-------+-----------------+
 
 
@@ -318,7 +318,7 @@ No paths to report.
 +---------+--------+-------------------------------+
 ; Clock   ; Slack  ; End Point TNS                 ;
 +---------+--------+-------------------------------+
-; fastclk ; -0.438 ; -16.272                       ;
+; fastclk ; -0.439 ; -12.245                       ;
 +---------+--------+-------------------------------+
 
 
@@ -333,10 +333,10 @@ No synchronizer chains to report.
 +------------------+----------+-------+----------+---------+---------------------+
 ; Clock            ; Setup    ; Hold  ; Recovery ; Removal ; Minimum Pulse Width ;
 +------------------+----------+-------+----------+---------+---------------------+
-; Worst-case Slack ; -6.427   ; 0.607 ; N/A      ; N/A     ; -0.438              ;
-;  fastclk         ; -6.427   ; 0.607 ; N/A      ; N/A     ; -0.438              ;
-; Design-wide TNS  ; -162.264 ; 0.0   ; 0.0      ; 0.0     ; -20.108             ;
-;  fastclk         ; -162.264 ; 0.000 ; N/A      ; N/A     ; -20.108             ;
+; Worst-case Slack ; -6.031   ; 0.191 ; N/A      ; N/A     ; -0.439              ;
+;  fastclk         ; -6.031   ; 0.191 ; N/A      ; N/A     ; -0.439              ;
+; Design-wide TNS  ; -107.128 ; 0.0   ; 0.0      ; 0.0     ; -14.673             ;
+;  fastclk         ; -107.128 ; 0.000 ; N/A      ; N/A     ; -14.673             ;
 +------------------+----------+-------+----------+---------+---------------------+
 
 
@@ -444,7 +444,7 @@ No synchronizer chains to report.
 +------------+----------+----------+----------+----------+----------+
 ; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
 +------------+----------+----------+----------+----------+----------+
-; fastclk    ; fastclk  ; 197229   ; 0        ; 0        ; 0        ;
+; fastclk    ; fastclk  ; 113782   ; 0        ; 0        ; 0        ;
 +------------+----------+----------+----------+----------+----------+
 Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
 
@@ -454,7 +454,7 @@ Entries labeled "false path" only account for clock-to-clock false paths and not
 +------------+----------+----------+----------+----------+----------+
 ; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
 +------------+----------+----------+----------+----------+----------+
-; fastclk    ; fastclk  ; 197229   ; 0        ; 0        ; 0        ;
+; fastclk    ; fastclk  ; 113782   ; 0        ; 0        ; 0        ;
 +------------+----------+----------+----------+----------+----------+
 Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
 
@@ -479,7 +479,7 @@ No non-DPA dedicated SERDES Receiver circuitry present in device or used in desi
 ; Illegal Clocks                  ; 0     ; 0    ;
 ; Unconstrained Clocks            ; 0     ; 0    ;
 ; Unconstrained Input Ports       ; 10    ; 10   ;
-; Unconstrained Input Port Paths  ; 202   ; 202  ;
+; Unconstrained Input Port Paths  ; 138   ; 138  ;
 ; Unconstrained Output Ports      ; 8     ; 8    ;
 ; Unconstrained Output Port Paths ; 8     ; 8    ;
 +---------------------------------+-------+------+
@@ -568,7 +568,7 @@ No non-DPA dedicated SERDES Receiver circuitry present in device or used in desi
 Info: *******************************************************************
 Info: Running Quartus Prime Timing Analyzer
     Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
-    Info: Processing started: Mon Mar 30 18:55:47 2026
+    Info: Processing started: Wed Apr  1 08:58:44 2026
 Info: Command: quartus_sta picoMIPS4test -c picoMIPS4test
 Info: qsta_default_script.tcl version: #1
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
@@ -585,83 +585,83 @@ Info: Found TIMING_ANALYZER_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
 Info: Analyzing Slow 1100mV 85C Model
 Critical Warning (332148): Timing requirements not met
     Info (11105): For recommendations on closing timing, run Report Timing Closure Recommendations in the Timing Analyzer.
-Info (332146): Worst-case setup slack is -6.396
+Info (332146): Worst-case setup slack is -5.990
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    -6.396            -160.719 fastclk 
-Info (332146): Worst-case hold slack is 1.214
+    Info (332119):    -5.990            -106.899 fastclk 
+Info (332146): Worst-case hold slack is 0.437
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     1.214               0.000 fastclk 
+    Info (332119):     0.437               0.000 fastclk 
 Info (332140): No Recovery paths to report
 Info (332140): No Removal paths to report
 Info (332146): Worst-case minimum pulse width slack is -0.394
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    -0.394             -20.108 fastclk 
+    Info (332119):    -0.394             -14.673 fastclk 
 Info: Analyzing Slow 1100mV 0C Model
 Info (334003): Started post-fitting delay annotation
 Info (334004): Delay annotation completed successfully
 Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
 Critical Warning (332148): Timing requirements not met
     Info (11105): For recommendations on closing timing, run Report Timing Closure Recommendations in the Timing Analyzer.
-Info (332146): Worst-case setup slack is -6.427
+Info (332146): Worst-case setup slack is -6.031
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    -6.427            -162.264 fastclk 
-Info (332146): Worst-case hold slack is 1.225
+    Info (332119):    -6.031            -107.128 fastclk 
+Info (332146): Worst-case hold slack is 0.447
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     1.225               0.000 fastclk 
+    Info (332119):     0.447               0.000 fastclk 
 Info (332140): No Recovery paths to report
 Info (332140): No Removal paths to report
 Info (332146): Worst-case minimum pulse width slack is -0.394
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    -0.394             -18.081 fastclk 
+    Info (332119):    -0.394             -13.432 fastclk 
 Info: Analyzing Fast 1100mV 85C Model
 Info (334003): Started post-fitting delay annotation
 Info (334004): Delay annotation completed successfully
 Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
 Critical Warning (332148): Timing requirements not met
     Info (11105): For recommendations on closing timing, run Report Timing Closure Recommendations in the Timing Analyzer.
-Info (332146): Worst-case setup slack is -3.188
+Info (332146): Worst-case setup slack is -3.057
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    -3.188             -78.200 fastclk 
-Info (332146): Worst-case hold slack is 0.640
+    Info (332119):    -3.057             -51.831 fastclk 
+Info (332146): Worst-case hold slack is 0.200
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.640               0.000 fastclk 
+    Info (332119):     0.200               0.000 fastclk 
 Info (332140): No Recovery paths to report
 Info (332140): No Removal paths to report
-Info (332146): Worst-case minimum pulse width slack is -0.401
+Info (332146): Worst-case minimum pulse width slack is -0.402
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    -0.401             -13.535 fastclk 
+    Info (332119):    -0.402             -10.206 fastclk 
 Info: Analyzing Fast 1100mV 0C Model
 Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
 Critical Warning (332148): Timing requirements not met
     Info (11105): For recommendations on closing timing, run Report Timing Closure Recommendations in the Timing Analyzer.
-Info (332146): Worst-case setup slack is -2.900
+Info (332146): Worst-case setup slack is -2.755
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    -2.900             -70.260 fastclk 
-Info (332146): Worst-case hold slack is 0.607
+    Info (332119):    -2.755             -46.417 fastclk 
+Info (332146): Worst-case hold slack is 0.191
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.607               0.000 fastclk 
+    Info (332119):     0.191               0.000 fastclk 
 Info (332140): No Recovery paths to report
 Info (332140): No Removal paths to report
-Info (332146): Worst-case minimum pulse width slack is -0.438
+Info (332146): Worst-case minimum pulse width slack is -0.439
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    -0.438             -16.272 fastclk 
+    Info (332119):    -0.439             -12.245 fastclk 
 Info (332102): Design is not fully constrained for setup requirements
 Info (332102): Design is not fully constrained for hold requirements
 Info: Quartus Prime Timing Analyzer was successful. 0 errors, 6 warnings
     Info: Peak virtual memory: 5389 megabytes
-    Info: Processing ended: Mon Mar 30 18:55:51 2026
+    Info: Processing ended: Wed Apr  1 08:58:48 2026
     Info: Elapsed time: 00:00:04
     Info: Total CPU time (on all processors): 00:00:05
 

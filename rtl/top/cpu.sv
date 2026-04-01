@@ -1,7 +1,8 @@
-// cpu.sv - picoRISC v8
-// 12-bit instructions, add-only ALU, 2-bit register addressing
-// 5-bit immediate (signed for ADDI/LW, unsigned for branches)
-// Absolute branching, SW[7:0] and SW8 hardwired into datapath
+// cpu.sv - picoRISC v9
+// 10-bit instructions, 1-bit register addressing, MULI (multiply by immediate)
+// Format: [9:7] opcode | [6] Rd | [5] Rs | [4:0] imm
+// Registers: RA(0)=temp, RB(1)=accumulator/LED
+// SW[7:0] and SW8 hardwired into datapath
 
 module cpu #(parameter n = 8)
 (
@@ -13,20 +14,22 @@ module cpu #(parameter n = 8)
 );
 
     parameter Psize = 5;
-    parameter Isize = 12;
+    parameter Isize = 10;
 
     // Instruction fields
     logic [Isize-1:0] instr;
     logic [2:0]  opcode;
-    logic [1:0]  rd_addr, rs_addr;
+    logic        rd_addr, rs_addr;
     logic [4:0]  imm;
-    logic [n-1:0] imm_ext;
+    logic [n-1:0] imm_sext;   // sign-extended (for LW)
+    logic [n-1:0] imm_zext;   // zero-extended (for ADDI, MULI)
 
-    assign opcode  = instr[11:9];
-    assign rd_addr = instr[8:7];
-    assign rs_addr = instr[6:5];
+    assign opcode  = instr[9:7];
+    assign rd_addr = instr[6];
+    assign rs_addr = instr[5];
     assign imm     = instr[4:0];
-    assign imm_ext = {{(n-5){imm[4]}}, imm}; // sign-extend 5-bit to 8-bit
+    assign imm_sext = {{(n-5){imm[4]}}, imm};  // sign-extend for LW
+    assign imm_zext = {{(n-5){1'b0}}, imm};     // zero-extend for ADDI/MULI
 
     // Control signals
     logic PCincr, PCabsbranch;
@@ -41,7 +44,6 @@ module cpu #(parameter n = 8)
     logic signed [15:0] mul_out;
     logic [n-1:0] wdata;
 
-    // Branch target is the immediate field interpreted as unsigned 5-bit address
     wire [Psize-1:0] branch_target = imm[Psize-1:0];
 
     // ---- Modules ----
@@ -80,17 +82,17 @@ module cpu #(parameter n = 8)
         .outport(outport)
     );
 
-    // Signed multiplier
+    // Signed multiplier: for MULI, one operand is Rd, the other is the immediate
     signed_mult mult (
-        .a(rs_data),
-        .b(rd_data),
+        .a(rd_data),
+        .b(imm_zext),
         .out(mul_out)
     );
 
     // ALU input A mux
     //   rom_load -> sw[7:0]  (LW: base address)
     //   imm_sel  -> 0        (ADDI: constant zero)
-    //   default  -> rs_data  (ADD/MUL: register)
+    //   default  -> rs_data  (ADD: register)
     always_comb begin
         if (rom_load)
             alu_a = sw;
@@ -100,8 +102,15 @@ module cpu #(parameter n = 8)
             alu_a = rs_data;
     end
 
-    // ALU input B: immediate or Rd register
-    assign alu_b = imm_sel ? imm_ext : rd_data;
+    // ALU input B: sign-extended immediate for LW, zero-extended for ADDI, or Rd register
+    always_comb begin
+        if (rom_load)
+            alu_b = imm_sext;     // LW: signed offset
+        else if (imm_sel)
+            alu_b = imm_zext;     // ADDI: unsigned value
+        else
+            alu_b = rd_data;      // ADD: register
+    end
 
     // ALU: add only
     alu #(.n(n)) iu (

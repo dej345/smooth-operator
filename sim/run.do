@@ -1,4 +1,4 @@
-# run.do - ModelSim simulation script for picoRISC v8
+# run.do - ModelSim simulation script for picoRISC v9
 
 quit -sim
 
@@ -6,7 +6,6 @@ if {[file exists work]} { vdel -all -lib work }
 vlib work
 vmap work work
 
-# Copy hex files into sim working directory
 file copy -force ../prog/prog.hex prog.hex
 file copy -force ../prog/wave.hex wave.hex
 
@@ -33,7 +32,6 @@ vlog -sv +define+MODEL_SIM ../tb/tb_cpu.sv
 # Run simulation
 vsim -voptargs=+acc work.tb_cpu
 
-# Add key signals to waveform window
 add wave -divider "Testbench"
 add wave sim:/tb_cpu/clk
 add wave sim:/tb_cpu/SW
@@ -58,5 +56,4 @@ add wave sim:/tb_cpu/DUT/myDesign/dec/rom_load
 add wave sim:/tb_cpu/DUT/myDesign/dec/mul_sel
 add wave sim:/tb_cpu/DUT/myDesign/dec/imm
 
-# Run
 run -all

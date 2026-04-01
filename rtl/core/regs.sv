@@ -1,21 +1,19 @@
-// regs.sv - picoRISC v7 Register File
-// Only 3 GP registers addressed by 2 bits:
-//   00 = R2 (sample/temp)
-//   01 = R3 (kernel/temp)
-//   10 = R4 (acc/LED output)
-// R0(SW) and R1(SW8) are hardwired in the CPU datapath, not here.
+// regs.sv - picoRISC v9 Register File
+// 2 registers with 1-bit addressing:
+//   0 = RA (temp)
+//   1 = RB (accumulator/LED output)
 module regs #(parameter n = 8)
 (
     input  logic clk, w,
     input  logic [n-1:0] Wdata,
-    input  logic [1:0] Raddr1,    // Rs (2-bit)
-    input  logic [1:0] Raddr2,    // Rd (2-bit)
+    input  logic Raddr1,          // Rs (1-bit)
+    input  logic Raddr2,          // Rd (1-bit)
     output logic [n-1:0] Rdata1,
     output logic [n-1:0] Rdata2,
     output logic [n-1:0] outport
 );
 
-    logic [n-1:0] gpr [2:0]; // R2=gpr[0], R3=gpr[1], R4=gpr[2]
+    logic [n-1:0] gpr [1:0]; // RA=gpr[0], RB=gpr[1]
 
     // Write
     always_ff @(posedge clk)
@@ -28,7 +26,7 @@ module regs #(parameter n = 8)
     // Read port 2 (Rd)
     assign Rdata2 = gpr[Raddr2];
 
-    // R4 = gpr[2] drives LEDs
-    assign outport = gpr[2];
+    // RB = gpr[1] drives LEDs
+    assign outport = gpr[1];
 
 endmodule

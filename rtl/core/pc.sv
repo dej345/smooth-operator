@@ -1,4 +1,4 @@
-// pc.sv - picoRISC v8 Program Counter
+// pc.sv - picoRISC v9 Program Counter
 // Supports increment (+1) and absolute branch (load)
 module pc #(parameter Psize = 5)
 (
@@ -13,8 +13,8 @@ always_ff @(posedge clk or posedge reset)
     if (reset)
         PCout <= {Psize{1'b0}};
     else if (PCabsbranch)
-        PCout <= Branchaddr;       // absolute branch: load target address
+        PCout <= Branchaddr; // abs branch
     else if (PCincr)
-        PCout <= PCout + {{(Psize-1){1'b0}}, 1'b1};  // increment by 1
+        PCout <= PCout + {{(Psize-1){1'b0}}, 1'b1};
 
 endmodule

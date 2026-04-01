@@ -1,5 +1,5 @@
-// decoder.sv - picoRISC v8 decoder
-// BEQZ/BNEZ use absolute branching and test SW8 directly
+// decoder.sv - picoRISC v9 decoder
+// MULI replaces MUL (multiply by immediate, no second register needed)
 `include "opcodes.sv"
 
 module decoder (
@@ -14,7 +14,6 @@ module decoder (
 );
 
     always_comb begin
-        // defaults
         PCincr      = 1'b1;
         PCabsbranch = 1'b0;
         imm         = 1'b0;
@@ -38,7 +37,7 @@ module decoder (
                 rom_load = 1'b1;
             end
 
-            `OP_MUL: begin
+            `OP_MULI: begin
                 w = 1'b1;
                 mul_sel = 1'b1;
             end

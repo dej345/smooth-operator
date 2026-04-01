@@ -1,4 +1,4 @@
-// tb_cpu.sv - Self-checking testbench for picoRISC v8
+// tb_cpu.sv - Self-checking testbench for picoRISC v9
 `timescale 1ns/1ps
 
 module tb_cpu;
@@ -53,14 +53,12 @@ module tb_cpu;
         logic [7:0] expected;
         expected = compute_expected(index);
 
-        // Set index on SW[7:0], SW8=0, SW9=1 (not reset)
         SW = {1'b1, 1'b0, index};
         repeat (5) @(posedge clk);
 
-        // Assert SW8 to trigger read
         SW[8] = 1'b1;
-        // v8 program is 27 instructions, needs ~30 clocks
-        repeat (35) @(posedge clk);
+        // 19 instructions, ~25 clocks is plenty
+        repeat (25) @(posedge clk);
 
         if (LED === expected) begin
             $display("[PASS] Index=%0d (0x%02H): LED=0x%02H, Expected=0x%02H",
@@ -72,25 +70,22 @@ module tb_cpu;
             fail_count = fail_count + 1;
         end
 
-        // Deassert SW8
         SW[8] = 1'b0;
         repeat (5) @(posedge clk);
     endtask
 
     initial begin
         $display("============================================");
-        $display("  picoRISC v8 Testbench");
-        $display("  12-bit ISA, 5-bit imm, abs branching");
+        $display("  picoRISC v9 Testbench");
+        $display("  10-bit ISA, MULI, 2 registers");
         $display("  Kernel: K = [4, 16, 22, 16, 4]");
         $display("============================================");
 
-        // Reset
         SW = 10'b0;
         repeat (5) @(posedge clk);
-        SW[9] = 1'b1; // release reset (active low)
+        SW[9] = 1'b1;
         repeat (3) @(posedge clk);
 
-        // Test a spread of indices
         test_index(8'd2);
         test_index(8'd10);
         test_index(8'd50);
