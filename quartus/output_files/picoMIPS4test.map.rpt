@@ -1,5 +1,5 @@
 Analysis & Synthesis report for picoMIPS4test
-Fri Apr 10 14:14:53 2026
+Fri Apr 10 14:23:56 2026
 Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
 
 
@@ -15,18 +15,19 @@ Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
   7. Analysis & Synthesis Resource Utilization by Entity
   8. Analysis & Synthesis DSP Block Usage Summary
   9. General Register Statistics
- 10. Parameter Settings for User Entity Instance: picoRISC:myDesign
- 11. Parameter Settings for User Entity Instance: picoRISC:myDesign|cpu:myDesign
- 12. Parameter Settings for User Entity Instance: picoRISC:myDesign|cpu:myDesign|pc:progCounter
- 13. Parameter Settings for User Entity Instance: picoRISC:myDesign|cpu:myDesign|prog:progMemory
- 14. Parameter Settings for User Entity Instance: picoRISC:myDesign|cpu:myDesign|alu:alu1
- 15. Parameter Settings for User Entity Instance: picoRISC:myDesign|cpu:myDesign|rom:wROM
- 16. Parameter Settings for User Entity Instance: picoRISC:myDesign|cpu:myDesign|alu:alu2
- 17. Parameter Settings for User Entity Instance: picoRISC:myDesign|cpu:myDesign|regs:acc
- 18. Port Connectivity Checks: "picoRISC:myDesign|cpu:myDesign|signed_mult:mult"
- 19. Post-Synthesis Netlist Statistics for Top Partition
- 20. Elapsed Time Per Partition
- 21. Analysis & Synthesis Messages
+ 10. Parameter Settings for User Entity Instance: counter:c
+ 11. Parameter Settings for User Entity Instance: picoRISC:myDesign
+ 12. Parameter Settings for User Entity Instance: picoRISC:myDesign|cpu:myDesign
+ 13. Parameter Settings for User Entity Instance: picoRISC:myDesign|cpu:myDesign|pc:progCounter
+ 14. Parameter Settings for User Entity Instance: picoRISC:myDesign|cpu:myDesign|prog:progMemory
+ 15. Parameter Settings for User Entity Instance: picoRISC:myDesign|cpu:myDesign|alu:alu1
+ 16. Parameter Settings for User Entity Instance: picoRISC:myDesign|cpu:myDesign|rom:wROM
+ 17. Parameter Settings for User Entity Instance: picoRISC:myDesign|cpu:myDesign|alu:alu2
+ 18. Parameter Settings for User Entity Instance: picoRISC:myDesign|cpu:myDesign|regs:acc
+ 19. Port Connectivity Checks: "picoRISC:myDesign|cpu:myDesign|signed_mult:mult"
+ 20. Post-Synthesis Netlist Statistics for Top Partition
+ 21. Elapsed Time Per Partition
+ 22. Analysis & Synthesis Messages
 
 
 
@@ -53,14 +54,14 @@ on the Quartus Prime software download page.
 +-----------------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                                      ;
 +---------------------------------+-------------------------------------------------+
-; Analysis & Synthesis Status     ; Successful - Fri Apr 10 14:14:53 2026           ;
+; Analysis & Synthesis Status     ; Successful - Fri Apr 10 14:23:56 2026           ;
 ; Quartus Prime Version           ; 25.1std.0 Build 1129 10/21/2025 SC Lite Edition ;
 ; Revision Name                   ; picoMIPS4test                                   ;
 ; Top-level Entity Name           ; picoMIPS4test                                   ;
 ; Family                          ; Cyclone V                                       ;
 ; Logic utilization (in ALMs)     ; N/A                                             ;
-; Total registers                 ; 11                                              ;
-; Total pins                      ; 19                                              ;
+; Total registers                 ; 35                                              ;
+; Total pins                      ; 47                                              ;
 ; Total virtual pins              ; 0                                               ;
 ; Total block memory bits         ; 0                                               ;
 ; Total DSP Blocks                ; 1                                               ;
@@ -193,7 +194,9 @@ on the Quartus Prime software download page.
 ; ../rtl/core/multiplier.sv        ; yes             ; User SystemVerilog HDL File           ; C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/multiplier.sv   ;         ;
 ; ../rtl/core/decoder.sv           ; yes             ; User SystemVerilog HDL File           ; C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/decoder.sv      ;         ;
 ; ../rtl/core/alu.sv               ; yes             ; User SystemVerilog HDL File           ; C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/alu.sv          ;         ;
+; ../rtl/top/sevenseg.sv           ; yes             ; User SystemVerilog HDL File           ; C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/sevenseg.sv      ;         ;
 ; ../rtl/top/cpu.sv                ; yes             ; User SystemVerilog HDL File           ; C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv           ;         ;
+; ../rtl/top/counter.sv            ; yes             ; User SystemVerilog HDL File           ; C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/counter.sv       ;         ;
 ; ../rtl/top/picoMIPS4test.sv      ; yes             ; User SystemVerilog HDL File           ; C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/picoMIPS4test.sv ;         ;
 +----------------------------------+-----------------+---------------------------------------+----------------------------------------------------------------------------------------------------------------------------------+---------+
 
@@ -203,25 +206,25 @@ on the Quartus Prime software download page.
 +---------------------------------------------+-------------------------------------------------+
 ; Resource                                    ; Usage                                           ;
 +---------------------------------------------+-------------------------------------------------+
-; Estimate of Logic utilization (ALMs needed) ; 50                                              ;
+; Estimate of Logic utilization (ALMs needed) ; 75                                              ;
 ;                                             ;                                                 ;
-; Combinational ALUT usage for logic          ; 63                                              ;
-;     -- 7 input functions                    ; 1                                               ;
-;     -- 6 input functions                    ; 35                                              ;
-;     -- 5 input functions                    ; 1                                               ;
-;     -- 4 input functions                    ; 11                                              ;
-;     -- <=3 input functions                  ; 15                                              ;
+; Combinational ALUT usage for logic          ; 115                                             ;
+;     -- 7 input functions                    ; 2                                               ;
+;     -- 6 input functions                    ; 33                                              ;
+;     -- 5 input functions                    ; 2                                               ;
+;     -- 4 input functions                    ; 39                                              ;
+;     -- <=3 input functions                  ; 39                                              ;
 ;                                             ;                                                 ;
-; Dedicated logic registers                   ; 11                                              ;
+; Dedicated logic registers                   ; 35                                              ;
 ;                                             ;                                                 ;
-; I/O pins                                    ; 19                                              ;
+; I/O pins                                    ; 47                                              ;
 ;                                             ;                                                 ;
 ; Total DSP Blocks                            ; 1                                               ;
 ;                                             ;                                                 ;
 ; Maximum fan-out node                        ; picoRISC:myDesign|cpu:myDesign|alu:alu1|Add0~21 ;
 ; Maximum fan-out                             ; 31                                              ;
-; Total fan-out                               ; 395                                             ;
-; Average fan-out                             ; 3.50                                            ;
+; Total fan-out                               ; 658                                             ;
+; Average fan-out                             ; 2.69                                            ;
 +---------------------------------------------+-------------------------------------------------+
 
 
@@ -230,7 +233,12 @@ on the Quartus Prime software download page.
 +-----------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+----------------------------------------------------------------+---------------+--------------+
 ; Compilation Hierarchy Node  ; Combinational ALUTs ; Dedicated Logic Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name                                            ; Entity Name   ; Library Name ;
 +-----------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+----------------------------------------------------------------+---------------+--------------+
-; |picoMIPS4test              ; 63 (0)              ; 11 (0)                    ; 0                 ; 1          ; 19   ; 0            ; |picoMIPS4test                                                 ; picoMIPS4test ; work         ;
+; |picoMIPS4test              ; 115 (0)             ; 35 (0)                    ; 0                 ; 1          ; 47   ; 0            ; |picoMIPS4test                                                 ; picoMIPS4test ; work         ;
+;    |counter:c|              ; 24 (24)             ; 24 (24)                   ; 0                 ; 0          ; 0    ; 0            ; |picoMIPS4test|counter:c                                       ; counter       ; work         ;
+;    |hex7seg:digit0|         ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |picoMIPS4test|hex7seg:digit0                                  ; hex7seg       ; work         ;
+;    |hex7seg:digit1|         ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |picoMIPS4test|hex7seg:digit1                                  ; hex7seg       ; work         ;
+;    |hex7seg:digit4|         ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |picoMIPS4test|hex7seg:digit4                                  ; hex7seg       ; work         ;
+;    |hex7seg:digit5|         ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |picoMIPS4test|hex7seg:digit5                                  ; hex7seg       ; work         ;
 ;    |picoRISC:myDesign|      ; 63 (0)              ; 11 (0)                    ; 0                 ; 1          ; 0    ; 0            ; |picoMIPS4test|picoRISC:myDesign                               ; picoRISC      ; work         ;
 ;       |cpu:myDesign|        ; 63 (1)              ; 11 (0)                    ; 0                 ; 1          ; 0    ; 0            ; |picoMIPS4test|picoRISC:myDesign|cpu:myDesign                  ; cpu           ; work         ;
 ;          |alu:alu1|         ; 8 (8)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |picoMIPS4test|picoRISC:myDesign|cpu:myDesign|alu:alu1         ; alu           ; work         ;
@@ -262,7 +270,7 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 +----------------------------------------------+-------+
 ; Statistic                                    ; Value ;
 +----------------------------------------------+-------+
-; Total registers                              ; 11    ;
+; Total registers                              ; 35    ;
 ; Number of registers using Synchronous Clear  ; 8     ;
 ; Number of registers using Synchronous Load   ; 0     ;
 ; Number of registers using Asynchronous Clear ; 3     ;
@@ -270,6 +278,16 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 ; Number of registers using Clock Enable       ; 8     ;
 ; Number of registers using Preset             ; 0     ;
 +----------------------------------------------+-------+
+
+
++--------------------------------------------------------+
+; Parameter Settings for User Entity Instance: counter:c ;
++----------------+-------+-------------------------------+
+; Parameter Name ; Value ; Type                          ;
++----------------+-------+-------------------------------+
+; n              ; 24    ; Signed Integer                ;
++----------------+-------+-------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
 
 
 +----------------------------------------------------------------+
@@ -370,26 +388,29 @@ Note: In order to hide this table in the UI and the text report file, please set
 +-----------------------+-----------------------------+
 ; Type                  ; Count                       ;
 +-----------------------+-----------------------------+
-; arriav_ff             ; 11                          ;
+; arriav_ff             ; 35                          ;
 ;     CLR               ; 3                           ;
 ;     ENA SCLR          ; 8                           ;
-; arriav_lcell_comb     ; 63                          ;
-;     arith             ; 16                          ;
-;         2 data inputs ; 8                           ;
+;     plain             ; 24                          ;
+; arriav_lcell_comb     ; 119                         ;
+;     arith             ; 39                          ;
+;         1 data inputs ; 22                          ;
+;         2 data inputs ; 9                           ;
 ;         4 data inputs ; 8                           ;
-;     extend            ; 1                           ;
-;         7 data inputs ; 1                           ;
-;     normal            ; 46                          ;
+;     extend            ; 2                           ;
+;         7 data inputs ; 2                           ;
+;     normal            ; 78                          ;
+;         1 data inputs ; 5                           ;
 ;         2 data inputs ; 1                           ;
 ;         3 data inputs ; 6                           ;
-;         4 data inputs ; 3                           ;
-;         5 data inputs ; 1                           ;
-;         6 data inputs ; 35                          ;
+;         4 data inputs ; 31                          ;
+;         5 data inputs ; 2                           ;
+;         6 data inputs ; 33                          ;
 ; arriav_mac            ; 1                           ;
-; boundary_port         ; 19                          ;
+; boundary_port         ; 47                          ;
 ;                       ;                             ;
 ; Max LUT depth         ; 3.70                        ;
-; Average LUT depth     ; 2.69                        ;
+; Average LUT depth     ; 2.41                        ;
 +-----------------------+-----------------------------+
 
 
@@ -408,7 +429,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 Info: *******************************************************************
 Info: Running Quartus Prime Analysis & Synthesis
     Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
-    Info: Processing started: Fri Apr 10 14:14:46 2026
+    Info: Processing started: Fri Apr 10 14:23:49 2026
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off picoMIPS4test -c picoMIPS4test
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
 Info (20030): Parallel compilation is enabled and will use 6 of the 6 processors detected
@@ -441,6 +462,8 @@ Info (12021): Found 1 design units, including 1 entities, in source file /users/
 Warning (10222): Verilog HDL Parameter Declaration warning at cpu.sv(22): Parameter Declaration in module "cpu" behaves as a Local Parameter Declaration because the module has a Module Parameter Port List File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 22
 Warning (10222): Verilog HDL Parameter Declaration warning at cpu.sv(23): Parameter Declaration in module "cpu" behaves as a Local Parameter Declaration because the module has a Module Parameter Port List File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 23
 Info (12127): Elaborating entity "picoMIPS4test" for the top level hierarchy
+Info (12128): Elaborating entity "counter" for hierarchy "counter:c" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/picoMIPS4test.sv Line: 15
+Warning (10230): Verilog HDL assignment warning at counter.sv(8): truncated value with size 32 to match size of target (24) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/counter.sv Line: 8
 Info (12128): Elaborating entity "picoRISC" for hierarchy "picoRISC:myDesign" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/picoMIPS4test.sv Line: 24
 Info (12128): Elaborating entity "cpu" for hierarchy "picoRISC:myDesign|cpu:myDesign" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/picoRISC.sv Line: 14
 Info (12128): Elaborating entity "pc" for hierarchy "picoRISC:myDesign|cpu:myDesign|pc:progCounter" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 66
@@ -464,21 +487,22 @@ Warning (10030): Net "mem.waddr_a" at rom.sv(8) has no driver or initial value, 
 Warning (10030): Net "mem.we_a" at rom.sv(8) has no driver or initial value, using a default initial value '0' File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/rom.sv Line: 8
 Info (12128): Elaborating entity "signed_mult" for hierarchy "picoRISC:myDesign|cpu:myDesign|signed_mult:mult" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 100
 Info (12128): Elaborating entity "regs" for hierarchy "picoRISC:myDesign|cpu:myDesign|regs:acc" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 119
+Info (12128): Elaborating entity "hex7seg" for hierarchy "hex7seg:digit0" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/picoMIPS4test.sv Line: 27
 Info (276014): Found 2 instances of uninferred RAM logic
     Info (276007): RAM logic "picoRISC:myDesign|cpu:myDesign|rom:wROM|mem" is uninferred due to asynchronous read logic File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/rom.sv Line: 8
     Info (276004): RAM logic "picoRISC:myDesign|cpu:myDesign|prog:progMemory|progMem" is uninferred due to inappropriate RAM size File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/prog.sv Line: 11
 Info (286030): Timing-Driven Synthesis is running
 Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
     Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
-Info (21057): Implemented 83 device resources after synthesis - the final resource count might be different
+Info (21057): Implemented 163 device resources after synthesis - the final resource count might be different
     Info (21058): Implemented 11 input pins
-    Info (21059): Implemented 8 output pins
-    Info (21061): Implemented 63 logic cells
+    Info (21059): Implemented 36 output pins
+    Info (21061): Implemented 115 logic cells
     Info (21062): Implemented 1 DSP elements
-Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 18 warnings
-    Info: Peak virtual memory: 4882 megabytes
-    Info: Processing ended: Fri Apr 10 14:14:53 2026
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 19 warnings
+    Info: Peak virtual memory: 4878 megabytes
+    Info: Processing ended: Fri Apr 10 14:23:56 2026
     Info: Elapsed time: 00:00:07
-    Info: Total CPU time (on all processors): 00:00:16
+    Info: Total CPU time (on all processors): 00:00:14
 
 

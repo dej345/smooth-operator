@@ -1,23 +1,79 @@
 |picoMIPS4test
 fastclk => fastclk.IN1
-SW[0] => SW[0].IN1
-SW[1] => SW[1].IN1
-SW[2] => SW[2].IN1
-SW[3] => SW[3].IN1
-SW[4] => SW[4].IN1
-SW[5] => SW[5].IN1
-SW[6] => SW[6].IN1
-SW[7] => SW[7].IN1
+SW[0] => SW[0].IN2
+SW[1] => SW[1].IN2
+SW[2] => SW[2].IN2
+SW[3] => SW[3].IN2
+SW[4] => SW[4].IN2
+SW[5] => SW[5].IN2
+SW[6] => SW[6].IN2
+SW[7] => SW[7].IN2
 SW[8] => SW[8].IN1
 SW[9] => SW[9].IN1
-LED[0] << picoRISC:myDesign.LED
-LED[1] << picoRISC:myDesign.LED
-LED[2] << picoRISC:myDesign.LED
-LED[3] << picoRISC:myDesign.LED
-LED[4] << picoRISC:myDesign.LED
-LED[5] << picoRISC:myDesign.LED
-LED[6] << picoRISC:myDesign.LED
-LED[7] << picoRISC:myDesign.LED
+LED[0] <= LED[0].DB_MAX_OUTPUT_PORT_TYPE
+LED[1] <= LED[1].DB_MAX_OUTPUT_PORT_TYPE
+LED[2] <= LED[2].DB_MAX_OUTPUT_PORT_TYPE
+LED[3] <= LED[3].DB_MAX_OUTPUT_PORT_TYPE
+LED[4] <= LED[4].DB_MAX_OUTPUT_PORT_TYPE
+LED[5] <= LED[5].DB_MAX_OUTPUT_PORT_TYPE
+LED[6] <= LED[6].DB_MAX_OUTPUT_PORT_TYPE
+LED[7] <= LED[7].DB_MAX_OUTPUT_PORT_TYPE
+HEX0[0] <= hex7seg:digit0.seg
+HEX0[1] <= hex7seg:digit0.seg
+HEX0[2] <= hex7seg:digit0.seg
+HEX0[3] <= hex7seg:digit0.seg
+HEX0[4] <= hex7seg:digit0.seg
+HEX0[5] <= hex7seg:digit0.seg
+HEX0[6] <= hex7seg:digit0.seg
+HEX1[0] <= hex7seg:digit1.seg
+HEX1[1] <= hex7seg:digit1.seg
+HEX1[2] <= hex7seg:digit1.seg
+HEX1[3] <= hex7seg:digit1.seg
+HEX1[4] <= hex7seg:digit1.seg
+HEX1[5] <= hex7seg:digit1.seg
+HEX1[6] <= hex7seg:digit1.seg
+HEX4[0] <= hex7seg:digit4.seg
+HEX4[1] <= hex7seg:digit4.seg
+HEX4[2] <= hex7seg:digit4.seg
+HEX4[3] <= hex7seg:digit4.seg
+HEX4[4] <= hex7seg:digit4.seg
+HEX4[5] <= hex7seg:digit4.seg
+HEX4[6] <= hex7seg:digit4.seg
+HEX5[0] <= hex7seg:digit5.seg
+HEX5[1] <= hex7seg:digit5.seg
+HEX5[2] <= hex7seg:digit5.seg
+HEX5[3] <= hex7seg:digit5.seg
+HEX5[4] <= hex7seg:digit5.seg
+HEX5[5] <= hex7seg:digit5.seg
+HEX5[6] <= hex7seg:digit5.seg
+
+
+|picoMIPS4test|counter:c
+fastclk => count[0].CLK
+fastclk => count[1].CLK
+fastclk => count[2].CLK
+fastclk => count[3].CLK
+fastclk => count[4].CLK
+fastclk => count[5].CLK
+fastclk => count[6].CLK
+fastclk => count[7].CLK
+fastclk => count[8].CLK
+fastclk => count[9].CLK
+fastclk => count[10].CLK
+fastclk => count[11].CLK
+fastclk => count[12].CLK
+fastclk => count[13].CLK
+fastclk => count[14].CLK
+fastclk => count[15].CLK
+fastclk => count[16].CLK
+fastclk => count[17].CLK
+fastclk => count[18].CLK
+fastclk => count[19].CLK
+fastclk => count[20].CLK
+fastclk => count[21].CLK
+fastclk => count[22].CLK
+fastclk => count[23].CLK
+clk <= count[23].DB_MAX_OUTPUT_PORT_TYPE
 
 
 |picoMIPS4test|picoRISC:myDesign
@@ -259,5 +315,61 @@ Rdata[4] <= acc[4].DB_MAX_OUTPUT_PORT_TYPE
 Rdata[5] <= acc[5].DB_MAX_OUTPUT_PORT_TYPE
 Rdata[6] <= acc[6].DB_MAX_OUTPUT_PORT_TYPE
 Rdata[7] <= acc[7].DB_MAX_OUTPUT_PORT_TYPE
+
+
+|picoMIPS4test|hex7seg:digit0
+hex[0] => Decoder0.IN3
+hex[1] => Decoder0.IN2
+hex[2] => Decoder0.IN1
+hex[3] => Decoder0.IN0
+seg[0] <= WideOr6.DB_MAX_OUTPUT_PORT_TYPE
+seg[1] <= WideOr5.DB_MAX_OUTPUT_PORT_TYPE
+seg[2] <= WideOr4.DB_MAX_OUTPUT_PORT_TYPE
+seg[3] <= WideOr3.DB_MAX_OUTPUT_PORT_TYPE
+seg[4] <= WideOr2.DB_MAX_OUTPUT_PORT_TYPE
+seg[5] <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+seg[6] <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|picoMIPS4test|hex7seg:digit1
+hex[0] => Decoder0.IN3
+hex[1] => Decoder0.IN2
+hex[2] => Decoder0.IN1
+hex[3] => Decoder0.IN0
+seg[0] <= WideOr6.DB_MAX_OUTPUT_PORT_TYPE
+seg[1] <= WideOr5.DB_MAX_OUTPUT_PORT_TYPE
+seg[2] <= WideOr4.DB_MAX_OUTPUT_PORT_TYPE
+seg[3] <= WideOr3.DB_MAX_OUTPUT_PORT_TYPE
+seg[4] <= WideOr2.DB_MAX_OUTPUT_PORT_TYPE
+seg[5] <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+seg[6] <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|picoMIPS4test|hex7seg:digit4
+hex[0] => Decoder0.IN3
+hex[1] => Decoder0.IN2
+hex[2] => Decoder0.IN1
+hex[3] => Decoder0.IN0
+seg[0] <= WideOr6.DB_MAX_OUTPUT_PORT_TYPE
+seg[1] <= WideOr5.DB_MAX_OUTPUT_PORT_TYPE
+seg[2] <= WideOr4.DB_MAX_OUTPUT_PORT_TYPE
+seg[3] <= WideOr3.DB_MAX_OUTPUT_PORT_TYPE
+seg[4] <= WideOr2.DB_MAX_OUTPUT_PORT_TYPE
+seg[5] <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+seg[6] <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|picoMIPS4test|hex7seg:digit5
+hex[0] => Decoder0.IN3
+hex[1] => Decoder0.IN2
+hex[2] => Decoder0.IN1
+hex[3] => Decoder0.IN0
+seg[0] <= WideOr6.DB_MAX_OUTPUT_PORT_TYPE
+seg[1] <= WideOr5.DB_MAX_OUTPUT_PORT_TYPE
+seg[2] <= WideOr4.DB_MAX_OUTPUT_PORT_TYPE
+seg[3] <= WideOr3.DB_MAX_OUTPUT_PORT_TYPE
+seg[4] <= WideOr2.DB_MAX_OUTPUT_PORT_TYPE
+seg[5] <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+seg[6] <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
 
 
