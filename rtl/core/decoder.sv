@@ -1,4 +1,6 @@
-// decoder.sv - picoRISC v13 decoder
+// decoder.sv - picoRISC v14 decoder
+// BEQZ clears accumulator every cycle (acc is zero when MACW starts)
+// BNEZ preserves accumulator (result stays on LEDs while polling)
 `include "opcodes.sv"
 
 module decoder (
@@ -17,15 +19,12 @@ module decoder (
         is_macw     = 1'b0;
 
         case (opcode)
-            `OP_CLR: begin
-                is_clr = 1'b1;
-            end
-
             `OP_MACW: begin
                 is_macw = 1'b1;
             end
 
             `OP_BEQZ: begin
+                is_clr = 1'b1;  // clear acc every cycle on BEQZ
                 if (~sw8) begin
                     PCincr = 1'b0;
                     PCabsbranch = 1'b1;
@@ -38,6 +37,8 @@ module decoder (
                     PCabsbranch = 1'b1;
                 end
             end
+
+            default: ;
         endcase
     end
 

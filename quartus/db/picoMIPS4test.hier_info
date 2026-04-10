@@ -1,23 +1,79 @@
 |picoMIPS4test
 fastclk => fastclk.IN1
-SW[0] => SW[0].IN1
-SW[1] => SW[1].IN1
-SW[2] => SW[2].IN1
-SW[3] => SW[3].IN1
-SW[4] => SW[4].IN1
-SW[5] => SW[5].IN1
-SW[6] => SW[6].IN1
-SW[7] => SW[7].IN1
+SW[0] => SW[0].IN2
+SW[1] => SW[1].IN2
+SW[2] => SW[2].IN2
+SW[3] => SW[3].IN2
+SW[4] => SW[4].IN2
+SW[5] => SW[5].IN2
+SW[6] => SW[6].IN2
+SW[7] => SW[7].IN2
 SW[8] => SW[8].IN1
 SW[9] => SW[9].IN1
-LED[0] << picoMIPS:myDesign.LED
-LED[1] << picoMIPS:myDesign.LED
-LED[2] << picoMIPS:myDesign.LED
-LED[3] << picoMIPS:myDesign.LED
-LED[4] << picoMIPS:myDesign.LED
-LED[5] << picoMIPS:myDesign.LED
-LED[6] << picoMIPS:myDesign.LED
-LED[7] << picoMIPS:myDesign.LED
+LED[0] << LED[0].DB_MAX_OUTPUT_PORT_TYPE
+LED[1] << LED[1].DB_MAX_OUTPUT_PORT_TYPE
+LED[2] << LED[2].DB_MAX_OUTPUT_PORT_TYPE
+LED[3] << LED[3].DB_MAX_OUTPUT_PORT_TYPE
+LED[4] << LED[4].DB_MAX_OUTPUT_PORT_TYPE
+LED[5] << LED[5].DB_MAX_OUTPUT_PORT_TYPE
+LED[6] << LED[6].DB_MAX_OUTPUT_PORT_TYPE
+LED[7] << LED[7].DB_MAX_OUTPUT_PORT_TYPE
+HEX0[0] << hex7seg:digit0.seg
+HEX0[1] << hex7seg:digit0.seg
+HEX0[2] << hex7seg:digit0.seg
+HEX0[3] << hex7seg:digit0.seg
+HEX0[4] << hex7seg:digit0.seg
+HEX0[5] << hex7seg:digit0.seg
+HEX0[6] << hex7seg:digit0.seg
+HEX1[0] << hex7seg:digit1.seg
+HEX1[1] << hex7seg:digit1.seg
+HEX1[2] << hex7seg:digit1.seg
+HEX1[3] << hex7seg:digit1.seg
+HEX1[4] << hex7seg:digit1.seg
+HEX1[5] << hex7seg:digit1.seg
+HEX1[6] << hex7seg:digit1.seg
+HEX4[0] << hex7seg:digit4.seg
+HEX4[1] << hex7seg:digit4.seg
+HEX4[2] << hex7seg:digit4.seg
+HEX4[3] << hex7seg:digit4.seg
+HEX4[4] << hex7seg:digit4.seg
+HEX4[5] << hex7seg:digit4.seg
+HEX4[6] << hex7seg:digit4.seg
+HEX5[0] << hex7seg:digit5.seg
+HEX5[1] << hex7seg:digit5.seg
+HEX5[2] << hex7seg:digit5.seg
+HEX5[3] << hex7seg:digit5.seg
+HEX5[4] << hex7seg:digit5.seg
+HEX5[5] << hex7seg:digit5.seg
+HEX5[6] << hex7seg:digit5.seg
+
+
+|picoMIPS4test|counter:c
+fastclk => count[0].CLK
+fastclk => count[1].CLK
+fastclk => count[2].CLK
+fastclk => count[3].CLK
+fastclk => count[4].CLK
+fastclk => count[5].CLK
+fastclk => count[6].CLK
+fastclk => count[7].CLK
+fastclk => count[8].CLK
+fastclk => count[9].CLK
+fastclk => count[10].CLK
+fastclk => count[11].CLK
+fastclk => count[12].CLK
+fastclk => count[13].CLK
+fastclk => count[14].CLK
+fastclk => count[15].CLK
+fastclk => count[16].CLK
+fastclk => count[17].CLK
+fastclk => count[18].CLK
+fastclk => count[19].CLK
+fastclk => count[20].CLK
+fastclk => count[21].CLK
+fastclk => count[22].CLK
+fastclk => count[23].CLK
+clk <= count[23].DB_MAX_OUTPUT_PORT_TYPE
 
 
 |picoMIPS4test|picoMIPS:myDesign
@@ -45,64 +101,50 @@ LED[7] <= cpu:myDesign.outport
 |picoMIPS4test|picoMIPS:myDesign|cpu:myDesign
 clk => clk.IN2
 reset => reset.IN1
-sw[0] => alu_a.DATAB
-sw[1] => alu_a.DATAB
-sw[2] => alu_a.DATAB
-sw[3] => alu_a.DATAB
-sw[4] => alu_a.DATAB
-sw[5] => alu_a.DATAB
-sw[6] => alu_a.DATAB
-sw[7] => alu_a.DATAB
+sw[0] => sw[0].IN1
+sw[1] => sw[1].IN1
+sw[2] => sw[2].IN1
+sw[3] => sw[3].IN1
+sw[4] => sw[4].IN1
+sw[5] => sw[5].IN1
+sw[6] => sw[6].IN1
+sw[7] => sw[7].IN1
 sw8 => sw8.IN1
-outport[0] <= regs:gpr.outport
-outport[1] <= regs:gpr.outport
-outport[2] <= regs:gpr.outport
-outport[3] <= regs:gpr.outport
-outport[4] <= regs:gpr.outport
-outport[5] <= regs:gpr.outport
-outport[6] <= regs:gpr.outport
-outport[7] <= regs:gpr.outport
+outport[0] <= regs:acc_reg.outport
+outport[1] <= regs:acc_reg.outport
+outport[2] <= regs:acc_reg.outport
+outport[3] <= regs:acc_reg.outport
+outport[4] <= regs:acc_reg.outport
+outport[5] <= regs:acc_reg.outport
+outport[6] <= regs:acc_reg.outport
+outport[7] <= regs:acc_reg.outport
 
 
 |picoMIPS4test|picoMIPS:myDesign|cpu:myDesign|pc:progCounter
 clk => PCout[0]~reg0.CLK
 clk => PCout[1]~reg0.CLK
 clk => PCout[2]~reg0.CLK
-clk => PCout[3]~reg0.CLK
-clk => PCout[4]~reg0.CLK
 reset => PCout[0]~reg0.ACLR
 reset => PCout[1]~reg0.ACLR
 reset => PCout[2]~reg0.ACLR
-reset => PCout[3]~reg0.ACLR
-reset => PCout[4]~reg0.ACLR
 PCincr => PCout.OUTPUTSELECT
 PCincr => PCout.OUTPUTSELECT
 PCincr => PCout.OUTPUTSELECT
-PCincr => PCout.OUTPUTSELECT
-PCincr => PCout.OUTPUTSELECT
-PCabsbranch => PCout.OUTPUTSELECT
-PCabsbranch => PCout.OUTPUTSELECT
 PCabsbranch => PCout.OUTPUTSELECT
 PCabsbranch => PCout.OUTPUTSELECT
 PCabsbranch => PCout.OUTPUTSELECT
 Branchaddr[0] => PCout.DATAB
 Branchaddr[1] => PCout.DATAB
 Branchaddr[2] => PCout.DATAB
-Branchaddr[3] => PCout.DATAB
-Branchaddr[4] => PCout.DATAB
 PCout[0] <= PCout[0]~reg0.DB_MAX_OUTPUT_PORT_TYPE
 PCout[1] <= PCout[1]~reg0.DB_MAX_OUTPUT_PORT_TYPE
 PCout[2] <= PCout[2]~reg0.DB_MAX_OUTPUT_PORT_TYPE
-PCout[3] <= PCout[3]~reg0.DB_MAX_OUTPUT_PORT_TYPE
-PCout[4] <= PCout[4]~reg0.DB_MAX_OUTPUT_PORT_TYPE
 
 
 |picoMIPS4test|picoMIPS:myDesign|cpu:myDesign|prog:progMemory
 address[0] => progMem.RADDR
 address[1] => progMem.RADDR1
 address[2] => progMem.RADDR2
-address[3] => progMem.RADDR3
-address[4] => progMem.RADDR4
 I[0] <= progMem.DATAOUT
 I[1] <= progMem.DATAOUT1
 I[2] <= progMem.DATAOUT2
@@ -116,140 +158,23 @@ I[9] <= progMem.DATAOUT9
 
 
 |picoMIPS4test|picoMIPS:myDesign|cpu:myDesign|decoder:dec
-opcode[0] => Mux0.IN9
-opcode[0] => Mux1.IN9
-opcode[0] => Decoder0.IN2
-opcode[1] => Mux0.IN8
-opcode[1] => Mux1.IN8
-opcode[1] => Decoder0.IN1
-opcode[2] => Mux0.IN7
-opcode[2] => Mux1.IN7
-opcode[2] => Decoder0.IN0
-sw8 => Mux0.IN10
-sw8 => Mux1.IN10
-sw8 => Mux0.IN6
-sw8 => Mux1.IN6
+opcode[0] => Mux0.IN4
+opcode[0] => Mux1.IN4
+opcode[0] => Decoder0.IN1
+opcode[1] => Mux0.IN3
+opcode[1] => Mux1.IN3
+opcode[1] => Decoder0.IN0
+sw8 => Mux0.IN5
+sw8 => Mux1.IN5
+sw8 => Mux0.IN2
+sw8 => Mux1.IN2
 PCincr <= Mux0.DB_MAX_OUTPUT_PORT_TYPE
 PCabsbranch <= Mux1.DB_MAX_OUTPUT_PORT_TYPE
-imm <= imm.DB_MAX_OUTPUT_PORT_TYPE
-w <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
-mul_sel <= Decoder0.DB_MAX_OUTPUT_PORT_TYPE
-rom_load <= Decoder0.DB_MAX_OUTPUT_PORT_TYPE
+is_clr <= Decoder0.DB_MAX_OUTPUT_PORT_TYPE
+is_macw <= Decoder0.DB_MAX_OUTPUT_PORT_TYPE
 
 
-|picoMIPS4test|picoMIPS:myDesign|cpu:myDesign|regs:gpr
-clk => gpr[0][0].CLK
-clk => gpr[0][1].CLK
-clk => gpr[0][2].CLK
-clk => gpr[0][3].CLK
-clk => gpr[0][4].CLK
-clk => gpr[0][5].CLK
-clk => gpr[0][6].CLK
-clk => gpr[0][7].CLK
-clk => gpr[1][0].CLK
-clk => gpr[1][1].CLK
-clk => gpr[1][2].CLK
-clk => gpr[1][3].CLK
-clk => gpr[1][4].CLK
-clk => gpr[1][5].CLK
-clk => gpr[1][6].CLK
-clk => gpr[1][7].CLK
-w => gpr[0][0].ENA
-w => gpr[0][1].ENA
-w => gpr[0][2].ENA
-w => gpr[0][3].ENA
-w => gpr[0][4].ENA
-w => gpr[0][5].ENA
-w => gpr[0][6].ENA
-w => gpr[0][7].ENA
-w => gpr[1][0].ENA
-w => gpr[1][1].ENA
-w => gpr[1][2].ENA
-w => gpr[1][3].ENA
-w => gpr[1][4].ENA
-w => gpr[1][5].ENA
-w => gpr[1][6].ENA
-w => gpr[1][7].ENA
-Wdata[0] => gpr.DATAB
-Wdata[0] => gpr.DATAB
-Wdata[1] => gpr.DATAB
-Wdata[1] => gpr.DATAB
-Wdata[2] => gpr.DATAB
-Wdata[2] => gpr.DATAB
-Wdata[3] => gpr.DATAB
-Wdata[3] => gpr.DATAB
-Wdata[4] => gpr.DATAB
-Wdata[4] => gpr.DATAB
-Wdata[5] => gpr.DATAB
-Wdata[5] => gpr.DATAB
-Wdata[6] => gpr.DATAB
-Wdata[6] => gpr.DATAB
-Wdata[7] => gpr.DATAB
-Wdata[7] => gpr.DATAB
-Raddr1 => Decoder0.IN0
-Raddr2 => Decoder1.IN0
-Rdata1[0] <= Rdata1.DB_MAX_OUTPUT_PORT_TYPE
-Rdata1[1] <= Rdata1.DB_MAX_OUTPUT_PORT_TYPE
-Rdata1[2] <= Rdata1.DB_MAX_OUTPUT_PORT_TYPE
-Rdata1[3] <= Rdata1.DB_MAX_OUTPUT_PORT_TYPE
-Rdata1[4] <= Rdata1.DB_MAX_OUTPUT_PORT_TYPE
-Rdata1[5] <= Rdata1.DB_MAX_OUTPUT_PORT_TYPE
-Rdata1[6] <= Rdata1.DB_MAX_OUTPUT_PORT_TYPE
-Rdata1[7] <= Rdata1.DB_MAX_OUTPUT_PORT_TYPE
-Rdata2[0] <= Rdata2.DB_MAX_OUTPUT_PORT_TYPE
-Rdata2[1] <= Rdata2.DB_MAX_OUTPUT_PORT_TYPE
-Rdata2[2] <= Rdata2.DB_MAX_OUTPUT_PORT_TYPE
-Rdata2[3] <= Rdata2.DB_MAX_OUTPUT_PORT_TYPE
-Rdata2[4] <= Rdata2.DB_MAX_OUTPUT_PORT_TYPE
-Rdata2[5] <= Rdata2.DB_MAX_OUTPUT_PORT_TYPE
-Rdata2[6] <= Rdata2.DB_MAX_OUTPUT_PORT_TYPE
-Rdata2[7] <= Rdata2.DB_MAX_OUTPUT_PORT_TYPE
-outport[0] <= gpr[1][0].DB_MAX_OUTPUT_PORT_TYPE
-outport[1] <= gpr[1][1].DB_MAX_OUTPUT_PORT_TYPE
-outport[2] <= gpr[1][2].DB_MAX_OUTPUT_PORT_TYPE
-outport[3] <= gpr[1][3].DB_MAX_OUTPUT_PORT_TYPE
-outport[4] <= gpr[1][4].DB_MAX_OUTPUT_PORT_TYPE
-outport[5] <= gpr[1][5].DB_MAX_OUTPUT_PORT_TYPE
-outport[6] <= gpr[1][6].DB_MAX_OUTPUT_PORT_TYPE
-outport[7] <= gpr[1][7].DB_MAX_OUTPUT_PORT_TYPE
-
-
-|picoMIPS4test|picoMIPS:myDesign|cpu:myDesign|signed_mult:mult
-out[0] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
-out[1] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
-out[2] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
-out[3] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
-out[4] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
-out[5] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
-out[6] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
-out[7] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
-out[8] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
-out[9] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
-out[10] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
-out[11] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
-out[12] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
-out[13] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
-out[14] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
-out[15] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
-a[0] => Mult0.IN7
-a[1] => Mult0.IN6
-a[2] => Mult0.IN5
-a[3] => Mult0.IN4
-a[4] => Mult0.IN3
-a[5] => Mult0.IN2
-a[6] => Mult0.IN1
-a[7] => Mult0.IN0
-b[0] => Mult0.IN15
-b[1] => Mult0.IN14
-b[2] => Mult0.IN13
-b[3] => Mult0.IN12
-b[4] => Mult0.IN11
-b[5] => Mult0.IN10
-b[6] => Mult0.IN9
-b[7] => Mult0.IN8
-
-
-|picoMIPS4test|picoMIPS:myDesign|cpu:myDesign|alu:iu
+|picoMIPS4test|picoMIPS:myDesign|cpu:myDesign|alu:alu1
 a[0] => Add0.IN8
 a[1] => Add0.IN7
 a[2] => Add0.IN6
@@ -293,5 +218,166 @@ data[4] <= mem.DATAOUT4
 data[5] <= mem.DATAOUT5
 data[6] <= mem.DATAOUT6
 data[7] <= mem.DATAOUT7
+
+
+|picoMIPS4test|picoMIPS:myDesign|cpu:myDesign|signed_mult:mult
+out[0] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
+out[1] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
+out[4] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
+out[5] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
+out[6] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
+out[7] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
+out[8] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
+out[9] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
+out[10] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
+out[11] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
+out[12] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
+out[13] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
+out[14] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
+out[15] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
+a[0] => Mult0.IN7
+a[1] => Mult0.IN6
+a[2] => Mult0.IN5
+a[3] => Mult0.IN4
+a[4] => Mult0.IN3
+a[5] => Mult0.IN2
+a[6] => Mult0.IN1
+a[7] => Mult0.IN0
+b[0] => Mult0.IN15
+b[1] => Mult0.IN14
+b[2] => Mult0.IN13
+b[3] => Mult0.IN12
+b[4] => Mult0.IN11
+b[5] => Mult0.IN10
+b[6] => Mult0.IN9
+b[7] => Mult0.IN8
+
+
+|picoMIPS4test|picoMIPS:myDesign|cpu:myDesign|alu:alu2
+a[0] => Add0.IN8
+a[1] => Add0.IN7
+a[2] => Add0.IN6
+a[3] => Add0.IN5
+a[4] => Add0.IN4
+a[5] => Add0.IN3
+a[6] => Add0.IN2
+a[7] => Add0.IN1
+b[0] => Add0.IN16
+b[1] => Add0.IN15
+b[2] => Add0.IN14
+b[3] => Add0.IN13
+b[4] => Add0.IN12
+b[5] => Add0.IN11
+b[6] => Add0.IN10
+b[7] => Add0.IN9
+result[0] <= Add0.DB_MAX_OUTPUT_PORT_TYPE
+result[1] <= Add0.DB_MAX_OUTPUT_PORT_TYPE
+result[2] <= Add0.DB_MAX_OUTPUT_PORT_TYPE
+result[3] <= Add0.DB_MAX_OUTPUT_PORT_TYPE
+result[4] <= Add0.DB_MAX_OUTPUT_PORT_TYPE
+result[5] <= Add0.DB_MAX_OUTPUT_PORT_TYPE
+result[6] <= Add0.DB_MAX_OUTPUT_PORT_TYPE
+result[7] <= Add0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|picoMIPS4test|picoMIPS:myDesign|cpu:myDesign|regs:acc_reg
+clk => acc[0].CLK
+clk => acc[1].CLK
+clk => acc[2].CLK
+clk => acc[3].CLK
+clk => acc[4].CLK
+clk => acc[5].CLK
+clk => acc[6].CLK
+clk => acc[7].CLK
+w => acc[0].ENA
+w => acc[1].ENA
+w => acc[2].ENA
+w => acc[3].ENA
+w => acc[4].ENA
+w => acc[5].ENA
+w => acc[6].ENA
+w => acc[7].ENA
+Wdata[0] => acc[0].DATAIN
+Wdata[1] => acc[1].DATAIN
+Wdata[2] => acc[2].DATAIN
+Wdata[3] => acc[3].DATAIN
+Wdata[4] => acc[4].DATAIN
+Wdata[5] => acc[5].DATAIN
+Wdata[6] => acc[6].DATAIN
+Wdata[7] => acc[7].DATAIN
+Rdata[0] <= acc[0].DB_MAX_OUTPUT_PORT_TYPE
+Rdata[1] <= acc[1].DB_MAX_OUTPUT_PORT_TYPE
+Rdata[2] <= acc[2].DB_MAX_OUTPUT_PORT_TYPE
+Rdata[3] <= acc[3].DB_MAX_OUTPUT_PORT_TYPE
+Rdata[4] <= acc[4].DB_MAX_OUTPUT_PORT_TYPE
+Rdata[5] <= acc[5].DB_MAX_OUTPUT_PORT_TYPE
+Rdata[6] <= acc[6].DB_MAX_OUTPUT_PORT_TYPE
+Rdata[7] <= acc[7].DB_MAX_OUTPUT_PORT_TYPE
+outport[0] <= acc[0].DB_MAX_OUTPUT_PORT_TYPE
+outport[1] <= acc[1].DB_MAX_OUTPUT_PORT_TYPE
+outport[2] <= acc[2].DB_MAX_OUTPUT_PORT_TYPE
+outport[3] <= acc[3].DB_MAX_OUTPUT_PORT_TYPE
+outport[4] <= acc[4].DB_MAX_OUTPUT_PORT_TYPE
+outport[5] <= acc[5].DB_MAX_OUTPUT_PORT_TYPE
+outport[6] <= acc[6].DB_MAX_OUTPUT_PORT_TYPE
+outport[7] <= acc[7].DB_MAX_OUTPUT_PORT_TYPE
+
+
+|picoMIPS4test|hex7seg:digit0
+hex[0] => Decoder0.IN3
+hex[1] => Decoder0.IN2
+hex[2] => Decoder0.IN1
+hex[3] => Decoder0.IN0
+seg[0] <= WideOr6.DB_MAX_OUTPUT_PORT_TYPE
+seg[1] <= WideOr5.DB_MAX_OUTPUT_PORT_TYPE
+seg[2] <= WideOr4.DB_MAX_OUTPUT_PORT_TYPE
+seg[3] <= WideOr3.DB_MAX_OUTPUT_PORT_TYPE
+seg[4] <= WideOr2.DB_MAX_OUTPUT_PORT_TYPE
+seg[5] <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+seg[6] <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|picoMIPS4test|hex7seg:digit1
+hex[0] => Decoder0.IN3
+hex[1] => Decoder0.IN2
+hex[2] => Decoder0.IN1
+hex[3] => Decoder0.IN0
+seg[0] <= WideOr6.DB_MAX_OUTPUT_PORT_TYPE
+seg[1] <= WideOr5.DB_MAX_OUTPUT_PORT_TYPE
+seg[2] <= WideOr4.DB_MAX_OUTPUT_PORT_TYPE
+seg[3] <= WideOr3.DB_MAX_OUTPUT_PORT_TYPE
+seg[4] <= WideOr2.DB_MAX_OUTPUT_PORT_TYPE
+seg[5] <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+seg[6] <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|picoMIPS4test|hex7seg:digit4
+hex[0] => Decoder0.IN3
+hex[1] => Decoder0.IN2
+hex[2] => Decoder0.IN1
+hex[3] => Decoder0.IN0
+seg[0] <= WideOr6.DB_MAX_OUTPUT_PORT_TYPE
+seg[1] <= WideOr5.DB_MAX_OUTPUT_PORT_TYPE
+seg[2] <= WideOr4.DB_MAX_OUTPUT_PORT_TYPE
+seg[3] <= WideOr3.DB_MAX_OUTPUT_PORT_TYPE
+seg[4] <= WideOr2.DB_MAX_OUTPUT_PORT_TYPE
+seg[5] <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+seg[6] <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|picoMIPS4test|hex7seg:digit5
+hex[0] => Decoder0.IN3
+hex[1] => Decoder0.IN2
+hex[2] => Decoder0.IN1
+hex[3] => Decoder0.IN0
+seg[0] <= WideOr6.DB_MAX_OUTPUT_PORT_TYPE
+seg[1] <= WideOr5.DB_MAX_OUTPUT_PORT_TYPE
+seg[2] <= WideOr4.DB_MAX_OUTPUT_PORT_TYPE
+seg[3] <= WideOr3.DB_MAX_OUTPUT_PORT_TYPE
+seg[4] <= WideOr2.DB_MAX_OUTPUT_PORT_TYPE
+seg[5] <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+seg[6] <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
 
 

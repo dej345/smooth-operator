@@ -1,16 +1,15 @@
-# picoRISC v13 Gaussian Convolution Program
+# picoRISC v14 Gaussian Convolution Program
 # Kernel K = [4, 16, 22, 16, 4]
 # 10-bit instruction: [9:8] opcode | [7:5] offset (signed) | [4:0] kernel (unsigned)
 # Single register: accumulator (drives LEDs)
-# MACW: acc += (ROM[SW + offset] * kernel)[14:7]
-# Kernel values embedded directly in instructions (reprogrammable)
+# BEQZ clears accumulator while polling (no CLR instruction needed)
+# BNEZ preserves accumulator (result visible on LEDs)
 
-BEQZ 0             #  0: wait while SW8=0
-CLR                #  1: acc = 0
-MACW -2, 4         #  2: acc += (W[i-2] * 4)[14:7]
-MACW -1, 16        #  3: acc += (W[i-1] * 16)[14:7]
-MACW  0, 22        #  4: acc += (W[i] * 22)[14:7]
-MACW  1, 16        #  5: acc += (W[i+1] * 16)[14:7]
-MACW  2, 4         #  6: acc += (W[i+2] * 4)[14:7]
-BNEZ 7             #  7: wait while SW8=1
-BEQZ 0             #  8: loop to start
+BEQZ 0             #  0: poll SW8 + clear acc
+MACW -2, 4         #  1: acc += (W[i-2] * 4)[14:7]
+MACW -1, 16        #  2: acc += (W[i-1] * 16)[14:7]
+MACW  0, 22        #  3: acc += (W[i] * 22)[14:7]
+MACW +1, 16        #  4: acc += (W[i+1] * 16)[14:7]
+MACW +2, 4         #  5: acc += (W[i+2] * 4)[14:7]
+BNEZ 6             #  6: wait while SW8=1
+BEQZ 0             #  7: loop + clear acc

@@ -1,4 +1,4 @@
-// regs.sv - picoRISC v13 Register File
+// regs.sv - picoRISC v14 Register File
 // Single 8-bit accumulator register
 module regs #(parameter n = 8)
 (

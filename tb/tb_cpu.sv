@@ -1,4 +1,4 @@
-// tb_cpu.sv - Self-checking testbench for picoRISC v13
+// tb_cpu.sv - Self-checking testbench for picoRISC v14
 `timescale 1ns/1ps
 
 module tb_cpu;
@@ -55,7 +55,7 @@ module tb_cpu;
         repeat (5) @(posedge clk);
 
         SW[8] = 1'b1;
-        repeat (15) @(posedge clk);
+        repeat (12) @(posedge clk);
 
         if (LED === expected) begin
             $display("[PASS] Index=%0d (0x%02H): LED=0x%02H, Expected=0x%02H",
@@ -73,8 +73,9 @@ module tb_cpu;
 
     initial begin
         $display("============================================");
-        $display("  picoRISC v13 Testbench");
-        $display("  10-bit ISA, MACW real kernel, 1 register");
+        $display("  picoRISC v14 Testbench");
+        $display("  10-bit ISA, MACW, Psize=3, 1 register");
+        $display("  BEQZ clears acc, no CLR opcode");
         $display("  Kernel: K = [4, 16, 22, 16, 4]");
         $display("============================================");
 

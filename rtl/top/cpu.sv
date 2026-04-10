@@ -1,12 +1,8 @@
-// cpu.sv - picoRISC v13
-// 10-bit instructions, 1 register (accumulator), MACW with real kernel values
-// Format: [9:8] opcode | [7:5] offset (3-bit signed) | [4:0] kernel (5-bit unsigned)
-// Branches: [3:0] absolute target
-// Single shared ALU used for ROM address calc (SW + offset) during MACW,
-// and for accumulation (acc + mul_result) during CLR/writeback.
-// Since MACW does ROM_addr -> multiply -> accumulate in one cycle,
-// the ALU computes the ROM address combinationally, then the accumulate
-// is done separately on the write-back path.
+// cpu.sv - picoRISC v14
+// 10-bit instructions, Psize=3 (8 entries), 1 register (accumulator)
+// MACW: acc += (ROM[SW + offset] * kernel)[14:7]
+// BEQZ clears accumulator while polling, BNEZ preserves it
+// Two ALU instances: address calc and accumulate
 
 module cpu #(parameter n = 8)
 (
@@ -17,7 +13,7 @@ module cpu #(parameter n = 8)
     output logic [n-1:0] outport
 );
 
-    parameter Psize = 4;
+    parameter Psize = 3;
     parameter Isize = 10;
 
     // Instruction fields
@@ -38,7 +34,7 @@ module cpu #(parameter n = 8)
     logic [n-1:0] mac_kernel;
     assign mac_kernel = {{(n-5){1'b0}}, mac_kernel_raw};
 
-    // Branch target from lower 4 bits
+    // Branch target from lower 3 bits
     wire [Psize-1:0] branch_target = instr[Psize-1:0];
 
     // Control signals
@@ -79,18 +75,11 @@ module cpu #(parameter n = 8)
         .is_macw(is_macw)
     );
 
-    // ALU used for ROM address calculation: SW + sign_ext(offset)
+    // ALU1: ROM address calculation SW + sign_ext(offset)
     alu #(.n(n)) alu1 (
         .a(sw),
         .b(mac_offset),
         .result(rom_addr)
-    );
-
-    // ALU2 used for accumulate
-    alu #(.n(n)) iu (
-        .a(acc_data),
-        .b(mul_out[14:7]),
-        .result(acc_plus_mul)
     );
 
     // Waveform ROM
@@ -106,7 +95,14 @@ module cpu #(parameter n = 8)
         .out(mul_out)
     );
 
-    // Write-back: CLR writes 0, MACW writes acc + mul result
+    // ALU2: accumulate acc + mul_out[14:7]
+    alu #(.n(n)) alu2 (
+        .a(acc_data),
+        .b(mul_out[14:7]),
+        .result(acc_plus_mul)
+    );
+
+    // Write-back: BEQZ clears, MACW accumulates
     assign wdata = is_clr ? {n{1'b0}} : acc_plus_mul;
     assign acc_write = is_clr | is_macw;
 

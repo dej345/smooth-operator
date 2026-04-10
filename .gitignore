@@ -1,6 +1,4 @@
-# ============================
-# Quartus II / Prime
-# ============================
+# Quartus
 db/
 incremental_db/
 output_files/
@@ -28,9 +26,7 @@ timing/
 c5_pin_model_dump.txt
 *.cdf
 
-# ============================
-# ModelSim / QuestaSim
-# ============================
+# ModelSim
 sim/work/
 sim/modelsim.ini
 sim/*.wlf
@@ -43,9 +39,7 @@ sim/*.cr.mti
 sim/prog.hex
 sim/wave.hex
 
-# ============================
 # OS / Editor
-# ============================
 .DS_Store
 Thumbs.db
 *.swp
