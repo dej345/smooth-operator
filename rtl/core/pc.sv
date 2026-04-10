@@ -1,4 +1,9 @@
-// pc.sv - picoRISC v13 Program Counter
+/*
+pc.sv - picoRISC
+Uses only absolute branching and incrementing.
+Program size is small enough that encoding with absolute branching results
+in less overhead than using a signed value for relative branching e.g. -7 means 4 bit signed encoding.
+*/
 module pc #(parameter Psize = 4)
 (
     input  logic clk, reset,

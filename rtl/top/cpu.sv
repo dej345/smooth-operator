@@ -1,16 +1,22 @@
-// cpu.sv - picoRISC v14
-// 10-bit instructions, Psize=3 (8 entries), 1 register (accumulator)
-// MACW: acc += (ROM[SW + offset] * kernel)[14:7]
-// BEQZ clears accumulator while polling, BNEZ preserves it
-// Two ALU instances: address calc and accumulate
+/*
+cpu.sv - picoRISC
+10-bit instructions
+Psize = 3 (8 entries)
+
+1 register (accumulator)
+2 ALUs, address calculation and accumulation
+
+MACW - multiple, accumulate, load word in a single instruction
+BEQZ clears accumulator while polling
+*/
 
 module cpu #(parameter n = 8)
 (
     input  logic clk,
     input  logic reset,
-    input  logic [n-1:0] sw,
-    input  logic sw8,
-    output logic [n-1:0] outport
+    input  logic [n-1:0] index,
+    input  logic handshake,
+    output logic [n-1:0] outport // LEDs
 );
 
     parameter Psize = 3;
@@ -18,22 +24,20 @@ module cpu #(parameter n = 8)
 
     // Instruction fields
     logic [Isize-1:0] instr;
-    logic [1:0]  opcode;
-    logic [2:0]  mac_offset_raw;
-    logic [4:0]  mac_kernel_raw;
+    logic [1:0]  opcode;        // 3 instructions -> 2 bits encoding
+    logic [2:0]  offset_raw;    // -2 to 2 means either 3 bit signed or 3 bit unsigned + extra hw overhead
+    logic [4:0]  kernel_raw;    // maximum kernal value of 22 -> requires 5 bit representation
 
     assign opcode         = instr[9:8];
-    assign mac_offset_raw = instr[7:5];
-    assign mac_kernel_raw = instr[4:0];
+    assign offset_raw = instr[7:5];
+    assign kernel_raw = instr[4:0];
 
-    // Sign-extend 3-bit offset to 8 bits
-    logic [n-1:0] mac_offset;
-    assign mac_offset = {{(n-3){mac_offset_raw[2]}}, mac_offset_raw};
-
-    // Zero-extend 5-bit kernel to 8 bits
-    logic [n-1:0] mac_kernel;
-    assign mac_kernel = {{(n-5){1'b0}}, mac_kernel_raw};
-
+    // multiply accumulate values
+    logic [n-1:0] offset;
+    logic [n-1:0] kernel;
+    assign offset = {{(n-3){offset_raw[2]}}, offset_raw};       // Sign extend 3 bits -> 8 bits
+    assign kernel = {{(n-5){1'b0}}, kernel_raw};                // Zero extend 5 bit -> 8 bits
+ 
     // Branch target from lower 3 bits
     wire [Psize-1:0] branch_target = instr[Psize-1:0];
 
@@ -68,51 +72,52 @@ module cpu #(parameter n = 8)
 
     decoder dec (
         .opcode(opcode),
-        .sw8(sw8),
+        .handshake(handshake),
         .PCincr(PCincr),
         .PCabsbranch(PCabsbranch),
         .is_clr(is_clr),
         .is_macw(is_macw)
     );
-
-    // ALU1: ROM address calculation SW + sign_ext(offset)
+    
+    // index +/- offset
     alu #(.n(n)) alu1 (
-        .a(sw),
-        .b(mac_offset),
+        .a(index),
+        .b(offset),
         .result(rom_addr)
     );
 
-    // Waveform ROM
+    // Wave sample
     rom #(.n(n)) wROM (
         .address(rom_addr),
         .data(rom_data)
     );
 
-    // Signed multiplier: ROM sample * kernel value
+    // sample * kernel
     signed_mult mult (
         .a(rom_data),
-        .b(mac_kernel),
+        .b(kernel),
         .out(mul_out)
     );
 
-    // ALU2: accumulate acc + mul_out[14:7]
+    // acc + mul_out[14:7]
     alu #(.n(n)) alu2 (
         .a(acc_data),
         .b(mul_out[14:7]),
         .result(acc_plus_mul)
     );
 
-    // Write-back: BEQZ clears, MACW accumulates
+    //  BEQZ clears, MACW accumulates
     assign wdata = is_clr ? {n{1'b0}} : acc_plus_mul;
     assign acc_write = is_clr | is_macw;
 
     // Accumulator register
-    regs #(.n(n)) acc_reg (
+    regs #(.n(n)) acc (
         .clk(clk),
         .w(acc_write),
         .Wdata(wdata),
-        .Rdata(acc_data),
-        .outport(outport)
+        .Rdata(acc_data)
     );
+
+    assign outport = acc_data;
 
 endmodule

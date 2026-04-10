@@ -10,11 +10,11 @@ cModel Technology
 Z0 dC:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/sim
 valu
 Z1 DXx6 sv_std 3 std 0 22 AD7iAPLo6nTIKk<N0eo=D3
-!s110 1775819149
+Z2 !s110 1775827077
 !i10b 1
 !s100 :4^f1QZ[NF>PnWh6^gmg;1
 Izg=]AaB;]W72?odIfPkj^1
-Z2 VDg1SIo80bB@j0V0VzS_@n1
+Z3 VDg1SIo80bB@j0V0VzS_@n1
 !s105 alu_sv_unit
 S1
 R0
@@ -22,276 +22,200 @@ w1774624358
 8../rtl/core/alu.sv
 F../rtl/core/alu.sv
 L0 3
-Z3 OV;L;10.5b;63
+Z4 OV;L;10.5b;63
 r1
 !s85 0
 31
-Z4 !s108 1775819149.000000
+Z5 !s108 1775827077.000000
 !s107 ../rtl/core/alu.sv|
 !s90 -reportprogress|300|-sv|+define+MODEL_SIM|../rtl/core/alu.sv|
 !i113 1
 o-sv
-Z5 !s92 -sv +define+MODEL_SIM
-Z6 tCvgOpt 0
-vcounter
-R1
-Z7 !s110 1775819150
-!i10b 1
-!s100 lSPehiTGf]Xbf?R>hYHYZ1
-I[oQn>O[IbcX1z@@FF`01a1
-R2
-!s105 counter_sv_unit
-S1
-R0
-w1769793737
-8../rtl/top/counter.sv
-F../rtl/top/counter.sv
-L0 2
-R3
-r1
-!s85 0
-31
-Z8 !s108 1775819150.000000
-!s107 ../rtl/top/counter.sv|
-!s90 -reportprogress|300|-sv|+define+MODEL_SIM|../rtl/top/counter.sv|
-!i113 1
-o-sv
-R5
-R6
+Z6 !s92 -sv +define+MODEL_SIM
+Z7 tCvgOpt 0
 vcpu
 R1
-R7
+Z8 !s110 1775827078
 !i10b 1
-!s100 laR8^`2J2[Oj4?BfbKlbn1
-ITTa5f;`4eCK50=@9BWGg=2
-R2
+!s100 UTHL@X=jn`0c2kSYAT;@P0
+IW=kN3:F7H]O5=o2XX>azS2
+R3
 !s105 cpu_sv_unit
 S1
 R0
-w1775818973
+w1775826606
 8../rtl/top/cpu.sv
 F../rtl/top/cpu.sv
-L0 7
-R3
+L0 13
+R4
 r1
 !s85 0
 31
-R8
+Z9 !s108 1775827078.000000
 !s107 ../rtl/top/cpu.sv|
 !s90 -reportprogress|300|-sv|+define+MODEL_SIM|../rtl/top/cpu.sv|
 !i113 1
 o-sv
-R5
 R6
+R7
 vdecoder
 R1
-R7
+R8
 !i10b 1
-!s100 mBT2b[PV@=0zj;zCk;G=[1
-I=_HH^U@=RlDNNNQaP2M]H0
-R2
+!s100 ONY[WanKVkI3=_^IQ8?jk1
+IN`CTSWU6z>SjFa_MoEPz<1
+R3
 !s105 decoder_sv_unit
 S1
 R0
-w1775818983
+w1775823283
 8../rtl/core/decoder.sv
 F../rtl/core/decoder.sv
 L0 6
-R3
+R4
 r1
 !s85 0
 31
-R8
+R9
 !s107 ..\rtl\core\opcodes.sv|../rtl/core/decoder.sv|
 !s90 -reportprogress|300|-sv|+define+MODEL_SIM|../rtl/core/decoder.sv|
 !i113 1
 o-sv
-R5
 R6
-vhex7seg
-R1
 R7
-!i10b 1
-!s100 `cHhGK8<6:R[5Q6V`l62z1
-Ick_cY>04_cQLPJiBJYEaD3
-R2
-!s105 sevenseg_sv_unit
-S1
-R0
-w1772216126
-8../rtl/top/sevenseg.sv
-F../rtl/top/sevenseg.sv
-L0 20
-R3
-r1
-!s85 0
-31
-R8
-!s107 ../rtl/top/sevenseg.sv|
-!s90 -reportprogress|300|-sv|+define+MODEL_SIM|../rtl/top/sevenseg.sv|
-!i113 1
-o-sv
-R5
-R6
 vpc
 R1
-R7
-!i10b 1
-!s100 4=G?@R[THO8_T;8UmOSdh2
-IL8Pj7hS1]EfT4icADJCaI1
 R2
+!i10b 1
+!s100 QdhKHm21VhaOFzK?PFLCI2
+Iig?^U913^8_Jz:zihQz?Z3
+R3
 !s105 pc_sv_unit
 S1
 R0
-w1775065152
+w1775822835
 8../rtl/core/pc.sv
 F../rtl/core/pc.sv
-L0 2
-R3
+L0 7
+R4
 r1
 !s85 0
 31
-R4
+R5
 !s107 ../rtl/core/pc.sv|
 !s90 -reportprogress|300|-sv|+define+MODEL_SIM|../rtl/core/pc.sv|
 !i113 1
 o-sv
-R5
 R6
-vpicoMIPS
-R1
 R7
+vpicoRISC
+R1
+R8
 !i10b 1
-!s100 UePa3dE8lcDMIJ>NbK30P3
-IJ@PjELYFcSO5_O3K@20OZ2
-R2
-!s105 picoMIPS_sv_unit
+!s100 k>z3K>]dUKc2T>bV]QFKc1
+IK;_Cn3Lj@[dK^1;;BH`?n1
+R3
+!s105 picoRISC_sv_unit
 S1
 R0
-w1772218948
-8../rtl/top/picoMIPS.sv
-F../rtl/top/picoMIPS.sv
+w1775823305
+8../rtl/top/picoRISC.sv
+F../rtl/top/picoRISC.sv
 L0 1
-R3
+R4
 r1
 !s85 0
 31
-R8
-!s107 ../rtl/top/picoMIPS.sv|
-!s90 -reportprogress|300|-sv|+define+MODEL_SIM|../rtl/top/picoMIPS.sv|
+R9
+!s107 ../rtl/top/picoRISC.sv|
+!s90 -reportprogress|300|-sv|+define+MODEL_SIM|../rtl/top/picoRISC.sv|
 !i113 1
 o-sv
-R5
 R6
-npico@m@i@p@s
-vpicoMIPS4test
-R1
 R7
-!i10b 1
-!s100 ZS7e7nnNNBmnnkczjRY6`3
-IDSJ;NH<>h6f?cPF^3DERD3
-R2
-!s105 picoMIPS4test_sv_unit
-S1
-R0
-w1774712466
-8../rtl/top/picoMIPS4test.sv
-F../rtl/top/picoMIPS4test.sv
-L0 2
-R3
-r1
-!s85 0
-31
-R8
-!s107 ../rtl/top/picoMIPS4test.sv|
-!s90 -reportprogress|300|-sv|+define+MODEL_SIM|../rtl/top/picoMIPS4test.sv|
-!i113 1
-o-sv
-R5
-R6
-npico@m@i@p@s4test
+npico@r@i@s@c
 vprog
 R1
-R7
+R8
 !i10b 1
 !s100 `IH5g8:kiWSVYX2j6D]fH3
 IQ3Z;F4bVNl1ZRelNm^XT40
-R2
+R3
 !s105 prog_sv_unit
 S1
 R0
-w1775819049
+w1775822736
 8../rtl/core/prog.sv
 F../rtl/core/prog.sv
 L0 3
-R3
+R4
 r1
 !s85 0
 31
-R8
+R9
 !s107 ../rtl/core/prog.sv|
 !s90 -reportprogress|300|-sv|+define+MODEL_SIM|../rtl/core/prog.sv|
 !i113 1
 o-sv
-R5
 R6
+R7
 vregs
 R1
-R7
+R8
 !i10b 1
-!s100 D[<iE^0B0J34g>J<BL<0W2
-IC=C8U@Rn<8?M[6XI3g9hm2
-R2
+!s100 2dEeAlMPz;B:0T=kFJ:<L3
+I;HQWeXeWk7V49T>N<46L[3
+R3
 !s105 regs_sv_unit
 S1
 R0
-w1775819017
+w1775822884
 8../rtl/core/regs.sv
 F../rtl/core/regs.sv
 L0 3
-R3
+R4
 r1
 !s85 0
 31
-R8
+R9
 !s107 ../rtl/core/regs.sv|
 !s90 -reportprogress|300|-sv|+define+MODEL_SIM|../rtl/core/regs.sv|
 !i113 1
 o-sv
-R5
 R6
+R7
 vrom
 R1
-R7
+R8
 !i10b 1
 !s100 D8e?EEkSnkFMXd7;AI0Li1
 IzPncme<hmMg02Jz9fa<8m1
-R2
+R3
 !s105 rom_sv_unit
 S1
 R0
-w1774964347
+w1775826342
 8../rtl/core/rom.sv
 F../rtl/core/rom.sv
 L0 2
-R3
+R4
 r1
 !s85 0
 31
-R8
+R9
 !s107 ../rtl/core/rom.sv|
 !s90 -reportprogress|300|-sv|+define+MODEL_SIM|../rtl/core/rom.sv|
 !i113 1
 o-sv
-R5
 R6
+R7
 vsigned_mult
 R1
-R7
+R8
 !i10b 1
 !s100 g1JV_n70:eT6;N_U<XOR70
 IVkJOEg@Dh;1?J^_THC:bV0
-R2
+R3
 !s105 multiplier_sv_unit
 S1
 R0
@@ -299,39 +223,39 @@ w1772205946
 8../rtl/core/multiplier.sv
 F../rtl/core/multiplier.sv
 L0 2
-R3
+R4
 r1
 !s85 0
 31
-R8
+R9
 !s107 ../rtl/core/multiplier.sv|
 !s90 -reportprogress|300|-sv|+define+MODEL_SIM|../rtl/core/multiplier.sv|
 !i113 1
 o-sv
-R5
 R6
-vtb_cpu
-R1
 R7
+vtb_decoder
+R1
+R8
 !i10b 1
-!s100 ?5Qj8<ZSJnYkz]zli4>8n1
-IGSmBD3j5lIe^<MfgbhSgT3
-R2
-!s105 tb_cpu_sv_unit
+!s100 [[N9zEhWQO5dOZhJ<O6mS3
+IbXCfliP`HDC;_2nMDWKS=0
+R3
+!s105 tb_decoder_sv_unit
 S1
 R0
-w1775819072
-8../tb/tb_cpu.sv
-F../tb/tb_cpu.sv
+w1775826749
+8../tb/tb_decoder.sv
+F../tb/tb_decoder.sv
 L0 4
-R3
+R4
 r1
 !s85 0
 31
-R8
-!s107 ../tb/tb_cpu.sv|
-!s90 -reportprogress|300|-sv|+define+MODEL_SIM|../tb/tb_cpu.sv|
+R9
+!s107 ../tb/tb_decoder.sv|
+!s90 -reportprogress|300|-sv|+define+MODEL_SIM|../tb/tb_decoder.sv|
 !i113 1
 o-sv
-R5
 R6
+R7

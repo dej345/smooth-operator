@@ -10,7 +10,7 @@ module tb_cpu;
     logic [9:0] SW;
     logic [7:0] LED;
 
-    picoMIPS #(.n(n)) DUT (
+    picoRISC #(.n(n)) DUT (
         .clk(clk),
         .SW(SW),
         .LED(LED)
@@ -60,11 +60,11 @@ module tb_cpu;
         if (LED === expected) begin
             $display("[PASS] Index=%0d (0x%02H): LED=0x%02H, Expected=0x%02H",
                      index, index, LED, expected);
-            pass_count = pass_count + 1;
+            pass_count++;
         end else begin
             $display("[FAIL] Index=%0d (0x%02H): LED=0x%02H, Expected=0x%02H",
                      index, index, LED, expected);
-            fail_count = fail_count + 1;
+            fail_count++;
         end
 
         SW[8] = 1'b0;
@@ -75,7 +75,6 @@ module tb_cpu;
         $display("============================================");
         $display("  picoRISC v14 Testbench");
         $display("  10-bit ISA, MACW, Psize=3, 1 register");
-        $display("  BEQZ clears acc, no CLR opcode");
         $display("  Kernel: K = [4, 16, 22, 16, 4]");
         $display("============================================");
 

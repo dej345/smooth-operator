@@ -17,7 +17,7 @@ module picoMIPS4test(
   // to obtain the cost figure, synthesise your design without the counter 
   // and the picoMIPS4test module using Cyclone IV E as target
   // and make a note of the synthesis statistics
-  picoMIPS myDesign (
+  picoRISC myDesign (
       .clk(fastclk),
       .SW(SW),
       .LED(LED)
