@@ -1,4 +1,4 @@
-# picoRISC v14 Gaussian Convolution Program
+# picoRISC Gaussian Convolution Program
 # Kernel K = [4, 16, 22, 16, 4]
 # 10-bit instruction: [9:8] opcode | [7:5] offset (signed) | [4:0] kernel (unsigned)
 # Single register: accumulator (drives LEDs)

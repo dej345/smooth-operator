@@ -12,6 +12,7 @@ if {[file exists work]} { vdel -all -lib work }
 vlib work
 vmap work work
 
+# Copy program files
 file copy -force ../prog/prog.hex prog.hex
 file copy -force ../prog/wave.hex wave.hex
 
@@ -27,7 +28,15 @@ vlog -sv +define+MODEL_SIM ../rtl/core/decoder.sv
 vlog -sv +define+MODEL_SIM ../rtl/top/cpu.sv
 vlog -sv +define+MODEL_SIM ../rtl/top/picoRISC.sv
 
-# Compile and run selected testbench
+# Compile testbench
 vlog -sv +define+MODEL_SIM ../tb/${TB}.sv
+
 vsim -voptargs=+acc work.${TB}
+log -r /*
+add wave -r /*
+
+configure wave -signalnamewidth 1
+configure wave -timelineunits ns
+
+# Run simulation
 run -all
