@@ -1,10 +1,11 @@
 // prog.sv - picoRISC Program Memory (ROM)
-// 8 x 10-bit instructions
+// 8 x 9-bit instructions
 module prog #(
     parameter Psize = 3, 
-    parameter Isize = 10
+    parameter Isize = 9
 )(
     input  logic [Psize-1:0] address,
+    
     output logic [Isize-1:0] I
 );
 

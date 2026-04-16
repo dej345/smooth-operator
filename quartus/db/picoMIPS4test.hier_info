@@ -10,14 +10,14 @@ SW[6] => SW[6].IN1
 SW[7] => SW[7].IN1
 SW[8] => SW[8].IN1
 SW[9] => SW[9].IN1
-LED[0] << picoRISC:myDesign.LED
-LED[1] << picoRISC:myDesign.LED
-LED[2] << picoRISC:myDesign.LED
-LED[3] << picoRISC:myDesign.LED
-LED[4] << picoRISC:myDesign.LED
-LED[5] << picoRISC:myDesign.LED
-LED[6] << picoRISC:myDesign.LED
-LED[7] << picoRISC:myDesign.LED
+LED[0] <= picoRISC:myDesign.LED
+LED[1] <= picoRISC:myDesign.LED
+LED[2] <= picoRISC:myDesign.LED
+LED[3] <= picoRISC:myDesign.LED
+LED[4] <= picoRISC:myDesign.LED
+LED[5] <= picoRISC:myDesign.LED
+LED[6] <= picoRISC:myDesign.LED
+LED[7] <= picoRISC:myDesign.LED
 
 
 |picoMIPS4test|picoRISC:myDesign
@@ -71,9 +71,6 @@ clk => PCout[2]~reg0.CLK
 reset => PCout[0]~reg0.ACLR
 reset => PCout[1]~reg0.ACLR
 reset => PCout[2]~reg0.ACLR
-PCincr => PCout.OUTPUTSELECT
-PCincr => PCout.OUTPUTSELECT
-PCincr => PCout.OUTPUTSELECT
 PCabsbranch => PCout.OUTPUTSELECT
 PCabsbranch => PCout.OUTPUTSELECT
 PCabsbranch => PCout.OUTPUTSELECT
@@ -98,24 +95,15 @@ I[5] <= progMem.DATAOUT5
 I[6] <= progMem.DATAOUT6
 I[7] <= progMem.DATAOUT7
 I[8] <= progMem.DATAOUT8
-I[9] <= progMem.DATAOUT9
 
 
 |picoMIPS4test|picoRISC:myDesign|cpu:myDesign|decoder:dec
-opcode[0] => Mux0.IN4
-opcode[0] => Mux1.IN4
-opcode[0] => Decoder0.IN1
-opcode[1] => Mux0.IN3
-opcode[1] => Mux1.IN3
-opcode[1] => Decoder0.IN0
-handshake => Mux0.IN5
-handshake => Mux1.IN5
-handshake => Mux0.IN2
-handshake => Mux1.IN2
-PCincr <= Mux0.DB_MAX_OUTPUT_PORT_TYPE
-PCabsbranch <= Mux1.DB_MAX_OUTPUT_PORT_TYPE
-is_clr <= Decoder0.DB_MAX_OUTPUT_PORT_TYPE
-is_macw <= Decoder0.DB_MAX_OUTPUT_PORT_TYPE
+opcode => Decoder0.IN0
+poll => always0.IN0
+poll => clear.DATAA
+handshake => always0.IN1
+PCabsbranch <= PCabsbranch.DB_MAX_OUTPUT_PORT_TYPE
+clear <= clear.DB_MAX_OUTPUT_PORT_TYPE
 
 
 |picoMIPS4test|picoRISC:myDesign|cpu:myDesign|alu:alu1
@@ -165,22 +153,6 @@ data[7] <= mem.DATAOUT7
 
 
 |picoMIPS4test|picoRISC:myDesign|cpu:myDesign|signed_mult:mult
-out[0] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
-out[1] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
-out[2] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
-out[3] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
-out[4] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
-out[5] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
-out[6] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
-out[7] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
-out[8] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
-out[9] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
-out[10] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
-out[11] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
-out[12] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
-out[13] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
-out[14] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
-out[15] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
 a[0] => Mult0.IN7
 a[1] => Mult0.IN6
 a[2] => Mult0.IN5
@@ -197,6 +169,22 @@ b[4] => Mult0.IN11
 b[5] => Mult0.IN10
 b[6] => Mult0.IN9
 b[7] => Mult0.IN8
+out[0] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
+out[1] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
+out[4] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
+out[5] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
+out[6] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
+out[7] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
+out[8] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
+out[9] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
+out[10] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
+out[11] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
+out[12] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
+out[13] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
+out[14] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
+out[15] <= Mult0.DB_MAX_OUTPUT_PORT_TYPE
 
 
 |picoMIPS4test|picoRISC:myDesign|cpu:myDesign|alu:alu2
@@ -226,7 +214,7 @@ result[6] <= Add0.DB_MAX_OUTPUT_PORT_TYPE
 result[7] <= Add0.DB_MAX_OUTPUT_PORT_TYPE
 
 
-|picoMIPS4test|picoRISC:myDesign|cpu:myDesign|regs:acc
+|picoMIPS4test|picoRISC:myDesign|cpu:myDesign|regs:acc_reg
 clk => acc[0].CLK
 clk => acc[1].CLK
 clk => acc[2].CLK
@@ -235,22 +223,30 @@ clk => acc[4].CLK
 clk => acc[5].CLK
 clk => acc[6].CLK
 clk => acc[7].CLK
-w => acc[0].ENA
-w => acc[1].ENA
-w => acc[2].ENA
-w => acc[3].ENA
-w => acc[4].ENA
-w => acc[5].ENA
-w => acc[6].ENA
-w => acc[7].ENA
-Wdata[0] => acc[0].DATAIN
-Wdata[1] => acc[1].DATAIN
-Wdata[2] => acc[2].DATAIN
-Wdata[3] => acc[3].DATAIN
-Wdata[4] => acc[4].DATAIN
-Wdata[5] => acc[5].DATAIN
-Wdata[6] => acc[6].DATAIN
-Wdata[7] => acc[7].DATAIN
+w => acc.OUTPUTSELECT
+w => acc.OUTPUTSELECT
+w => acc.OUTPUTSELECT
+w => acc.OUTPUTSELECT
+w => acc.OUTPUTSELECT
+w => acc.OUTPUTSELECT
+w => acc.OUTPUTSELECT
+w => acc.OUTPUTSELECT
+clear => acc.OUTPUTSELECT
+clear => acc.OUTPUTSELECT
+clear => acc.OUTPUTSELECT
+clear => acc.OUTPUTSELECT
+clear => acc.OUTPUTSELECT
+clear => acc.OUTPUTSELECT
+clear => acc.OUTPUTSELECT
+clear => acc.OUTPUTSELECT
+Wdata[0] => acc.DATAB
+Wdata[1] => acc.DATAB
+Wdata[2] => acc.DATAB
+Wdata[3] => acc.DATAB
+Wdata[4] => acc.DATAB
+Wdata[5] => acc.DATAB
+Wdata[6] => acc.DATAB
+Wdata[7] => acc.DATAB
 Rdata[0] <= acc[0].DB_MAX_OUTPUT_PORT_TYPE
 Rdata[1] <= acc[1].DB_MAX_OUTPUT_PORT_TYPE
 Rdata[2] <= acc[2].DB_MAX_OUTPUT_PORT_TYPE

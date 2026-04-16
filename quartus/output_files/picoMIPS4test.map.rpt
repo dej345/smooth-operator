@@ -1,5 +1,5 @@
 Analysis & Synthesis report for picoMIPS4test
-Tue Apr 14 13:47:02 2026
+Thu Apr 16 12:37:12 2026
 Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
 
 
@@ -15,18 +15,19 @@ Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
   7. Analysis & Synthesis Resource Utilization by Entity
   8. Analysis & Synthesis DSP Block Usage Summary
   9. General Register Statistics
- 10. Parameter Settings for User Entity Instance: picoRISC:myDesign
- 11. Parameter Settings for User Entity Instance: picoRISC:myDesign|cpu:myDesign
- 12. Parameter Settings for User Entity Instance: picoRISC:myDesign|cpu:myDesign|pc:progCounter
- 13. Parameter Settings for User Entity Instance: picoRISC:myDesign|cpu:myDesign|prog:progMemory
- 14. Parameter Settings for User Entity Instance: picoRISC:myDesign|cpu:myDesign|alu:alu1
- 15. Parameter Settings for User Entity Instance: picoRISC:myDesign|cpu:myDesign|rom:wROM
- 16. Parameter Settings for User Entity Instance: picoRISC:myDesign|cpu:myDesign|alu:alu2
- 17. Parameter Settings for User Entity Instance: picoRISC:myDesign|cpu:myDesign|regs:acc
- 18. Port Connectivity Checks: "picoRISC:myDesign|cpu:myDesign|signed_mult:mult"
- 19. Post-Synthesis Netlist Statistics for Top Partition
- 20. Elapsed Time Per Partition
- 21. Analysis & Synthesis Messages
+ 10. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 11. Parameter Settings for User Entity Instance: picoRISC:myDesign
+ 12. Parameter Settings for User Entity Instance: picoRISC:myDesign|cpu:myDesign
+ 13. Parameter Settings for User Entity Instance: picoRISC:myDesign|cpu:myDesign|pc:progCounter
+ 14. Parameter Settings for User Entity Instance: picoRISC:myDesign|cpu:myDesign|prog:progMemory
+ 15. Parameter Settings for User Entity Instance: picoRISC:myDesign|cpu:myDesign|alu:alu1
+ 16. Parameter Settings for User Entity Instance: picoRISC:myDesign|cpu:myDesign|rom:wROM
+ 17. Parameter Settings for User Entity Instance: picoRISC:myDesign|cpu:myDesign|alu:alu2
+ 18. Parameter Settings for User Entity Instance: picoRISC:myDesign|cpu:myDesign|regs:acc_reg
+ 19. Port Connectivity Checks: "picoRISC:myDesign|cpu:myDesign|signed_mult:mult"
+ 20. Post-Synthesis Netlist Statistics for Top Partition
+ 21. Elapsed Time Per Partition
+ 22. Analysis & Synthesis Messages
 
 
 
@@ -53,7 +54,7 @@ on the Quartus Prime software download page.
 +-----------------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                                      ;
 +---------------------------------+-------------------------------------------------+
-; Analysis & Synthesis Status     ; Successful - Tue Apr 14 13:47:02 2026           ;
+; Analysis & Synthesis Status     ; Successful - Thu Apr 16 12:37:12 2026           ;
 ; Quartus Prime Version           ; 25.1std.0 Build 1129 10/21/2025 SC Lite Edition ;
 ; Revision Name                   ; picoMIPS4test                                   ;
 ; Top-level Entity Name           ; picoMIPS4test                                   ;
@@ -220,7 +221,7 @@ on the Quartus Prime software download page.
 ;                                             ;                                                 ;
 ; Maximum fan-out node                        ; picoRISC:myDesign|cpu:myDesign|alu:alu1|Add0~21 ;
 ; Maximum fan-out                             ; 31                                              ;
-; Total fan-out                               ; 395                                             ;
+; Total fan-out                               ; 396                                             ;
 ; Average fan-out                             ; 3.50                                            ;
 +---------------------------------------------+-------------------------------------------------+
 
@@ -232,13 +233,13 @@ on the Quartus Prime software download page.
 +-----------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+----------------------------------------------------------------+---------------+--------------+
 ; |picoMIPS4test              ; 63 (0)              ; 11 (0)                    ; 0                 ; 1          ; 19   ; 0            ; |picoMIPS4test                                                 ; picoMIPS4test ; work         ;
 ;    |picoRISC:myDesign|      ; 63 (0)              ; 11 (0)                    ; 0                 ; 1          ; 0    ; 0            ; |picoMIPS4test|picoRISC:myDesign                               ; picoRISC      ; work         ;
-;       |cpu:myDesign|        ; 63 (1)              ; 11 (0)                    ; 0                 ; 1          ; 0    ; 0            ; |picoMIPS4test|picoRISC:myDesign|cpu:myDesign                  ; cpu           ; work         ;
+;       |cpu:myDesign|        ; 63 (0)              ; 11 (0)                    ; 0                 ; 1          ; 0    ; 0            ; |picoMIPS4test|picoRISC:myDesign|cpu:myDesign                  ; cpu           ; work         ;
 ;          |alu:alu1|         ; 8 (8)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |picoMIPS4test|picoRISC:myDesign|cpu:myDesign|alu:alu1         ; alu           ; work         ;
 ;          |alu:alu2|         ; 8 (8)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |picoMIPS4test|picoRISC:myDesign|cpu:myDesign|alu:alu2         ; alu           ; work         ;
 ;          |decoder:dec|      ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |picoMIPS4test|picoRISC:myDesign|cpu:myDesign|decoder:dec      ; decoder       ; work         ;
 ;          |pc:progCounter|   ; 3 (3)               ; 3 (3)                     ; 0                 ; 0          ; 0    ; 0            ; |picoMIPS4test|picoRISC:myDesign|cpu:myDesign|pc:progCounter   ; pc            ; work         ;
 ;          |prog:progMemory|  ; 3 (3)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |picoMIPS4test|picoRISC:myDesign|cpu:myDesign|prog:progMemory  ; prog          ; work         ;
-;          |regs:acc|         ; 0 (0)               ; 8 (8)                     ; 0                 ; 0          ; 0    ; 0            ; |picoMIPS4test|picoRISC:myDesign|cpu:myDesign|regs:acc         ; regs          ; work         ;
+;          |regs:acc_reg|     ; 1 (1)               ; 8 (8)                     ; 0                 ; 0          ; 0    ; 0            ; |picoMIPS4test|picoRISC:myDesign|cpu:myDesign|regs:acc_reg     ; regs          ; work         ;
 ;          |rom:wROM|         ; 39 (39)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |picoMIPS4test|picoRISC:myDesign|cpu:myDesign|rom:wROM         ; rom           ; work         ;
 ;          |signed_mult:mult| ; 0 (0)               ; 0 (0)                     ; 0                 ; 1          ; 0    ; 0            ; |picoMIPS4test|picoRISC:myDesign|cpu:myDesign|signed_mult:mult ; signed_mult   ; work         ;
 +-----------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+----------------------------------------------------------------+---------------+--------------+
@@ -270,6 +271,15 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 ; Number of registers using Clock Enable       ; 8     ;
 ; Number of registers using Preset             ; 0     ;
 +----------------------------------------------+-------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                                  ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-------------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                        ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-------------------------------------------------------------------+
+; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |picoMIPS4test|picoRISC:myDesign|cpu:myDesign|regs:acc_reg|acc[0] ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-------------------------------------------------------------------+
 
 
 +----------------------------------------------------------------+
@@ -308,7 +318,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 ; Parameter Name ; Value ; Type                                                               ;
 +----------------+-------+--------------------------------------------------------------------+
 ; Psize          ; 3     ; Signed Integer                                                     ;
-; Isize          ; 10    ; Signed Integer                                                     ;
+; Isize          ; 9     ; Signed Integer                                                     ;
 +----------------+-------+--------------------------------------------------------------------+
 Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
 
@@ -344,13 +354,13 @@ Note: In order to hide this table in the UI and the text report file, please set
 Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
 
 
-+--------------------------------------------------------------------------------------+
-; Parameter Settings for User Entity Instance: picoRISC:myDesign|cpu:myDesign|regs:acc ;
-+----------------+-------+-------------------------------------------------------------+
-; Parameter Name ; Value ; Type                                                        ;
-+----------------+-------+-------------------------------------------------------------+
-; n              ; 8     ; Signed Integer                                              ;
-+----------------+-------+-------------------------------------------------------------+
++------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: picoRISC:myDesign|cpu:myDesign|regs:acc_reg ;
++----------------+-------+-----------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                            ;
++----------------+-------+-----------------------------------------------------------------+
+; n              ; 8     ; Signed Integer                                                  ;
++----------------+-------+-----------------------------------------------------------------+
 Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
 
 
@@ -398,7 +408,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 +----------------+--------------+
 ; Partition Name ; Elapsed Time ;
 +----------------+--------------+
-; Top            ; 00:00:00     ;
+; Top            ; 00:00:02     ;
 +----------------+--------------+
 
 
@@ -408,7 +418,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 Info: *******************************************************************
 Info: Running Quartus Prime Analysis & Synthesis
     Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
-    Info: Processing started: Tue Apr 14 13:46:53 2026
+    Info: Processing started: Thu Apr 16 12:36:49 2026
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off picoMIPS4test -c picoMIPS4test
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
 Info (20030): Parallel compilation is enabled and will use 6 of the 6 processors detected
@@ -417,56 +427,56 @@ Info (12021): Found 1 design units, including 1 entities, in source file /users/
 Info (12021): Found 1 design units, including 1 entities, in source file /users/deric/onedrive/desktop/school/year_4/semester_2/embedded-processors/coursework/smooth-operator/rtl/core/rom.sv
     Info (12023): Found entity 1: rom File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/rom.sv Line: 2
 Info (12021): Found 1 design units, including 1 entities, in source file /users/deric/onedrive/desktop/school/year_4/semester_2/embedded-processors/coursework/smooth-operator/rtl/core/regs.sv
-    Info (12023): Found entity 1: regs File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/regs.sv Line: 3
+    Info (12023): Found entity 1: regs File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/regs.sv Line: 4
 Info (12021): Found 1 design units, including 1 entities, in source file /users/deric/onedrive/desktop/school/year_4/semester_2/embedded-processors/coursework/smooth-operator/rtl/core/prog.sv
     Info (12023): Found entity 1: prog File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/prog.sv Line: 3
 Info (12021): Found 1 design units, including 1 entities, in source file /users/deric/onedrive/desktop/school/year_4/semester_2/embedded-processors/coursework/smooth-operator/rtl/core/pc.sv
-    Info (12023): Found entity 1: pc File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/pc.sv Line: 7
+    Info (12023): Found entity 1: pc File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/pc.sv Line: 3
 Info (12021): Found 0 design units, including 0 entities, in source file /users/deric/onedrive/desktop/school/year_4/semester_2/embedded-processors/coursework/smooth-operator/rtl/core/opcodes.sv
 Info (12021): Found 1 design units, including 1 entities, in source file /users/deric/onedrive/desktop/school/year_4/semester_2/embedded-processors/coursework/smooth-operator/rtl/core/multiplier.sv
     Info (12023): Found entity 1: signed_mult File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/multiplier.sv Line: 2
 Info (12021): Found 1 design units, including 1 entities, in source file /users/deric/onedrive/desktop/school/year_4/semester_2/embedded-processors/coursework/smooth-operator/rtl/core/decoder.sv
-    Info (12023): Found entity 1: decoder File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/decoder.sv Line: 6
+    Info (12023): Found entity 1: decoder File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/decoder.sv Line: 5
 Warning (12019): Can't analyze file -- file ../rtl/core/alucodes.sv is missing
 Info (12021): Found 1 design units, including 1 entities, in source file /users/deric/onedrive/desktop/school/year_4/semester_2/embedded-processors/coursework/smooth-operator/rtl/core/alu.sv
     Info (12023): Found entity 1: alu File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/alu.sv Line: 3
 Info (12021): Found 1 design units, including 1 entities, in source file /users/deric/onedrive/desktop/school/year_4/semester_2/embedded-processors/coursework/smooth-operator/rtl/top/sevenseg.sv
     Info (12023): Found entity 1: hex7seg File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/sevenseg.sv Line: 20
 Info (12021): Found 1 design units, including 1 entities, in source file /users/deric/onedrive/desktop/school/year_4/semester_2/embedded-processors/coursework/smooth-operator/rtl/top/cpu.sv
-    Info (12023): Found entity 1: cpu File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 13
+    Info (12023): Found entity 1: cpu File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 12
 Info (12021): Found 1 design units, including 1 entities, in source file /users/deric/onedrive/desktop/school/year_4/semester_2/embedded-processors/coursework/smooth-operator/rtl/top/counter.sv
     Info (12023): Found entity 1: counter File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/counter.sv Line: 2
 Info (12021): Found 1 design units, including 1 entities, in source file /users/deric/onedrive/desktop/school/year_4/semester_2/embedded-processors/coursework/smooth-operator/rtl/top/picomips4test.sv
     Info (12023): Found entity 1: picoMIPS4test File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/picoMIPS4test.sv Line: 2
+Warning (10222): Verilog HDL Parameter Declaration warning at cpu.sv(21): Parameter Declaration in module "cpu" behaves as a Local Parameter Declaration because the module has a Module Parameter Port List File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 21
 Warning (10222): Verilog HDL Parameter Declaration warning at cpu.sv(22): Parameter Declaration in module "cpu" behaves as a Local Parameter Declaration because the module has a Module Parameter Port List File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 22
-Warning (10222): Verilog HDL Parameter Declaration warning at cpu.sv(23): Parameter Declaration in module "cpu" behaves as a Local Parameter Declaration because the module has a Module Parameter Port List File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 23
 Info (12127): Elaborating entity "picoMIPS4test" for the top level hierarchy
 Info (12128): Elaborating entity "picoRISC" for hierarchy "picoRISC:myDesign" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/picoMIPS4test.sv Line: 24
 Info (12128): Elaborating entity "cpu" for hierarchy "picoRISC:myDesign|cpu:myDesign" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/picoRISC.sv Line: 14
-Info (12128): Elaborating entity "pc" for hierarchy "picoRISC:myDesign|cpu:myDesign|pc:progCounter" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 66
-Info (12128): Elaborating entity "prog" for hierarchy "picoRISC:myDesign|cpu:myDesign|prog:progMemory" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 71
-Warning (10230): Verilog HDL assignment warning at prog.hex(1): truncated value with size 12 to match size of target (10) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 1
-Warning (10230): Verilog HDL assignment warning at prog.hex(2): truncated value with size 12 to match size of target (10) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 2
-Warning (10230): Verilog HDL assignment warning at prog.hex(3): truncated value with size 12 to match size of target (10) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 3
-Warning (10230): Verilog HDL assignment warning at prog.hex(4): truncated value with size 12 to match size of target (10) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 4
-Warning (10230): Verilog HDL assignment warning at prog.hex(5): truncated value with size 12 to match size of target (10) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 5
-Warning (10230): Verilog HDL assignment warning at prog.hex(6): truncated value with size 12 to match size of target (10) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 6
-Warning (10230): Verilog HDL assignment warning at prog.hex(7): truncated value with size 12 to match size of target (10) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 7
-Warning (10230): Verilog HDL assignment warning at prog.hex(8): truncated value with size 12 to match size of target (10) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 8
-Warning (10030): Net "progMem.data_a" at prog.sv(11) has no driver or initial value, using a default initial value '0' File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/prog.sv Line: 11
-Warning (10030): Net "progMem.waddr_a" at prog.sv(11) has no driver or initial value, using a default initial value '0' File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/prog.sv Line: 11
-Warning (10030): Net "progMem.we_a" at prog.sv(11) has no driver or initial value, using a default initial value '0' File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/prog.sv Line: 11
-Info (12128): Elaborating entity "decoder" for hierarchy "picoRISC:myDesign|cpu:myDesign|decoder:dec" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 80
-Info (12128): Elaborating entity "alu" for hierarchy "picoRISC:myDesign|cpu:myDesign|alu:alu1" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 87
-Info (12128): Elaborating entity "rom" for hierarchy "picoRISC:myDesign|cpu:myDesign|rom:wROM" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 93
+Info (12128): Elaborating entity "pc" for hierarchy "picoRISC:myDesign|cpu:myDesign|pc:progCounter" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 60
+Info (12128): Elaborating entity "prog" for hierarchy "picoRISC:myDesign|cpu:myDesign|prog:progMemory" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 66
+Warning (10230): Verilog HDL assignment warning at prog.hex(1): truncated value with size 12 to match size of target (9) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 1
+Warning (10230): Verilog HDL assignment warning at prog.hex(2): truncated value with size 12 to match size of target (9) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 2
+Warning (10230): Verilog HDL assignment warning at prog.hex(3): truncated value with size 12 to match size of target (9) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 3
+Warning (10230): Verilog HDL assignment warning at prog.hex(4): truncated value with size 12 to match size of target (9) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 4
+Warning (10230): Verilog HDL assignment warning at prog.hex(5): truncated value with size 12 to match size of target (9) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 5
+Warning (10230): Verilog HDL assignment warning at prog.hex(6): truncated value with size 12 to match size of target (9) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 6
+Warning (10230): Verilog HDL assignment warning at prog.hex(7): truncated value with size 12 to match size of target (9) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 7
+Warning (10230): Verilog HDL assignment warning at prog.hex(8): truncated value with size 12 to match size of target (9) File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/prog/prog.hex Line: 8
+Warning (10030): Net "progMem.data_a" at prog.sv(12) has no driver or initial value, using a default initial value '0' File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/prog.sv Line: 12
+Warning (10030): Net "progMem.waddr_a" at prog.sv(12) has no driver or initial value, using a default initial value '0' File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/prog.sv Line: 12
+Warning (10030): Net "progMem.we_a" at prog.sv(12) has no driver or initial value, using a default initial value '0' File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/prog.sv Line: 12
+Info (12128): Elaborating entity "decoder" for hierarchy "picoRISC:myDesign|cpu:myDesign|decoder:dec" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 75
+Info (12128): Elaborating entity "alu" for hierarchy "picoRISC:myDesign|cpu:myDesign|alu:alu1" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 82
+Info (12128): Elaborating entity "rom" for hierarchy "picoRISC:myDesign|cpu:myDesign|rom:wROM" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 88
 Warning (10030): Net "mem.data_a" at rom.sv(8) has no driver or initial value, using a default initial value '0' File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/rom.sv Line: 8
 Warning (10030): Net "mem.waddr_a" at rom.sv(8) has no driver or initial value, using a default initial value '0' File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/rom.sv Line: 8
 Warning (10030): Net "mem.we_a" at rom.sv(8) has no driver or initial value, using a default initial value '0' File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/rom.sv Line: 8
-Info (12128): Elaborating entity "signed_mult" for hierarchy "picoRISC:myDesign|cpu:myDesign|signed_mult:mult" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 100
-Info (12128): Elaborating entity "regs" for hierarchy "picoRISC:myDesign|cpu:myDesign|regs:acc" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 119
+Info (12128): Elaborating entity "signed_mult" for hierarchy "picoRISC:myDesign|cpu:myDesign|signed_mult:mult" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 95
+Info (12128): Elaborating entity "regs" for hierarchy "picoRISC:myDesign|cpu:myDesign|regs:acc_reg" File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/top/cpu.sv Line: 112
 Info (276014): Found 2 instances of uninferred RAM logic
     Info (276007): RAM logic "picoRISC:myDesign|cpu:myDesign|rom:wROM|mem" is uninferred due to asynchronous read logic File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/rom.sv Line: 8
-    Info (276004): RAM logic "picoRISC:myDesign|cpu:myDesign|prog:progMemory|progMem" is uninferred due to inappropriate RAM size File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/prog.sv Line: 11
+    Info (276004): RAM logic "picoRISC:myDesign|cpu:myDesign|prog:progMemory|progMem" is uninferred due to inappropriate RAM size File: C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/rtl/core/prog.sv Line: 12
 Info (286030): Timing-Driven Synthesis is running
 Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
     Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
@@ -477,8 +487,8 @@ Info (21057): Implemented 83 device resources after synthesis - the final resour
     Info (21062): Implemented 1 DSP elements
 Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 18 warnings
     Info: Peak virtual memory: 4878 megabytes
-    Info: Processing ended: Tue Apr 14 13:47:02 2026
-    Info: Elapsed time: 00:00:09
-    Info: Total CPU time (on all processors): 00:00:18
+    Info: Processing ended: Thu Apr 16 12:37:12 2026
+    Info: Elapsed time: 00:00:23
+    Info: Total CPU time (on all processors): 00:00:57
 
 

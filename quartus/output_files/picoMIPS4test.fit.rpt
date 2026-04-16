@@ -1,5 +1,5 @@
 Fitter report for picoMIPS4test
-Tue Apr 14 13:48:22 2026
+Thu Apr 16 12:40:22 2026
 Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
 
 
@@ -65,7 +65,7 @@ on the Quartus Prime software download page.
 +-----------------------------------------------------------------------------------+
 ; Fitter Summary                                                                    ;
 +---------------------------------+-------------------------------------------------+
-; Fitter Status                   ; Successful - Tue Apr 14 13:48:22 2026           ;
+; Fitter Status                   ; Successful - Thu Apr 16 12:40:22 2026           ;
 ; Quartus Prime Version           ; 25.1std.0 Build 1129 10/21/2025 SC Lite Edition ;
 ; Revision Name                   ; picoMIPS4test                                   ;
 ; Top-level Entity Name           ; picoMIPS4test                                   ;
@@ -160,9 +160,9 @@ on the Quartus Prime software download page.
 ;                            ;             ;
 ; Usage by Processor         ; % Time Used ;
 ;     Processor 1            ; 100.0%      ;
-;     Processor 2            ;   0.1%      ;
-;     Processor 3            ;   0.1%      ;
-;     Processor 4            ;   0.1%      ;
+;     Processor 2            ;   0.2%      ;
+;     Processor 3            ;   0.2%      ;
+;     Processor 4            ;   0.2%      ;
 ;     Processor 5            ;   0.1%      ;
 ;     Processor 6            ;   0.1%      ;
 +----------------------------+-------------+
@@ -240,8 +240,8 @@ The pin-out file can be found in C:/Users/deric/OneDrive/Desktop/School/Year_4/S
 ;                                                             ;                    ;       ;
 ; Difficulty packing design                                   ; Low                ;       ;
 ;                                                             ;                    ;       ;
-; Total LABs:  partially or completely used                   ; 6 / 3,207          ; < 1 % ;
-;     -- Logic LABs                                           ; 6                  ;       ;
+; Total LABs:  partially or completely used                   ; 7 / 3,207          ; < 1 % ;
+;     -- Logic LABs                                           ; 7                  ;       ;
 ;     -- Memory LABs (up to half of total LABs)               ; 0                  ;       ;
 ;                                                             ;                    ;       ;
 ; Combinational ALUT usage for logic                          ; 64                 ;       ;
@@ -314,11 +314,11 @@ The pin-out file can be found in C:/Users/deric/OneDrive/Desktop/School/Year_4/S
 ; Impedance control blocks                                    ; 0 / 4              ; 0 %   ;
 ; Hard Memory Controllers                                     ; 0 / 2              ; 0 %   ;
 ; Average interconnect usage (total/H/V)                      ; 0.0% / 0.0% / 0.0% ;       ;
-; Peak interconnect usage (total/H/V)                         ; 0.6% / 0.6% / 0.6% ;       ;
+; Peak interconnect usage (total/H/V)                         ; 0.6% / 0.6% / 0.7% ;       ;
 ; Maximum fan-out                                             ; 31                 ;       ;
 ; Highest non-global fan-out                                  ; 31                 ;       ;
-; Total fan-out                                               ; 399                ;       ;
-; Average fan-out                                             ; 3.44               ;       ;
+; Total fan-out                                               ; 400                ;       ;
+; Average fan-out                                             ; 3.45               ;       ;
 +-------------------------------------------------------------+--------------------+-------+
 
 
@@ -343,8 +343,8 @@ The pin-out file can be found in C:/Users/deric/OneDrive/Desktop/School/Year_4/S
 ;                                                             ;                      ;                                ;
 ; Difficulty packing design                                   ; Low                  ; Low                            ;
 ;                                                             ;                      ;                                ;
-; Total LABs:  partially or completely used                   ; 6 / 3207 ( < 1 % )   ; 0 / 3207 ( 0 % )               ;
-;     -- Logic LABs                                           ; 6                    ; 0                              ;
+; Total LABs:  partially or completely used                   ; 7 / 3207 ( < 1 % )   ; 0 / 3207 ( 0 % )               ;
+;     -- Logic LABs                                           ; 7                    ; 0                              ;
 ;     -- Memory LABs (up to half of total LABs)               ; 0                    ; 0                              ;
 ;                                                             ;                      ;                                ;
 ; Combinational ALUT usage for logic                          ; 64                   ; 0                              ;
@@ -382,7 +382,7 @@ The pin-out file can be found in C:/Users/deric/OneDrive/Desktop/School/Year_4/S
 ;     -- Registered Output Connections                        ; 0                    ; 0                              ;
 ;                                                             ;                      ;                                ;
 ; Internal Connections                                        ;                      ;                                ;
-;     -- Total Connections                                    ; 410                  ; 0                              ;
+;     -- Total Connections                                    ; 411                  ; 0                              ;
 ;     -- Registered Connections                               ; 63                   ; 0                              ;
 ;                                                             ;                      ;                                ;
 ; External Connections                                        ;                      ;                                ;
@@ -1395,13 +1395,13 @@ Note: Pin directions (input, output or bidir) are based on device operating in u
 +-----------------------------+----------------------+----------------------------------+---------------------------------------------------+----------------------------------+----------------------+---------------------+---------------------------+---------------+-------------------+-------+------------+------+--------------+----------------------------------------------------------------+---------------+--------------+
 ; |picoMIPS4test              ; 50.0 (0.5)           ; 50.0 (0.5)                       ; 0.0 (0.0)                                         ; 0.0 (0.0)                        ; 0.0 (0.0)            ; 64 (1)              ; 12 (0)                    ; 0 (0)         ; 0                 ; 0     ; 1          ; 19   ; 0            ; |picoMIPS4test                                                 ; picoMIPS4test ; work         ;
 ;    |picoRISC:myDesign|      ; 49.5 (0.0)           ; 49.5 (0.0)                       ; 0.0 (0.0)                                         ; 0.0 (0.0)                        ; 0.0 (0.0)            ; 63 (0)              ; 12 (0)                    ; 0 (0)         ; 0                 ; 0     ; 1          ; 0    ; 0            ; |picoMIPS4test|picoRISC:myDesign                               ; picoRISC      ; work         ;
-;       |cpu:myDesign|        ; 49.5 (0.5)           ; 49.5 (0.5)                       ; 0.0 (0.0)                                         ; 0.0 (0.0)                        ; 0.0 (0.0)            ; 63 (1)              ; 12 (0)                    ; 0 (0)         ; 0                 ; 0     ; 1          ; 0    ; 0            ; |picoMIPS4test|picoRISC:myDesign|cpu:myDesign                  ; cpu           ; work         ;
+;       |cpu:myDesign|        ; 49.5 (0.0)           ; 49.5 (0.0)                       ; 0.0 (0.0)                                         ; 0.0 (0.0)                        ; 0.0 (0.0)            ; 63 (0)              ; 12 (0)                    ; 0 (0)         ; 0                 ; 0     ; 1          ; 0    ; 0            ; |picoMIPS4test|picoRISC:myDesign|cpu:myDesign                  ; cpu           ; work         ;
 ;          |alu:alu1|         ; 3.2 (3.2)            ; 4.0 (4.0)                        ; 0.8 (0.8)                                         ; 0.0 (0.0)                        ; 0.0 (0.0)            ; 8 (8)               ; 0 (0)                     ; 0 (0)         ; 0                 ; 0     ; 0          ; 0    ; 0            ; |picoMIPS4test|picoRISC:myDesign|cpu:myDesign|alu:alu1         ; alu           ; work         ;
 ;          |alu:alu2|         ; 2.0 (2.0)            ; 2.0 (2.0)                        ; 0.0 (0.0)                                         ; 0.0 (0.0)                        ; 0.0 (0.0)            ; 8 (8)               ; 0 (0)                     ; 0 (0)         ; 0                 ; 0     ; 0          ; 0    ; 0            ; |picoMIPS4test|picoRISC:myDesign|cpu:myDesign|alu:alu2         ; alu           ; work         ;
 ;          |decoder:dec|      ; 0.5 (0.5)            ; 0.5 (0.5)                        ; 0.0 (0.0)                                         ; 0.0 (0.0)                        ; 0.0 (0.0)            ; 1 (1)               ; 0 (0)                     ; 0 (0)         ; 0                 ; 0     ; 0          ; 0    ; 0            ; |picoMIPS4test|picoRISC:myDesign|cpu:myDesign|decoder:dec      ; decoder       ; work         ;
 ;          |pc:progCounter|   ; 1.5 (1.5)            ; 1.5 (1.5)                        ; 0.0 (0.0)                                         ; 0.0 (0.0)                        ; 0.0 (0.0)            ; 3 (3)               ; 4 (4)                     ; 0 (0)         ; 0                 ; 0     ; 0          ; 0    ; 0            ; |picoMIPS4test|picoRISC:myDesign|cpu:myDesign|pc:progCounter   ; pc            ; work         ;
 ;          |prog:progMemory|  ; 1.5 (1.5)            ; 1.5 (1.5)                        ; 0.0 (0.0)                                         ; 0.0 (0.0)                        ; 0.0 (0.0)            ; 3 (3)               ; 0 (0)                     ; 0 (0)         ; 0                 ; 0     ; 0          ; 0    ; 0            ; |picoMIPS4test|picoRISC:myDesign|cpu:myDesign|prog:progMemory  ; prog          ; work         ;
-;          |regs:acc|         ; 2.0 (2.0)            ; 2.0 (2.0)                        ; 0.0 (0.0)                                         ; 0.0 (0.0)                        ; 0.0 (0.0)            ; 0 (0)               ; 8 (8)                     ; 0 (0)         ; 0                 ; 0     ; 0          ; 0    ; 0            ; |picoMIPS4test|picoRISC:myDesign|cpu:myDesign|regs:acc         ; regs          ; work         ;
+;          |regs:acc_reg|     ; 2.5 (2.5)            ; 2.5 (2.5)                        ; 0.0 (0.0)                                         ; 0.0 (0.0)                        ; 0.0 (0.0)            ; 1 (1)               ; 8 (8)                     ; 0 (0)         ; 0                 ; 0     ; 0          ; 0    ; 0            ; |picoMIPS4test|picoRISC:myDesign|cpu:myDesign|regs:acc_reg     ; regs          ; work         ;
 ;          |rom:wROM|         ; 37.5 (37.5)          ; 37.5 (37.5)                      ; 0.0 (0.0)                                         ; 0.0 (0.0)                        ; 0.0 (0.0)            ; 39 (39)             ; 0 (0)                     ; 0 (0)         ; 0                 ; 0     ; 0          ; 0    ; 0            ; |picoMIPS4test|picoRISC:myDesign|cpu:myDesign|rom:wROM         ; rom           ; work         ;
 ;          |signed_mult:mult| ; 0.0 (0.0)            ; 0.0 (0.0)                        ; 0.0 (0.0)                                         ; 0.0 (0.0)                        ; 0.0 (0.0)            ; 0 (0)               ; 0 (0)                     ; 0 (0)         ; 0                 ; 0     ; 1          ; 0    ; 0            ; |picoMIPS4test|picoRISC:myDesign|cpu:myDesign|signed_mult:mult ; signed_mult   ; work         ;
 +-----------------------------+----------------------+----------------------------------+---------------------------------------------------+----------------------------------+----------------------+---------------------+---------------------------+---------------+-------------------+-------+------------+------+--------------+----------------------------------------------------------------+---------------+--------------+
@@ -1422,8 +1422,8 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 ; LED[6]  ; Output   ; -- ; --   ; --   ; -- ; (0)  ; (31)  ; --     ; --                     ; --                       ;
 ; LED[7]  ; Output   ; -- ; --   ; --   ; -- ; (0)  ; (31)  ; --     ; --                     ; --                       ;
 ; fastclk ; Input    ; -- ; (0)  ; --   ; -- ; --   ; --    ; --     ; --                     ; --                       ;
-; SW[9]   ; Input    ; -- ; (0)  ; --   ; -- ; --   ; --    ; --     ; --                     ; --                       ;
 ; SW[8]   ; Input    ; -- ; --   ; (0)  ; -- ; --   ; --    ; --     ; --                     ; --                       ;
+; SW[9]   ; Input    ; -- ; --   ; (0)  ; -- ; --   ; --    ; --     ; --                     ; --                       ;
 ; SW[0]   ; Input    ; -- ; (0)  ; --   ; -- ; --   ; --    ; --     ; --                     ; --                       ;
 ; SW[1]   ; Input    ; -- ; --   ; (0)  ; -- ; --   ; --    ; --     ; --                     ; --                       ;
 ; SW[2]   ; Input    ; -- ; (0)  ; --   ; -- ; --   ; --    ; --     ; --                     ; --                       ;
@@ -1441,13 +1441,13 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 ; Source Pin / Fanout                                                     ; Pad To Core Index ; Setting ;
 +-------------------------------------------------------------------------+-------------------+---------+
 ; fastclk                                                                 ;                   ;         ;
-; SW[9]                                                                   ;                   ;         ;
-;      - picoRISC:myDesign|cpu:myDesign|pc:progCounter|PCout[0]           ; 0                 ; 0       ;
-;      - picoRISC:myDesign|cpu:myDesign|pc:progCounter|PCout[1]           ; 0                 ; 0       ;
-;      - picoRISC:myDesign|cpu:myDesign|pc:progCounter|PCout[2]           ; 0                 ; 0       ;
-;      - picoRISC:myDesign|cpu:myDesign|pc:progCounter|PCout[2]~DUPLICATE ; 0                 ; 0       ;
 ; SW[8]                                                                   ;                   ;         ;
-;      - picoRISC:myDesign|cpu:myDesign|pc:progCounter|PCout~2            ; 1                 ; 0       ;
+;      - picoRISC:myDesign|cpu:myDesign|pc:progCounter|PCout~0            ; 1                 ; 0       ;
+; SW[9]                                                                   ;                   ;         ;
+;      - picoRISC:myDesign|cpu:myDesign|pc:progCounter|PCout[0]           ; 1                 ; 0       ;
+;      - picoRISC:myDesign|cpu:myDesign|pc:progCounter|PCout[1]           ; 1                 ; 0       ;
+;      - picoRISC:myDesign|cpu:myDesign|pc:progCounter|PCout[2]           ; 1                 ; 0       ;
+;      - picoRISC:myDesign|cpu:myDesign|pc:progCounter|PCout[2]~DUPLICATE ; 1                 ; 0       ;
 ; SW[0]                                                                   ;                   ;         ;
 ;      - picoRISC:myDesign|cpu:myDesign|alu:alu1|Add0~1                   ; 0                 ; 0       ;
 ; SW[1]                                                                   ;                   ;         ;
@@ -1467,16 +1467,16 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 +-------------------------------------------------------------------------+-------------------+---------+
 
 
-+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Control Signals                                                                                                                                                                    ;
-+-------------------------------------------------------+--------------------+---------+--------------+--------+----------------------+------------------+---------------------------+
-; Name                                                  ; Location           ; Fan-Out ; Usage        ; Global ; Global Resource Used ; Global Line Name ; Enable Signal Source Name ;
-+-------------------------------------------------------+--------------------+---------+--------------+--------+----------------------+------------------+---------------------------+
-; SW[9]                                                 ; PIN_AE12           ; 4       ; Async. clear ; no     ; --                   ; --               ; --                        ;
-; fastclk                                               ; PIN_AF14           ; 12      ; Clock        ; yes    ; Global Clock         ; GCLK4            ; --                        ;
-; picoRISC:myDesign|cpu:myDesign|acc_write~0            ; MLABCELL_X21_Y2_N3 ; 8       ; Clock enable ; no     ; --                   ; --               ; --                        ;
-; picoRISC:myDesign|cpu:myDesign|decoder:dec|Decoder0~0 ; MLABCELL_X21_Y2_N0 ; 8       ; Sync. clear  ; no     ; --                   ; --               ; --                        ;
-+-------------------------------------------------------+--------------------+---------+--------------+--------+----------------------+------------------+---------------------------+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Control Signals                                                                                                                                                                   ;
++------------------------------------------------------+--------------------+---------+--------------+--------+----------------------+------------------+---------------------------+
+; Name                                                 ; Location           ; Fan-Out ; Usage        ; Global ; Global Resource Used ; Global Line Name ; Enable Signal Source Name ;
++------------------------------------------------------+--------------------+---------+--------------+--------+----------------------+------------------+---------------------------+
+; SW[9]                                                ; PIN_AE12           ; 4       ; Async. clear ; no     ; --                   ; --               ; --                        ;
+; fastclk                                              ; PIN_AF14           ; 12      ; Clock        ; yes    ; Global Clock         ; GCLK4            ; --                        ;
+; picoRISC:myDesign|cpu:myDesign|decoder:dec|clear~0   ; LABCELL_X19_Y2_N9  ; 8       ; Sync. clear  ; no     ; --                   ; --               ; --                        ;
+; picoRISC:myDesign|cpu:myDesign|regs:acc_reg|acc[0]~0 ; LABCELL_X19_Y2_N45 ; 9       ; Clock enable ; no     ; --                   ; --               ; --                        ;
++------------------------------------------------------+--------------------+---------+--------------+--------+----------------------+------------------+---------------------------+
 
 
 +----------------------------------------------------------------------------------------------------+
@@ -1514,14 +1514,14 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 +---------------------------------------------+------------------------+
 ; Routing Resource Type                       ; Usage                  ;
 +---------------------------------------------+------------------------+
-; Block interconnects                         ; 82 / 289,320 ( < 1 % ) ;
-; C12 interconnects                           ; 3 / 13,420 ( < 1 % )   ;
-; C2 interconnects                            ; 34 / 119,108 ( < 1 % ) ;
-; C4 interconnects                            ; 13 / 56,300 ( < 1 % )  ;
+; Block interconnects                         ; 87 / 289,320 ( < 1 % ) ;
+; C12 interconnects                           ; 5 / 13,420 ( < 1 % )   ;
+; C2 interconnects                            ; 41 / 119,108 ( < 1 % ) ;
+; C4 interconnects                            ; 12 / 56,300 ( < 1 % )  ;
 ; DQS bus muxes                               ; 0 / 25 ( 0 % )         ;
 ; DQS-18 I/O buses                            ; 0 / 25 ( 0 % )         ;
 ; DQS-9 I/O buses                             ; 0 / 25 ( 0 % )         ;
-; Direct links                                ; 7 / 289,320 ( < 1 % )  ;
+; Direct links                                ; 14 / 289,320 ( < 1 % ) ;
 ; Global clocks                               ; 1 / 16 ( 6 % )         ;
 ; HPS SDRAM PLL inputs                        ; 0 / 1 ( 0 % )          ;
 ; HPS SDRAM PLL outputs                       ; 0 / 1 ( 0 % )          ;
@@ -1577,12 +1577,12 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 ; HPS_INTERFACE_TPIU_TRACE_INPUTs             ; 0 / 2 ( 0 % )          ;
 ; HPS_INTERFACE_TPIU_TRACE_OUTPUTs            ; 0 / 33 ( 0 % )         ;
 ; Horizontal periphery clocks                 ; 0 / 72 ( 0 % )         ;
-; Local interconnects                         ; 40 / 84,580 ( < 1 % )  ;
+; Local interconnects                         ; 36 / 84,580 ( < 1 % )  ;
 ; Quadrant clocks                             ; 0 / 66 ( 0 % )         ;
 ; R14 interconnects                           ; 27 / 12,676 ( < 1 % )  ;
 ; R14/C12 interconnect drivers                ; 27 / 20,720 ( < 1 % )  ;
-; R3 interconnects                            ; 37 / 130,992 ( < 1 % ) ;
-; R6 interconnects                            ; 54 / 266,960 ( < 1 % ) ;
+; R3 interconnects                            ; 39 / 130,992 ( < 1 % ) ;
+; R6 interconnects                            ; 47 / 266,960 ( < 1 % ) ;
 ; Spine clocks                                ; 1 / 360 ( < 1 % )      ;
 ; Wire stub REs                               ; 0 / 15,858 ( 0 % )     ;
 +---------------------------------------------+------------------------+
@@ -1655,8 +1655,8 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 ; LED[6]             ; Pass      ; Inapplicable ; Pass      ; Inapplicable ; Inapplicable ; Pass      ; Pass      ; Inapplicable ; Pass      ; Pass      ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ;
 ; LED[7]             ; Pass      ; Inapplicable ; Pass      ; Inapplicable ; Inapplicable ; Pass      ; Pass      ; Inapplicable ; Pass      ; Pass      ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ;
 ; fastclk            ; Pass      ; Inapplicable ; Pass      ; Inapplicable ; Inapplicable ; Pass      ; Pass      ; Inapplicable ; Pass      ; Pass      ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ;
-; SW[9]              ; Pass      ; Inapplicable ; Pass      ; Inapplicable ; Inapplicable ; Pass      ; Pass      ; Inapplicable ; Pass      ; Pass      ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ;
 ; SW[8]              ; Pass      ; Inapplicable ; Pass      ; Inapplicable ; Inapplicable ; Pass      ; Pass      ; Inapplicable ; Pass      ; Pass      ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ;
+; SW[9]              ; Pass      ; Inapplicable ; Pass      ; Inapplicable ; Inapplicable ; Pass      ; Pass      ; Inapplicable ; Pass      ; Pass      ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ;
 ; SW[0]              ; Pass      ; Inapplicable ; Pass      ; Inapplicable ; Inapplicable ; Pass      ; Pass      ; Inapplicable ; Pass      ; Pass      ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ;
 ; SW[1]              ; Pass      ; Inapplicable ; Pass      ; Inapplicable ; Inapplicable ; Pass      ; Pass      ; Inapplicable ; Pass      ; Pass      ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ;
 ; SW[2]              ; Pass      ; Inapplicable ; Pass      ; Inapplicable ; Inapplicable ; Pass      ; Pass      ; Inapplicable ; Pass      ; Pass      ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ;
@@ -1716,6 +1716,8 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 +-----------------+----------------------+-------------------+
 ; Source Clock(s) ; Destination Clock(s) ; Delay Added in ns ;
 +-----------------+----------------------+-------------------+
+; fastclk         ; fastclk              ; 1.1               ;
++-----------------+----------------------+-------------------+
 Note: For more information on problematic transfers, consider running the Fitter again with the Optimize hold timing option (Settings Menu) turned off.
 This will disable optimization of problematic paths and expose them for further analysis using the Timing Analyzer.
 
@@ -1725,9 +1727,9 @@ This will disable optimization of problematic paths and expose them for further 
 +--------------------------------------------------------+--------------------------------------------------------+-------------------+
 ; Source Register                                        ; Destination Register                                   ; Delay Added in ns ;
 +--------------------------------------------------------+--------------------------------------------------------+-------------------+
-; picoRISC:myDesign|cpu:myDesign|pc:progCounter|PCout[2] ; picoRISC:myDesign|cpu:myDesign|pc:progCounter|PCout[0] ; 0.194             ;
-; picoRISC:myDesign|cpu:myDesign|pc:progCounter|PCout[0] ; picoRISC:myDesign|cpu:myDesign|pc:progCounter|PCout[1] ; 0.189             ;
-; picoRISC:myDesign|cpu:myDesign|pc:progCounter|PCout[1] ; picoRISC:myDesign|cpu:myDesign|pc:progCounter|PCout[2] ; 0.188             ;
+; picoRISC:myDesign|cpu:myDesign|pc:progCounter|PCout[1] ; picoRISC:myDesign|cpu:myDesign|pc:progCounter|PCout[2] ; 0.234             ;
+; picoRISC:myDesign|cpu:myDesign|pc:progCounter|PCout[0] ; picoRISC:myDesign|cpu:myDesign|pc:progCounter|PCout[2] ; 0.228             ;
+; picoRISC:myDesign|cpu:myDesign|pc:progCounter|PCout[2] ; picoRISC:myDesign|cpu:myDesign|pc:progCounter|PCout[0] ; 0.192             ;
 +--------------------------------------------------------+--------------------------------------------------------+-------------------+
 Note: This table only shows the top 3 path(s) that have the largest delay added for hold.
 
@@ -1758,32 +1760,32 @@ Info (332111): Found 1 clocks
     Info (332111):   20.000      fastclk
 Info (176235): Finished register packing
     Extra Info (176219): No registers were packed into other blocks
-Info (11798): Fitter preparation operations ending: elapsed time is 00:00:09
+Info (11798): Fitter preparation operations ending: elapsed time is 00:00:29
 Info (170189): Fitter placement preparation operations beginning
 Info (14951): The Fitter is using Advanced Physical Optimization.
-Info (170190): Fitter placement preparation operations ending: elapsed time is 00:00:08
+Info (170190): Fitter placement preparation operations ending: elapsed time is 00:00:24
 Info (170191): Fitter placement operations beginning
 Info (170137): Fitter placement was successful
-Info (170192): Fitter placement operations ending: elapsed time is 00:00:01
+Info (170192): Fitter placement operations ending: elapsed time is 00:00:02
 Info (170193): Fitter routing operations beginning
 Info (170195): Router estimated average interconnect usage is 0% of the available device resources
     Info (170196): Router estimated peak interconnect usage is 0% of the available device resources in the region that extends from location X11_Y0 to location X21_Y10
 Info (170199): The Fitter performed an Auto Fit compilation.  Optimizations were skipped to reduce compilation time.
     Info (170201): Optimizations that may affect the design's routability were skipped
     Info (170200): Optimizations that may affect the design's timing were skipped
-Info (170194): Fitter routing operations ending: elapsed time is 00:00:01
-Info (11888): Total time spent on timing analysis during the Fitter is 0.57 seconds.
+Info (170194): Fitter routing operations ending: elapsed time is 00:00:03
+Info (11888): Total time spent on timing analysis during the Fitter is 1.63 seconds.
 Info (334003): Started post-fitting delay annotation
 Info (334004): Delay annotation completed successfully
 Info (334003): Started post-fitting delay annotation
 Info (334004): Delay annotation completed successfully
-Info (11801): Fitter post-fit operations ending: elapsed time is 00:00:03
+Info (11801): Fitter post-fit operations ending: elapsed time is 00:00:09
 Info (144001): Generated suppressed messages file C:/Users/deric/OneDrive/Desktop/School/Year_4/Semester_2/Embedded-Processors/Coursework/smooth-operator/quartus/output_files/picoMIPS4test.fit.smsg
 Info: Quartus Prime Fitter was successful. 0 errors, 3 warnings
-    Info: Peak virtual memory: 6824 megabytes
-    Info: Processing ended: Tue Apr 14 13:48:22 2026
-    Info: Elapsed time: 00:01:19
-    Info: Total CPU time (on all processors): 00:03:57
+    Info: Peak virtual memory: 6851 megabytes
+    Info: Processing ended: Thu Apr 16 12:40:24 2026
+    Info: Elapsed time: 00:03:10
+    Info: Total CPU time (on all processors): 00:08:56
 
 
 +----------------------------+

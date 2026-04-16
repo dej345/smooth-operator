@@ -1,120 +1,113 @@
-/*
-cpu.sv - picoRISC
-10-bit instructions
-Psize = 3 (8 entries)
+// cpu.sv - picoRISC
+// 9-bit instructions
+// Psize = 3 (8 entries)
+//
+// 1 register (accumulator)
+// 2 ALUs, address calculation and accumulation
+//
+// MACW - multiple, accumulate, load word in a single instruction
+// BRANCH handles polling and clearing
 
-1 register (accumulator)
-2 ALUs, address calculation and accumulation
-
-MACW - multiple, accumulate, load word in a single instruction
-BEQZ clears accumulator while polling
-*/
 
 module cpu #(parameter n = 8)
 (
-    input  logic clk,
-    input  logic reset,
-    input  logic [n-1:0] index,
-    input  logic handshake,
-    output logic [n-1:0] outport // LEDs
+    input  logic            clk,
+    input  logic            reset,
+    input  logic [n-1:0]    index,
+    input  logic            handshake,
+    output logic [n-1:0]    outport
 );
 
     parameter Psize = 3;
-    parameter Isize = 10;
+    parameter Isize = 9;
 
-    // Instruction fields
+    // instruction fields
     logic [Isize-1:0] instr;
-    logic [1:0]  opcode;        // 3 instructions -> 2 bits encoding
-    logic [2:0]  offset_raw;    // -2 to 2 means either 3 bit signed or 3 bit unsigned + extra hw overhead
-    logic [4:0]  kernel_raw;    // maximum kernal value of 22 -> requires 5 bit representation
+    wire              opcode = instr[8];
+    wire [2:0]        offset_raw = instr[7:5];
+    wire [4:0]        kernel_raw = instr[4:0];
 
-    assign opcode         = instr[9:8];
-    assign offset_raw = instr[7:5];
-    assign kernel_raw = instr[4:0];
+    // sign extend offset (signed), zero extend kernel (unsigned)
+    wire [n-1:0] offset = {{(n-3){offset_raw[2]}}, offset_raw};
+    wire [n-1:0] kernel = {{(n-5){1'b0}}, kernel_raw};
 
-    // multiply accumulate values
-    logic [n-1:0] offset;
-    logic [n-1:0] kernel;
-    assign offset = {{(n-3){offset_raw[2]}}, offset_raw};       // Sign extend 3 bits -> 8 bits
-    assign kernel = {{(n-5){1'b0}}, kernel_raw};                // Zero extend 5 bit -> 8 bits
- 
-    // Branch target from lower 3 bits
-    wire [Psize-1:0] branch_target = instr[Psize-1:0];
+    // pc signals
+    logic [2:0] pc_out;
+    wire [2:0]  branch_target = instr[2:0];
 
-    // Control signals
-    logic PCincr, PCabsbranch;
-    logic is_clr, is_macw;
+    // decoder signals
+    wire  poll = instr[3];
+    logic PCabsbranch;
+    logic clear;
 
-    // Data paths
-    logic [Psize-1:0] pc_out;
-    logic [n-1:0] acc_data;
-    logic [n-1:0] rom_addr;
-    logic [n-1:0] rom_data;
+    // data paths
+    logic [n-1:0]       acc_data;
+    logic [n-1:0]       rom_addr;
+    logic [n-1:0]       rom_data;
     logic signed [15:0] mul_out;
-    logic [n-1:0] acc_plus_mul;
-    logic [n-1:0] wdata;
-    logic acc_write;
+    logic [n-1:0]       acc_plus_mul;
 
     // ---- Modules ----
 
     pc #(.Psize(Psize)) progCounter (
-        .clk(clk), .reset(reset),
-        .PCincr(PCincr),
+        .clk(clk), 
+        .reset(reset),
+        
         .PCabsbranch(PCabsbranch),
         .Branchaddr(branch_target),
+        
         .PCout(pc_out)
-    );
+        );
 
     prog #(.Psize(Psize), .Isize(Isize)) progMemory (
         .address(pc_out),
+
         .I(instr)
-    );
+        );
 
     decoder dec (
         .opcode(opcode),
+        .poll(poll),
         .handshake(handshake),
-        .PCincr(PCincr),
+
         .PCabsbranch(PCabsbranch),
-        .is_clr(is_clr),
-        .is_macw(is_macw)
-    );
-    
-    // index +/- offset
+        .clear(clear)
+        );
+
     alu #(.n(n)) alu1 (
         .a(index),
         .b(offset),
-        .result(rom_addr)
-    );
 
-    // Wave sample
+        .result(rom_addr)
+        );
+
     rom #(.n(n)) wROM (
         .address(rom_addr),
-        .data(rom_data)
-    );
 
-    // sample * kernel
+        .data(rom_data)
+        );
+
     signed_mult mult (
         .a(rom_data),
         .b(kernel),
-        .out(mul_out)
-    );
 
-    // acc + mul_out[14:7]
+        .out(mul_out)
+        );
+
     alu #(.n(n)) alu2 (
         .a(acc_data),
         .b(mul_out[14:7]),
+
         .result(acc_plus_mul)
     );
 
-    //  BEQZ clears, MACW accumulates
-    assign wdata = is_clr ? {n{1'b0}} : acc_plus_mul;
-    assign acc_write = is_clr | is_macw;
-
-    // Accumulator register
-    regs #(.n(n)) acc (
+    regs #(.n(n)) acc_reg (
         .clk(clk),
-        .w(acc_write),
-        .Wdata(wdata),
+
+        .w(opcode),
+        .clear(clear),
+        .Wdata(acc_plus_mul),
+
         .Rdata(acc_data)
     );
 
