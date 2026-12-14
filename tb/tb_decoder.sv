@@ -1,11 +1,12 @@
-// tb_decoder.sv - Testbench for picoRISC decoder
+// tb_decoder.sv - Testbench for picoRISC decoder (9-bit, 1-bit opcode)
 `timescale 1ns/1ps
 
 module tb_decoder;
 
-    logic [1:0] opcode;
-    logic       handshake;
-    logic       PCincr, PCabsbranch, is_clr, is_macw;
+    logic opcode;
+    logic poll;
+    logic handshake;
+    logic PCabsbranch, clear;
 
     decoder DUT (.*);
 
@@ -13,47 +14,44 @@ module tb_decoder;
     integer fail_count = 0;
 
     task automatic check(
-        input logic [1:0] op, input logic hs,
-        input logic exp_incr, exp_branch, exp_clr, exp_macw,
+        input logic op, input logic p, input logic hs,
+        input logic exp_branch, exp_clear,
         input string desc
     );
-        opcode = op; handshake = hs;
+        opcode = op; poll = p; handshake = hs;
         #1;
-        if (PCincr === exp_incr && PCabsbranch === exp_branch &&
-            is_clr === exp_clr && is_macw === exp_macw) begin
+        if (PCabsbranch === exp_branch && clear === exp_clear) begin
             $display("[PASS] %s", desc);
             pass_count++;
         end else begin
-            $display("[FAIL] %s: incr=%b branch=%b clr=%b macw=%b (exp %b %b %b %b)",
-                     desc, PCincr, PCabsbranch, is_clr, is_macw,
-                     exp_incr, exp_branch, exp_clr, exp_macw);
+            $display("[FAIL] %s: branch=%b clear=%b (exp %b %b)",
+                     desc, PCabsbranch, clear, exp_branch, exp_clear);
             fail_count++;
         end
     endtask
 
     initial begin
-        $display("=== Decoder Testbench ===");
+        $display("=== Decoder Testbench (9-bit ISA) ===");
 
-        // MACW: always increment, write acc
-        check(2'b01, 1'b0, 1, 0, 0, 1, "MACW, SW8=0");
-        check(2'b01, 1'b1, 1, 0, 0, 1, "MACW, SW8=1");
+        // MACW: no branch, no clear regardless of poll or handshake
+        check(1'b1, 1'b0, 1'b0, 0, 0, "MACW, poll=0, SW8=0");
+        check(1'b1, 1'b0, 1'b1, 0, 0, "MACW, poll=0, SW8=1");
+        check(1'b1, 1'b1, 1'b0, 0, 0, "MACW, poll=1, SW8=0");
+        check(1'b1, 1'b1, 1'b1, 0, 0, "MACW, poll=1, SW8=1");
 
-        // BEQZ with SW8=0: branch taken, clear acc
-        check(2'b10, 1'b0, 0, 1, 1, 0, "BEQZ, SW8=0 (branch+clr)");
+        // BRANCH poll=0, SW8=0: branch taken, clear asserted
+        check(1'b0, 1'b0, 1'b0, 1, 1, "BRANCH poll=0, SW8=0 (branch+clear)");
 
-        // BEQZ with SW8=1: no branch, but still clears acc, increment
-        check(2'b10, 1'b1, 1, 0, 1, 0, "BEQZ, SW8=1 (no branch, clr)");
+        // BRANCH poll=0, SW8=1: no branch, clear still asserted
+        check(1'b0, 1'b0, 1'b1, 0, 1, "BRANCH poll=0, SW8=1 (no branch, clear)");
 
-        // BNEZ with SW8=1: branch taken, preserve acc
-        check(2'b11, 1'b1, 0, 1, 0, 0, "BNEZ, SW8=1 (branch)");
+        // BRANCH poll=1, SW8=1: branch taken, no clear
+        check(1'b0, 1'b1, 1'b1, 1, 0, "BRANCH poll=1, SW8=1 (branch, no clear)");
 
-        // BNEZ with SW8=0: no branch, increment, preserve acc
-        check(2'b11, 1'b0, 1, 0, 0, 0, "BNEZ, SW8=0 (no branch)");
+        // BRANCH poll=1, SW8=0: no branch, no clear
+        check(1'b0, 1'b1, 1'b0, 0, 0, "BRANCH poll=1, SW8=0 (no branch, no clear)");
 
-        // Unused opcode 00
-        check(2'b00, 1'b0, 1, 0, 0, 0, "Opcode 00 (default)");
-
-        $display("Results: %0d passed, %0d failed", pass_count, fail_count);
+        $display("=== Results: %0d passed, %0d failed ===", pass_count, fail_count);
         $finish;
     end
 

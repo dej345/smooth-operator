@@ -4,7 +4,8 @@ ModelSim testbenches. Each tests a single module or the full system.
 
 | File | Tests |
 |------|-------|
-| `tb_cpu.sv` | Full system: 7 indices verified against software reference model |
+| `tb_cpu.sv` | Full system: every index 2..253 checked against `model.sv` |
+| `model.sv` | Reference model of the smoothing algorithm (mirrors `prog/c/smooth.c`) |
 | `tb_alu.sv` | ALU: signed addition, overflow, ROM address calculations |
 | `tb_decoder.sv` | Decoder: all opcode/handshake combinations |
 | `tb_multiplier.sv` | Multiplier: kernel values 4, 16, 22 with positive/negative samples |

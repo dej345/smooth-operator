@@ -28,7 +28,8 @@ vlog -sv +define+MODEL_SIM ../rtl/core/decoder.sv
 vlog -sv +define+MODEL_SIM ../rtl/top/cpu.sv
 vlog -sv +define+MODEL_SIM ../rtl/top/picoRISC.sv
 
-# Compile testbench
+# Compile testbench and reference model
+vlog -sv +define+MODEL_SIM ../tb/model.sv
 vlog -sv +define+MODEL_SIM ../tb/${TB}.sv
 
 vsim -voptargs=+acc work.${TB}

@@ -35,6 +35,7 @@ sim/*.vstf
 sim/*.ucdb
 sim/transcript
 sim/vsim.wlf
+sim/wlft*
 sim/*.cr.mti
 sim/prog.hex
 sim/wave.hex
